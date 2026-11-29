@@ -55,7 +55,7 @@ Deno.serve(async (req: Request) => {
   // Le reste n'est accepté que depuis la base de données (secret partagé)
   if (!sec.hook_secret || req.headers.get("x-hook-secret") !== sec.hook_secret) return json({ ok: false }, 401);
 
-  webpush.setVapidDetails(sec.vapid_subject || "https://bolouandco.netlify.app", sec.vapid_public, sec.vapid_private);
+  webpush.setVapidDetails(sec.vapid_subject || "https://bohflex.com", sec.vapid_public, sec.vapid_private);
 
   let userIds: string[] = [];
   let payload: Record<string, unknown>;

@@ -1,0 +1,7 @@
+# Fichiers de travail : pas accessibles depuis le site
+/tools/*  /  302
+/data/*  /  302
+/docs/*  /  302
+/brand/*  /  302
+/gestion/supabase/*  /gestion/  302
+/README.md  /  302

@@ -1,0 +1,5 @@
+# Cloudflare Pages : le service worker doit toujours être vérifié (sinon les mises à jour tardent)
+/sw.js
+  Cache-Control: no-cache
+/gestion/sw.js
+  Cache-Control: no-cache

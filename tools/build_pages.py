@@ -19,7 +19,10 @@ NAV = [
 def ic(name, cls="icon"):
     return f'<svg class="{cls}" aria-hidden="true"><use href="#i-{name}"/></svg>'
 
-def head(title, desc, extra=""):
+SITE = "https://bohflex.com"  # adresse définitive du site
+
+def head(title, desc, extra="", fname="index.html"):
+    url = SITE + "/" + ("" if fname == "index.html" else fname.replace(".html", ""))
     return f"""<!doctype html>
 <html lang="fr">
 <head>
@@ -33,7 +36,9 @@ def head(title, desc, extra=""):
 <meta property="og:site_name" content="BOHFLEX">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="assets/img/og-image.jpg">
+<meta property="og:image" content="{SITE}/assets/img/og-image.jpg">
+<meta property="og:url" content="{url}">
+<link rel="canonical" href="{url}">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -157,7 +162,7 @@ def prerender(html):
     return html
 
 def page(fname, title, desc, body, active=None, body_class="", extra_head=""):
-    html = head(title, desc, extra_head)
+    html = head(title, desc, extra_head, fname)
     html += f'<body{f" class=\"{body_class}\"" if body_class else ""}>\n<script src="assets/js/icons.js"></script>\n'
     html += header(active or fname)
     html += f"<main>\n{body}\n</main>\n"
@@ -478,7 +483,7 @@ index_body = f"""
 """
 
 ORG_LD = """<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"BOHFLEX","areaServed":"CI","logo":"assets/img/icon-512.png","image":"assets/img/og-image.jpg"}
+{"@context":"https://schema.org","@type":"Organization","name":"BOHFLEX","areaServed":"CI","url":"https://bohflex.com","logo":"https://bohflex.com/assets/img/icon-512.png","image":"https://bohflex.com/assets/img/og-image.jpg"}
 </script>
 """
 
@@ -657,7 +662,7 @@ product_body = f"""
 
 PRODUCT_LD = """<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Product","name":"Semelles Confort BOHFLEX","brand":{"@type":"Brand","name":"BOHFLEX"},
-"image":"assets/img/bohflex-hero-1000.webp","description":"Semelles massantes de confort, se découpent suivant la pointure (35 à 46).",
+"image":"https://bohflex.com/assets/img/bohflex-hero-1000.webp","description":"Semelles massantes de confort, se découpent suivant la pointure (35 à 46).",
 "offers":[{"@type":"Offer","name":"2 paires","price":"6500","priceCurrency":"XOF","availability":"https://schema.org/InStock","areaServed":"CI"},
 {"@type":"Offer","name":"3 paires","price":"7500","priceCurrency":"XOF","availability":"https://schema.org/InStock","areaServed":"CI"}]}
 </script>
