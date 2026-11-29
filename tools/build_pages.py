@@ -328,11 +328,11 @@ ALT_HOW = "Comment utiliser : 1. retirez l'ancienne semelle de la chaussure, 2. 
 
 SIGNS = [
     ("foot", "Talons douloureux", "en fin de journée"),
-    ("sun", "Premiers pas difficiles", "au réveil, le matin"),
     ("user", "Debout toute la journée", "au travail, sans pause"),
     ("fire", "Pieds qui chauffent", "dans les chaussures fermées"),
-    ("shoe", "Chaussures inconfortables", "de travail ou de sécurité"),
     ("battery", "Jambes lourdes", "et fatigue le soir"),
+    ("sun", "Premiers pas difficiles", "au réveil, le matin"),
+    ("shoe", "Chaussures inconfortables", "de travail ou de sécurité"),
 ]
 import unicodedata
 def _slug(t):
