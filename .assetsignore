@@ -1,0 +1,15 @@
+# Fichiers de travail : jamais publiés sur le site
+.git
+.gitignore
+.claude
+.assetsignore
+wrangler.jsonc
+README.md
+tools
+data
+docs
+brand
+gestion/supabase
+gestion/README.md
+node_modules
+.wrangler

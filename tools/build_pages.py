@@ -905,4 +905,14 @@ legal_body = """
 """
 page("mentions-legales.html", "Mentions légales & CGV — BOHFLEX", "Mentions légales et conditions générales de vente BOHFLEX.", legal_body)
 
+
+
+# ============================ 404 ============================
+page("404.html", "Page introuvable — BOHFLEX", "Cette page n'existe pas.", """
+<section class="section"><div class="container center" style="max-width:520px">
+  <h1>Page introuvable</h1>
+  <p class="muted">Le lien est peut-être incomplet. Retrouvez nos semelles ici :</p>
+  <p><a class="btn btn--primary" href="/produit">Voir les semelles</a></p>
+</div></section>
+""", extra_head='<meta name="robots" content="noindex">\n')
 print("ok")
