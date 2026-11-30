@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=540">
+<title>Pub BOHFLEX — v2 résultats</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;0,900;1,900&display=block">
+<style>
+/* Format TikTok / Reels : 540x960 rendu en x2 = 1080x1920 */
+:root { --o: #E85D04; --y: #FFD400; --v1: #3B0F3A; --v2: #7A1E5A; --k: #111; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 540px; height: 960px; overflow: hidden; background: #000; }
+body { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; }
+.scene { position: absolute; inset: 0; overflow: hidden; display: none; }
+.scene.on { display: block; }
+
+/* Fonds */
+.bg-violet { background: radial-gradient(circle at 50% 45%, var(--v2), var(--v1) 75%); }
+.bg-orange { background: var(--o); }
+.bg-yellow { background: radial-gradient(circle at 50% 50%, #FFE9A8, #FFC23A 80%); }
+.bg-black  { background: #151515; }
+.bg-green  { background: radial-gradient(circle at 50% 45%, #3BE07B, #12924A 80%); }
+.rays::before {
+  content: ""; position: absolute; left: 50%; top: 45%; width: 1600px; height: 1600px; margin: -800px 0 0 -800px;
+  background: repeating-conic-gradient(rgba(255,255,255,.16) 0 10deg, transparent 10deg 20deg);
+  animation: spin 20s linear infinite;
+}
+.bg-black.rays::before { background: repeating-conic-gradient(rgba(255,255,255,.07) 0 10deg, transparent 10deg 20deg); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Titres façon TikTok : blancs, contour noir, mot-clé coloré */
+.title {
+  position: absolute; left: 24px; right: 24px; top: 92px; text-align: center;
+  font-weight: 900; font-size: 64px; line-height: .95; text-transform: uppercase; color: #fff;
+  -webkit-text-stroke: 9px #000; paint-order: stroke fill; letter-spacing: .5px;
+  animation: pop .45s cubic-bezier(.2,1.6,.4,1) both;
+}
+.title b { color: var(--y); font-weight: 900; }
+.title i { color: #FF3B5C; font-style: normal; }
+.title .o { color: var(--o); }
+@keyframes pop { 0% { transform: scale(.3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes popIn { 0% { transform: scale(0) rotate(var(--r, 0deg)); } 100% { transform: scale(1) rotate(var(--r, 0deg)); } }
+@keyframes slideUp { from { transform: translateY(120px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes zoomIn { 0% { transform: scale(.2) rotate(-12deg); opacity: 0; } 70% { transform: scale(1.08) rotate(3deg); opacity: 1; } 100% { transform: scale(1) rotate(0); } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes sway { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+@keyframes glow { 0%,100% { opacity: .35; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.15); } }
+@keyframes drop { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(60px); opacity: 0; } }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* Étiquettes */
+.tag {
+  position: absolute; padding: 8px 18px; border-radius: 10px; font-weight: 900; font-size: 32px; text-transform: uppercase;
+  border: 4px solid #000; box-shadow: 0 6px 0 #000; animation: popIn .35s cubic-bezier(.2,1.6,.4,1) both; white-space: nowrap;
+}
+.tag.red { background: #FF3B5C; color: #fff; }
+.tag.yel { background: var(--y); color: #000; }
+.tag.wht { background: #fff; color: #000; }
+.tag.grn { background: #B6FF3B; color: #000; }
+
+/* Sous-titres (zone sûre au-dessus de l'interface TikTok) */
+.caption {
+  position: absolute; left: 30px; right: 80px; top: 640px; text-align: center; z-index: 5;
+  font-weight: 900; font-size: 46px; line-height: 1.02; text-transform: uppercase; color: #fff;
+  -webkit-text-stroke: 8px #000; paint-order: stroke fill;
+}
+.caption span { opacity: .0; }
+.caption span.seen { opacity: 1; }
+.caption span.now { color: var(--y); }
+
+/* Personnage */
+.guy { position: absolute; left: 50%; top: 225px; width: 300px; margin-left: -150px; transform-origin: 50% 100%; }
+.guy svg { width: 100%; height: auto; overflow: visible; }
+.mouth-happy { display: none; }
+.happy .mouth-sad, .happy .brow-sad { display: none; }
+.happy .mouth-happy { display: inline; }
+
+/* Produit */
+.product { position: absolute; left: 50%; width: 360px; margin-left: -180px; filter: drop-shadow(0 14px 0 rgba(0,0,0,.25)); }
+.card {
+  position: absolute; left: 40px; right: 40px; background: #fff; border: 5px solid #000; border-radius: 22px; box-shadow: 0 10px 0 #000;
+}
+.check { display: flex; align-items: center; gap: 14px; font-size: 40px; font-weight: 900; text-transform: uppercase; padding: 10px 22px; animation: slideUp .35s ease-out both; }
+.check svg { width: 46px; height: 46px; flex: none; }
+
+/* Prix */
+.price-old { position: absolute; left: 0; right: 0; top: 420px; text-align: center; font-size: 60px; font-weight: 900; color: #bbb; }
+.price-old::after { content: ""; position: absolute; left: 50%; top: 52%; height: 8px; width: 0; margin-left: -120px; background: #FF3B5C; animation: strike .35s .5s ease-out forwards; }
+@keyframes strike { to { width: 240px; } }
+.price-new {
+  position: absolute; left: 0; right: 0; top: 500px; text-align: center; font-size: 150px; line-height: 1; font-weight: 900; color: var(--y);
+  -webkit-text-stroke: 10px #000; paint-order: stroke fill; animation: zoomIn .5s .8s both;
+}
+
+/* CTA WhatsApp */
+.cta {
+  position: absolute; left: 50px; right: 50px; top: 420px; height: 120px; border-radius: 70px; background: #fff; color: #128C4A;
+  display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 52px; font-weight: 900; text-transform: uppercase;
+  border: 6px solid #000; box-shadow: 0 10px 0 #000;
+}
+.cta svg { width: 70px; height: 70px; }
+.logo { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; font-size: 54px; letter-spacing: 2px; color: #fff; -webkit-text-stroke: 7px #000; paint-order: stroke fill; }
+.logo b { color: var(--o); }
+.bg-orange .logo b { color: #000; -webkit-text-stroke: 0; }
+</style>
+</head>
+<body>
+
+<!-- Personnage réutilisable : agent de sécurité -->
+<template id="guy-tpl">
+<svg viewBox="0 0 300 560" xmlns="http://www.w3.org/2000/svg">
+  <!-- jambes -->
+  <path d="M105 330 L95 505 L140 505 L150 360 L160 505 L205 505 L195 330 Z" fill="#1C2A4A" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+  <!-- chaussures -->
+  <g class="feet">
+    <path d="M80 500 h62 v22 h-72 q-6 0 -4 -10 z" fill="#111" stroke="#000" stroke-width="5"/>
+    <path d="M158 500 h62 q6 0 8 10 l2 12 h-72 z" fill="#111" stroke="#000" stroke-width="5"/>
+  </g>
+  <!-- bras gauche -->
+  <g class="arm-l" style="transform-origin:95px 190px">
+    <path d="M95 185 Q60 250 70 320" fill="none" stroke="#000" stroke-width="40" stroke-linecap="round"/>
+    <path d="M95 185 Q60 250 70 320" fill="none" stroke="#222B3D" stroke-width="30" stroke-linecap="round"/>
+    <circle cx="70" cy="330" r="17" fill="#7B4A2D" stroke="#000" stroke-width="5"/>
+  </g>
+  <!-- bras droit -->
+  <g class="arm-r" style="transform-origin:205px 190px">
+    <path d="M205 185 Q240 250 230 320" fill="none" stroke="#000" stroke-width="40" stroke-linecap="round"/>
+    <path d="M205 185 Q240 250 230 320" fill="none" stroke="#222B3D" stroke-width="30" stroke-linecap="round"/>
+    <circle cx="230" cy="330" r="17" fill="#7B4A2D" stroke="#000" stroke-width="5"/>
+  </g>
+  <!-- torse -->
+  <path d="M95 175 Q150 160 205 175 L200 340 L100 340 Z" fill="#222B3D" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="104" y="232" width="92" height="26" rx="4" fill="#FFD400" stroke="#000" stroke-width="4"/>
+  <text x="150" y="252" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow" font-weight="900" font-size="20" fill="#000">SÉCURITÉ</text>
+  <!-- cou + tête -->
+  <rect x="135" y="150" width="30" height="30" fill="#7B4A2D" stroke="#000" stroke-width="5"/>
+  <g class="head">
+    <ellipse cx="100" cy="110" rx="12" ry="16" fill="#7B4A2D" stroke="#000" stroke-width="5"/>
+    <ellipse cx="200" cy="110" rx="12" ry="16" fill="#7B4A2D" stroke="#000" stroke-width="5"/>
+    <ellipse cx="150" cy="105" rx="52" ry="58" fill="#7B4A2D" stroke="#000" stroke-width="5"/>
+    <!-- casquette -->
+    <path d="M96 82 Q150 25 204 82 Z" fill="#1C2A4A" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M150 82 h70 q10 0 6 8 h-76 z" fill="#1C2A4A" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="150" cy="62" r="7" fill="#FFD400" stroke="#000" stroke-width="3"/>
+    <!-- yeux -->
+    <circle cx="130" cy="108" r="6" fill="#000"/><circle cx="170" cy="108" r="6" fill="#000"/>
+    <path class="brow-sad" d="M118 96 L140 100 M182 96 L160 100" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+    <path class="mouth-sad" d="M132 140 Q150 128 168 140" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+    <path class="mouth-happy" d="M128 130 Q150 155 172 130 Z" fill="#fff" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+</svg>
+</template>
+
+<template id="check-tpl"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#1FA855" stroke="#000" stroke-width="4"/><path d="M13 25l7 7 15-16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></template>
+
+<style>
+.photo { position: absolute; left: 50%; overflow: hidden; border: 6px solid #000; border-radius: 26px; box-shadow: 0 12px 0 #000; background: #E85D04; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.happy .arm-l { animation: armL .5s cubic-bezier(.2,1.5,.4,1) both; }
+.happy .arm-r { animation: armR .5s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes armL { from { transform: rotate(0); } to { transform: rotate(150deg); } }
+@keyframes armR { from { transform: rotate(0); } to { transform: rotate(-150deg); } }
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.12); } }
+.vs { position: absolute; left: 24px; right: 24px; top: 230px; background: #fff; border: 5px solid #000; border-radius: 22px; box-shadow: 0 10px 0 #000; overflow: hidden; }
+.vs-row { display: grid; grid-template-columns: 1fr 96px 96px; align-items: center; border-top: 3px solid #eee; animation: slideUp .3s ease-out both; }
+.vs-row:first-child { border-top: 0; }
+.vs-row div { padding: 12px 14px; font-size: 30px; font-weight: 900; text-transform: uppercase; line-height: 1; }
+.vs-row .c { text-align: center; font-size: 44px; padding: 8px 0; }
+.vs-head div { font-size: 24px; background: #111; color: #fff; text-align: center; }
+.vs-head div:nth-child(2) { background: #E85D04; }
+.ok { color: #1FA855; } .ko { color: #E0243F; }
+.clock { position: absolute; font-weight: 900; font-size: 44px; color: #fff; -webkit-text-stroke: 7px #000; paint-order: stroke fill; }
+</style>
+
+<!-- 1. Accroche -->
+<section class="scene bg-violet" data-start="0" data-end="3"
+  data-caption="Si tes pieds te font mal après le boulot…">
+  <h1 class="title" style="font-size:58px">Tes <i>pieds</i> te font<br>mal le soir ? 😖</h1>
+  <div class="guy sad" style="animation: sway 1.4s ease-in-out infinite"><div data-guy></div></div>
+</section>
+
+<!-- 2. Douleur -->
+<section class="scene bg-violet" data-start="3" data-end="6"
+  data-caption="Ça brûle, ça tire, t'as plus envie de marcher…">
+  <h1 class="title">12h <b>debout</b>…</h1>
+  <div class="guy sad" style="animation: shake .25s linear infinite"><div data-guy></div></div>
+  <div style="position:absolute;left:140px;top:560px;width:120px;height:60px;border-radius:50%;background:radial-gradient(#FF3B5C,transparent 70%);animation:glow .6s ease-in-out infinite"></div>
+  <div style="position:absolute;left:280px;top:560px;width:120px;height:60px;border-radius:50%;background:radial-gradient(#FF3B5C,transparent 70%);animation:glow .6s .3s ease-in-out infinite"></div>
+  <div class="tag red" style="left:30px;top:300px;--r:-8deg;animation-delay:.3s">Ça brûle 🔥</div>
+  <div class="tag yel" style="right:40px;top:360px;--r:7deg;animation-delay:.9s">Ça tire</div>
+  <div class="tag wht" style="left:40px;top:470px;--r:5deg;animation-delay:1.5s">Pieds lourds</div>
+</section>
+
+<!-- 3. Produit (vraie photo) -->
+<section class="scene bg-orange rays" data-start="6" data-end="9"
+  data-caption="Alors découvre les semelles BOHFLEX.">
+  <h1 class="title">Découvre<br><span style="color:#000;-webkit-text-stroke:0">BOH</span>FLEX</h1>
+  <div class="photo" style="top:240px;width:400px;height:380px;margin-left:-200px;animation: zoomIn .6s both">
+    <img src="img/produit.jpg" alt="" style="object-position:50% 25%;height:118%;animation:kenburns 3s linear both">
+  </div>
+</section>
+
+<!-- 4. Soulagement immédiat -->
+<section class="scene bg-orange rays" data-start="9" data-end="12.4" data-caption-top="700"
+  data-caption="Tu sens la différence dès le premier pas.">
+  <h1 class="title" style="font-size:60px"><span style="color:#000;-webkit-text-stroke:0">Soulagement</span><br>immédiat ⚡</h1>
+  <div class="photo" style="top:250px;width:420px;height:400px;margin-left:-210px;animation: zoomIn .5s both">
+    <img src="img/gros-plan.jpg" alt="" style="animation:kenburns 3.4s linear both">
+  </div>
+  <div class="tag yel" style="left:24px;top:420px;--r:-6deg;animation-delay:.8s">Dès le 1er pas</div>
+  <div class="tag wht" style="right:30px;top:520px;--r:5deg;animation-delay:1.4s">Picots massants</div>
+</section>
+
+<!-- 5. Résultat : confort toute la journée -->
+<section class="scene bg-yellow rays" data-start="12.4" data-end="15.6"
+  data-caption="Du matin au soir, tes pieds restent légers.">
+  <h1 class="title" style="font-size:60px">Confort<br><span class="o">toute la journée</span></h1>
+  <div class="guy happy" style="animation: bounce .7s .5s ease-in-out infinite"><div data-guy></div></div>
+  <div class="clock" style="left:40px;top:330px;animation:popIn .3s .3s both">☀️ 7h</div>
+  <div class="clock" style="right:40px;top:330px;animation:popIn .3s 1s both">19h 🌙</div>
+  <div class="tag grn" style="left:50%;margin-left:-125px;top:560px;width:250px;text-align:center;animation-delay:1.6s">Pieds légers ✔</div>
+</section>
+
+<!-- 6. Nous vs les autres -->
+<section class="scene bg-orange" data-start="15.6" data-end="20.4" data-caption-top="760"
+  data-caption="Rien à voir avec les semelles ordinaires.">
+  <h1 class="title" style="font-size:56px">BOHFLEX <b>vs</b><br>les autres</h1>
+  <div class="vs">
+    <div class="vs-row vs-head" style="animation-delay:0s"><div style="text-align:left">&nbsp;</div><div>BOHFLEX</div><div>Autres</div></div>
+    <div class="vs-row" style="animation-delay:.5s"><div>Soulage les pieds fatigués</div><div class="c ok">✔</div><div class="c ko">✘</div></div>
+    <div class="vs-row" style="animation-delay:1.3s"><div>Masse à chaque pas</div><div class="c ok">✔</div><div class="c ko">✘</div></div>
+    <div class="vs-row" style="animation-delay:2.1s"><div>Amortit les chocs</div><div class="c ok">✔</div><div class="c ko">✘</div></div>
+    <div class="vs-row" style="animation-delay:2.9s"><div>Garde sa forme</div><div class="c ok">✔</div><div class="c ko">✘</div></div>
+  </div>
+</section>
+
+<!-- 7. Utilisation -->
+<section class="scene bg-orange rays" data-start="20.4" data-end="23.6" data-caption-top="720"
+  data-caption="Tu glisses dans ta chaussure, c'est prêt.">
+  <h1 class="title" style="font-size:58px">Dans <b>toutes</b><br>tes chaussures</h1>
+  <div class="photo" style="top:250px;width:400px;height:430px;margin-left:-200px;animation: zoomIn .5s both">
+    <img src="img/utilisation-chaussure.jpg" alt="" style="animation:kenburns 3.2s linear both">
+  </div>
+  <div class="tag yel" style="left:20px;top:300px;--r:-6deg;animation-delay:.9s">Sécurité</div>
+  <div class="tag wht" style="right:20px;top:420px;--r:6deg;animation-delay:1.3s">Baskets</div>
+  <div class="tag grn" style="left:30px;top:560px;--r:4deg;animation-delay:1.7s">Ville ✂️ à ta taille</div>
+</section>
+
+<!-- 8. Appel à l'action (sans prix) -->
+<section class="scene bg-green rays" data-start="23.6" data-end="28" data-caption-top="650"
+  data-caption="Écris-nous sur WhatsApp. Tu paies à la livraison !">
+  <h1 class="title" style="font-size:62px">Commande<br>sur <b>WhatsApp</b> 👇</h1>
+  <div class="cta" style="top:300px;animation: popIn .4s both, pulse .8s .4s ease-in-out infinite">
+    <svg viewBox="0 0 24 24"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+    Écris-nous
+  </div>
+  <div class="tag wht" style="left:50px;top:460px;--r:-3deg;animation-delay:.7s">🚚 Livraison gratuite</div>
+  <div class="tag yel" style="right:50px;top:530px;--r:3deg;animation-delay:1.1s">💵 Paie à la livraison</div>
+  <div class="logo" style="top:820px;animation: slideUp .4s 1.4s both">BOH<b>FLEX</b></div>
+</section>
+<script>
+/* Insère personnage + icônes */
+document.querySelectorAll("[data-guy]").forEach(function (el) {
+  el.replaceWith(document.getElementById("guy-tpl").content.cloneNode(true));
+});
+document.querySelectorAll("[data-check]").forEach(function (el) {
+  el.replaceWith(document.getElementById("check-tpl").content.cloneNode(true));
+});
+/* Le personnage sourit à partir de la scène produit */
+var scenes = Array.prototype.slice.call(document.querySelectorAll(".scene"));
+
+/* Sous-titres mot à mot */
+scenes.forEach(function (s) {
+  var c = document.createElement("div");
+  c.className = "caption";
+  if (s.dataset.captionTop) c.style.top = s.dataset.captionTop + "px";
+  c.innerHTML = s.dataset.caption.split(" ").map(function (w) { return "<span>" + w + "</span> "; }).join("");
+  s.appendChild(c);
+});
+
+window.DURATION = 28;
+
+/* Rendu déterministe à l'instant t (secondes) — utilisé pour l'export vidéo */
+window.renderAt = function (t) {
+  scenes.forEach(function (s) {
+    var a = +s.dataset.start, b = +s.dataset.end, on = t >= a && t < b;
+    s.classList.toggle("on", on);
+    if (!on) return;
+    var local = (t - a) * 1000;
+    s.getAnimations({ subtree: true }).forEach(function (an) { an.pause(); an.currentTime = local; });
+    var words = s.querySelectorAll(".caption span");
+    var speak = (b - a) * 0.85, per = speak / words.length;
+    words.forEach(function (w, i) {
+      var ws = i * per;
+      w.classList.toggle("seen", t - a >= ws);
+      w.classList.toggle("now", t - a >= ws && t - a < ws + per);
+    });
+  });
+};
+
+/* Lecture en temps réel quand on ouvre la page dans un navigateur */
+if (!/[?&]export/.test(location.search)) {
+  var t0 = performance.now();
+  (function loop() {
+    var t = ((performance.now() - t0) / 1000) % window.DURATION;
+    window.renderAt(t);
+    requestAnimationFrame(loop);
+  })();
+}
+</script>
+</body>
+</html>

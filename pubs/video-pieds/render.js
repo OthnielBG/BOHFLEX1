@@ -10,7 +10,7 @@ const path = require('path'), fs = require('fs');
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 });
-  await p.goto('file://' + path.resolve(__dirname, 'pub.html') + '?export', { waitUntil: 'networkidle' });
+  await p.goto('file://' + path.resolve(__dirname, process.env.PAGE || 'pub.html') + '?export', { waitUntil: 'networkidle' });
   await p.evaluate(() => document.fonts.ready);
   console.log('Barlow chargée :', await p.evaluate(() => document.fonts.check('900 40px "Barlow Condensed"')));
   const dur = await p.evaluate(() => window.DURATION);
@@ -22,7 +22,7 @@ const path = require('path'), fs = require('fs');
   await b.close();
   if (!only.length) {
     execFileSync('ffmpeg', ['-y', '-v', 'error', '-framerate', String(fps), '-i', `${out}/f%04d.jpg`,
-      '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-movflags', '+faststart', path.resolve(__dirname, 'pub-bohflex-pieds.mp4')]);
-    console.log('OK → pub-bohflex-pieds.mp4');
+      '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-movflags', '+faststart', path.resolve(__dirname, process.env.OUT || 'pub-bohflex-pieds.mp4')]);
+    console.log('OK → ' + (process.env.OUT || 'pub-bohflex-pieds.mp4'));
   }
 })();
