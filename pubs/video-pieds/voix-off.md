@@ -12,18 +12,18 @@ Conseils d'enregistrement :
 
 | Temps | À l'écran | Voix off |
 |---|---|---|
-| 0 – 3 s | Tes pieds te font mal le soir ? | [ton complice] Si tes pieds te font mal après le boulot… |
-| 3 – 6 s | 12h debout… | [un peu plaintif] Ça brûle, ça tire, t'as plus envie de marcher. |
+| 0 – 3 s | Tes pieds te font mal le soir ? | [ton complice] Tes pieds te font mal après le boulot ? |
+| 3 – 6 s | 12h debout… | [un peu plaintif] Ça brûle, ça tire, tu n'en peux plus. |
 | 6 – 9 s | Découvre BOHFLEX | [ton qui se relève, énergique] Alors découvre les semelles BOHFLEX ! |
-| 9 – 12,4 s | Soulagement immédiat | Des picots massants : tu sens la différence dès le premier pas. |
+| 9 – 12,4 s | Soulagement immédiat | Tu sens la différence dès le premier pas. |
 | 12,4 – 15,6 s | Confort toute la journée | Du matin au soir, tes pieds restent légers. |
-| 15,6 – 20,4 s | BOHFLEX vs les autres | Elles massent à chaque pas, elles amortissent les chocs, et elles gardent leur forme. Rien à voir avec les semelles ordinaires. |
-| 20,4 – 23,6 s | Dans toutes tes chaussures | Tu glisses dans ta chaussure, tu découpes à ta taille, c'est prêt. |
-| 23,6 – 28 s | Commande sur WhatsApp | [ton direct, souriant] Écris-nous sur WhatsApp. Livraison gratuite, et tu paies seulement à la livraison ! |
+| 15,6 – 20,4 s | BOHFLEX vs les autres | Ça masse, ça amortit, ça dure. Rien à voir avec les autres. |
+| 20,4 – 23,6 s | Dans toutes tes chaussures | Tu glisses dans ta chaussure, c'est prêt. |
+| 23,6 – 28 s | Commande sur WhatsApp | [ton direct, souriant] Écris-nous sur WhatsApp. Livraison gratuite, paiement à la livraison ! |
 
 Texte en continu :
 
-> Si tes pieds te font mal après le boulot… Ça brûle, ça tire, t'as plus envie de marcher. Alors découvre les semelles BOHFLEX ! Des picots massants : tu sens la différence dès le premier pas. Du matin au soir, tes pieds restent légers. Elles massent à chaque pas, elles amortissent les chocs, et elles gardent leur forme. Rien à voir avec les semelles ordinaires. Tu glisses dans ta chaussure, tu découpes à ta taille, c'est prêt. Écris-nous sur WhatsApp. Livraison gratuite, et tu paies seulement à la livraison !
+> Tes pieds te font mal après le boulot ? Ça brûle, ça tire, tu n'en peux plus. Alors découvre les semelles BOHFLEX ! Tu sens la différence dès le premier pas. Du matin au soir, tes pieds restent légers. Ça masse, ça amortit, ça dure. Rien à voir avec les autres. Tu glisses dans ta chaussure, c'est prêt. Écris-nous sur WhatsApp. Livraison gratuite, paiement à la livraison !
 
 ---
 
@@ -31,18 +31,18 @@ Texte en continu :
 
 | Temps | À l'écran | Voix off |
 |---|---|---|
-| 0 – 3,6 s | Tu protèges ton téléphone ? | [ton curieux, qui interpelle] Ton téléphone, tu lui mets une coque avant qu'il tombe, non ? |
+| 0 – 3,6 s | Tu protèges ton téléphone ? | [ton curieux, qui interpelle] Tu mets une coque à ton téléphone, non ? |
 | 3,6 – 6,6 s | Et tes pieds ? | [petite pause] Et tes pieds ? Ils te portent toute la journée. |
 | 6,6 – 9,8 s | 10 000 pas | Des milliers de pas, chaque jour, sans pause. |
-| 9,8 – 14 s | N'attends pas d'avoir mal | [plus sérieux] N'attends pas d'avoir mal pour t'en occuper. Prends les devants. |
+| 9,8 – 14 s | N'attends pas d'avoir mal | [plus sérieux] N'attends pas d'avoir mal pour t'en occuper. |
 | 14 – 17,6 s | La coque de tes pieds | [fier, énergique] BOHFLEX, c'est la coque de tes pieds. |
-| 17,6 – 21,6 s | Protège tes pieds dès aujourd'hui | Chaque pas est amorti, ça masse en marchant, et le soir, tes pieds sont moins fatigués. |
+| 17,6 – 21,6 s | Protège tes pieds dès aujourd'hui | Chaque pas amorti, et le soir, des pieds moins fatigués. |
 | 21,6 – 24,6 s | Pas mal aux pieds ? Garde ça | [souriant] Tu n'as pas mal ? Parfait. Garde ça comme ça ! |
-| 24,6 – 29 s | Commande sur WhatsApp | Écris-nous sur WhatsApp. Livraison gratuite, et tu paies seulement à la livraison ! |
+| 24,6 – 29 s | Commande sur WhatsApp | Écris-nous sur WhatsApp. Livraison gratuite, paiement à la livraison ! |
 
 Texte en continu :
 
-> Ton téléphone, tu lui mets une coque avant qu'il tombe, non ? Et tes pieds ? Ils te portent toute la journée. Des milliers de pas, chaque jour, sans pause. N'attends pas d'avoir mal pour t'en occuper. Prends les devants. BOHFLEX, c'est la coque de tes pieds. Chaque pas est amorti, ça masse en marchant, et le soir, tes pieds sont moins fatigués. Tu n'as pas mal ? Parfait. Garde ça comme ça ! Écris-nous sur WhatsApp. Livraison gratuite, et tu paies seulement à la livraison !
+> Tu mets une coque à ton téléphone, non ? Et tes pieds ? Ils te portent toute la journée. Des milliers de pas, chaque jour, sans pause. N'attends pas d'avoir mal pour t'en occuper. BOHFLEX, c'est la coque de tes pieds. Chaque pas amorti, et le soir, des pieds moins fatigués. Tu n'as pas mal ? Parfait. Garde ça comme ça ! Écris-nous sur WhatsApp. Livraison gratuite, paiement à la livraison !
 
 ---
 
