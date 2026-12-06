@@ -197,8 +197,7 @@ def offer_card(oid, pairs, best=False):
 OFFERS = f"""<div class="offers">
   {offer_card("2", 2)}
   {offer_card("3", 3, best=True)}
-</div>
-<p class="center small muted" style="margin-top:16px">Prix barré = prix unitaire de référence × nombre de paires.</p>"""
+</div>"""
 
 # Avis clients.
 # - Si le fichier data/avis.csv existe (avis réels exportés de l'ancienne boutique, nettoyés : SANS e-mails),
@@ -356,9 +355,9 @@ FEATURES = [
     ("wave", "Amorti moelleux", "La mousse absorbe les chocs, même sur sol dur."),
     ("wind", "Aération respirante", "Des perforations qui laissent respirer le pied."),
     ("shield", "Talon renforcé", "Plus de maintien là où le pied appuie le plus."),
-    ("scissors", "Découpable à votre pointure", "Du 35 au 46, d'un simple coup de ciseaux."),
+    ("scissors", "Découpable à votre pointure", ""),
 ]
-features_html = "".join(f'<li>{ic(i)}<div><b>{t}</b><span>{d}</span></div></li>' for i, t, d in FEATURES)
+features_html = "".join(f'<li>{ic(i)}<div><b>{t}</b>{f"<span>{d}</span>" if d else ""}</div></li>' for i, t, d in FEATURES)
 
 PEOPLE = [
     ("bohflex-securite", "Sécurité", "12 h debout, de jour comme de nuit", "Agent de sécurité tenant un paquet de semelles BOHFLEX devant une résidence"),
@@ -637,7 +636,6 @@ product_body = f"""
         <tbody>{sizes_rows}</tbody>
       </table>
     </div>
-    <div class="tip">{ic("scissors")}<p><strong>La semelle se découpe suivant la pointure.</strong> Posez votre ancienne semelle dessus, tracez le contour et découpez avec des ciseaux le long du trait correspondant à votre pointure. <span class="muted">(Longueurs indicatives.)</span></p></div>
   </div>
 </section>
 
@@ -668,7 +666,7 @@ PRODUCT_LD = """<script type="application/ld+json">
 </script>
 """
 
-page("produit.html", "Semelles Confort BOHFLEX — 2 paires 6 500 FCFA | Livraison gratuite CI",
+page("produit.html", "Semelles Orthopédiques BOHFLEX - 2 paires 6 500 FCFA | Livraison gratuite CI",
      "Semelles massantes BOHFLEX : nodules de massage, soutien de la voûte, amorti moelleux. Se découpent de la pointure 35 à 46. Paiement à la livraison partout en Côte d'Ivoire.",
      product_body, extra_head=PRODUCT_LD)
 
