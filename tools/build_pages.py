@@ -54,7 +54,7 @@ def header(active):
     links = "".join(
         f'<a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in NAV
     )
-    return f"""<div class="topbar"><strong>Offre spéciale : 3 paires à 7 500 FCFA</strong> · Livraison et expédition partout en Côte d'Ivoire</div>
+    return f"""<div class="topbar">{ic("gift", "icon topbar__gift")}<strong>Offre spéciale : 3 paires à 7 500 FCFA</strong> · Livraison et expédition partout en Côte d'Ivoire</div>
 <header class="header">
   <div class="container header__inner">
     <a class="logo" href="index.html" aria-label="BOHFLEX — accueil">
@@ -398,13 +398,6 @@ index_body = f"""
   <div class="container hero-video__grid">
     <div class="hero-video__frame">
       {hero_media()}
-      <div class="hero-video__overlay">
-        <div class="hero__prices">
-          <span><b>2 paires</b> <span data-price="2"></span></span>
-          <span class="is-best"><b>3 paires</b> <span data-price="3"></span></span>
-        </div>
-        <a class="btn btn--primary btn--block" href="commander.html" data-order-link>Commander maintenant</a>
-      </div>
       <button class="hero-video__play" type="button" aria-label="Lire la vidéo" hidden>{ic("play")}</button>
     </div>
     <div class="hero-video__side">

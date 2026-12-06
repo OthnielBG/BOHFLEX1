@@ -772,3 +772,4 @@ body.page-order .topbar, body.page-order .footer { display: none; }
 /* Signes en photo */
 .sign--photo { padding: 0 0 12px; overflow: hidden; }
 .sign--photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; margin-bottom: 8px; }
+.topbar__gift { display: inline-block; width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; color: var(--orange); }
