@@ -88,11 +88,29 @@
   function initGallery() {
     var main = $(".gallery__main");
     if (!main) return;
+    var vid = $("video", main);
+    if (vid) {
+      var pr = vid.play();
+      if (pr && pr.catch) pr.catch(function () {});
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (en) {
+          en.forEach(function (e) {
+            if (!vid.isConnected) return;
+            if (e.isIntersecting) vid.play().catch(function () {}); else vid.pause();
+          });
+        }, { threshold: 0.2 }).observe(main);
+      }
+    }
     $$(".gallery__thumbs button").forEach(function (b) {
       b.addEventListener("click", function () {
         $$(".gallery__thumbs button").forEach(function (x) { x.setAttribute("aria-current", "false"); });
         b.setAttribute("aria-current", "true");
-        main.innerHTML = b.innerHTML;
+        if (vid && b.hasAttribute("data-video")) {
+          main.innerHTML = ""; main.appendChild(vid); vid.play().catch(function () {});
+        } else {
+          if (vid) vid.pause();
+          main.innerHTML = b.innerHTML;
+        }
       });
     });
   }

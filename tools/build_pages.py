@@ -532,14 +532,35 @@ HOW_ORDER = f"""<section class="section">
   </div>
 </section>"""
 
+GALLERY_VIDEO = (f'<video class="gallery__video" autoplay muted loop playsinline preload="auto" width="1000" height="1000" '
+                 f'poster="assets/video/bohflex-banniere.webp" aria-label="Vidéo de présentation des semelles BOHFLEX">'
+                 f'<source src="{HERO_VIDEO}" type="video/mp4"></video>')
+
+# Avant / Après : déposez assets/img/avant-600.webp, avant-1000.webp, apres-600.webp, apres-1000.webp
+# (photos carrées). Tant qu'elles manquent, un emplacement vide s'affiche.
+def _ba(name, label):
+    if (OUT / f"assets/img/{name}-600.webp").exists():
+        media = pic(name, label + " BOHFLEX")
+    else:
+        media = f'<div class="ba__empty">{ic("image")}<span>Photo « {label} » à venir</span></div>'
+    return f'<figure class="ba__item">{media}<figcaption class="ba__tag ba__tag--{name}">{label}</figcaption></figure>'
+BEFORE_AFTER = f"""<section class="section" id="avant-apres">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Avant / Après</span><h2>La différence en images</h2></div>
+    <div class="ba">{_ba("avant", "Avant")}{_ba("apres", "Après")}</div>
+    <p class="center" style="margin-top:22px"><a class="btn btn--primary" href="commander.html" data-order-link>Je veux ce confort</a></p>
+  </div>
+</section>"""
+
 product_body = f"""
 <div class="container">
   <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> › Semelles Confort BOHFLEX</nav>
   <section class="product">
     <div class="gallery">
-      <div class="gallery__main">{pic("bohflex-hero", ALT_HERO, eager=True)}</div>
+      <div class="gallery__main">{GALLERY_VIDEO}</div>
       <div class="gallery__thumbs">
-        <button type="button" aria-current="true" aria-label="Photo : les semelles">{pic("bohflex-hero", ALT_HERO)}</button>
+        <button type="button" aria-current="true" aria-label="Vidéo de présentation" data-video><img src="assets/video/bohflex-banniere.webp" alt="" loading="lazy" decoding="async" width="1000" height="1000"><span class="thumb-play">{ic("play")}</span></button>
+        <button type="button" aria-current="false" aria-label="Photo : les semelles">{pic("bohflex-hero", ALT_HERO)}</button>
         <button type="button" aria-current="false" aria-label="Photo : les caractéristiques">{pic("bohflex-details", ALT_DETAILS)}</button>
         <button type="button" aria-current="false" aria-label="Photo : en situation">{pic("bohflex-securite", "Agent de sécurité tenant un paquet de semelles BOHFLEX")}</button>
         <button type="button" aria-current="false" aria-label="Photo : comment les utiliser">{pic("bohflex-utiliser", ALT_HOW)}</button>
@@ -584,6 +605,8 @@ product_body = f"""
     <p class="center small muted" style="margin-top:12px">BOHFLEX est un produit de confort. En cas de douleur persistante, consultez un professionnel de santé.</p>
   </div>
 </section>
+
+{BEFORE_AFTER}
 
 <section class="section">
   <div class="container split">
