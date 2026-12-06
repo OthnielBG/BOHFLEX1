@@ -15,8 +15,9 @@ Elles ne sont pas chargées par le site lui-même et n'ont aucun effet pour les 
 | modern-web-design | freshtechbro/claudedesignskills (1da73fe) | Tendances et bonnes pratiques de design web |
 | scroll-reveal-libraries | freshtechbro/claudedesignskills | Apparitions au défilement (pages de vente) |
 | animejs | freshtechbro/claudedesignskills | Animations légères en JavaScript sans framework |
+| unslop | heydamir/unslop (8091f22) | Retire l'aspect « fait par une IA » d'une interface : couleurs, espacements, textes, visuels |
 
 Non retenues : skills 3D (Three.js, Babylon, Blender…), React / React Native, Swift — inadaptées à un site
 léger en HTML/CSS/JS destiné à la 3G.
 
-Licences : MIT (voir les fichiers LICENSE-*.txt).
+Licences : MIT, sauf unslop en CC BY 4.0 (créé par Damir Sokolovsky) ; voir les fichiers LICENSE-*.txt.
