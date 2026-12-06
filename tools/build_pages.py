@@ -566,7 +566,7 @@ product_body = f"""
           {picker()}
         </fieldset>
       </form>
-      <p class="swatches">Coloris au choix pour chaque paire :
+      <p class="swatches">Couleurs disponibles :
         <span><i style="background:#E8571A"></i>Orange</span><span><i style="background:#1C1C1C"></i>Noir</span><span><i style="background:#9A9DA1"></i>Gris</span></p>
       <a class="btn btn--primary btn--block btn--xl" href="commander.html?offre=3" data-order-link>Je commande mes semelles</a>
       <p class="pay-note">{ic("truck")} Livraison gratuite · {ic("cash")} Paiement à la réception</p>
