@@ -786,3 +786,5 @@ body.page-order .topbar, body.page-order .footer { display: none; }
 .ba__empty .icon { width: 30px; height: 30px; }
 .ba__tag { position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 4px; font-weight: 700; font-size: .8rem; background: var(--black); color: #fff; }
 .ba__tag--apres { background: var(--orange); }
+.video-box { border-radius: 6px; overflow: hidden; background: #1a1a1a; aspect-ratio: 1; }
+.video-box video { display: block; width: 100%; height: 100%; object-fit: cover; }

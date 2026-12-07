@@ -49,7 +49,6 @@
     <div class="order-item__price"><b id="sum-price"></b><a href="produit.html#offre" id="change-offer">Changer</a></div>
   </div>
   <form id="order-form" novalidate>
-    <p class="notice" id="welcome-back" hidden>Bon retour <strong></strong> ! Vos informations sont pré-remplies.</p>
     <div class="field">
       <label for="name">Nom complet</label>
       <input class="input" id="name" name="name" type="text" autocomplete="name" placeholder="Ex : Aminata Koné" required>
@@ -63,28 +62,25 @@
       </div>
       <div class="field__error">10 chiffres (ex : 07 00 00 00 00)</div>
     </div>
-    <div class="field-row">
-      <div class="field">
-        <label for="commune">Commune / Ville</label>
-        <select class="select" id="commune" name="commune" required><option value="">Choisir…</option><optgroup label="Abidjan"><option value="Abidjan - Abobo">Abobo</option><option value="Abidjan - Adjamé">Adjamé</option><option value="Abidjan - Anyama">Anyama</option><option value="Abidjan - Attécoubé">Attécoubé</option><option value="Abidjan - Bingerville">Bingerville</option><option value="Abidjan - Cocody">Cocody</option><option value="Abidjan - Koumassi">Koumassi</option><option value="Abidjan - Marcory">Marcory</option><option value="Abidjan - Plateau">Plateau</option><option value="Abidjan - Port-Bouët">Port-Bouët</option><option value="Abidjan - Songon">Songon</option><option value="Abidjan - Treichville">Treichville</option><option value="Abidjan - Yopougon">Yopougon</option></optgroup><optgroup label="Intérieur du pays"><option value="Abengourou">Abengourou</option><option value="Aboisso">Aboisso</option><option value="Adzopé">Adzopé</option><option value="Agboville">Agboville</option><option value="Bondoukou">Bondoukou</option><option value="Bouaflé">Bouaflé</option><option value="Bouaké">Bouaké</option><option value="Dabou">Dabou</option><option value="Daloa">Daloa</option><option value="Divo">Divo</option><option value="Ferkessédougou">Ferkessédougou</option><option value="Gagnoa">Gagnoa</option><option value="Grand-Bassam">Grand-Bassam</option><option value="Issia">Issia</option><option value="Jacqueville">Jacqueville</option><option value="Korhogo">Korhogo</option><option value="Man">Man</option><option value="Odienné">Odienné</option><option value="San-Pédro">San-Pédro</option><option value="Sassandra">Sassandra</option><option value="Soubré">Soubré</option><option value="Séguéla">Séguéla</option><option value="Tiassalé">Tiassalé</option><option value="Toumodi">Toumodi</option><option value="Yamoussoukro">Yamoussoukro</option></optgroup><option value="autre">Autre ville…</option></select>
-        <div class="field__error">Choisissez</div>
-      </div>
-      <div class="field">
-        <label for="address">Quartier, repère</label>
-        <input class="input" id="address" name="address" type="text" autocomplete="street-address" placeholder="Ex : Angré, pharmacie" required>
-        <div class="field__error">Pour le livreur</div>
-      </div>
+    <div class="field">
+      <label for="commune">Commune / Ville</label>
+      <select class="select" id="commune" name="commune" required><option value="">Choisir…</option><optgroup label="Abidjan"><option value="Abidjan - Abobo">Abobo</option><option value="Abidjan - Adjamé">Adjamé</option><option value="Abidjan - Anyama">Anyama</option><option value="Abidjan - Attécoubé">Attécoubé</option><option value="Abidjan - Bingerville">Bingerville</option><option value="Abidjan - Cocody">Cocody</option><option value="Abidjan - Koumassi">Koumassi</option><option value="Abidjan - Marcory">Marcory</option><option value="Abidjan - Plateau">Plateau</option><option value="Abidjan - Port-Bouët">Port-Bouët</option><option value="Abidjan - Songon">Songon</option><option value="Abidjan - Treichville">Treichville</option><option value="Abidjan - Yopougon">Yopougon</option></optgroup><optgroup label="Intérieur du pays"><option value="Abengourou">Abengourou</option><option value="Aboisso">Aboisso</option><option value="Adzopé">Adzopé</option><option value="Agboville">Agboville</option><option value="Bondoukou">Bondoukou</option><option value="Bouaflé">Bouaflé</option><option value="Bouaké">Bouaké</option><option value="Dabou">Dabou</option><option value="Daloa">Daloa</option><option value="Divo">Divo</option><option value="Ferkessédougou">Ferkessédougou</option><option value="Gagnoa">Gagnoa</option><option value="Grand-Bassam">Grand-Bassam</option><option value="Issia">Issia</option><option value="Jacqueville">Jacqueville</option><option value="Korhogo">Korhogo</option><option value="Man">Man</option><option value="Odienné">Odienné</option><option value="San-Pédro">San-Pédro</option><option value="Sassandra">Sassandra</option><option value="Soubré">Soubré</option><option value="Séguéla">Séguéla</option><option value="Tiassalé">Tiassalé</option><option value="Toumodi">Toumodi</option><option value="Yamoussoukro">Yamoussoukro</option></optgroup><option value="autre">Autre ville…</option></select>
+      <div class="field__error">Choisissez votre commune ou votre ville</div>
     </div>
     <div class="field" id="field-other" hidden>
       <input class="input" id="city-other" name="city_other" type="text" autocomplete="address-level2" placeholder="Nom de votre ville">
       <div class="field__error">Indiquez votre ville</div>
     </div>
     <div class="field">
+      <label for="address">Quartier, repère</label>
+      <input class="input" id="address" name="address" type="text" autocomplete="street-address" placeholder="Ex : Angré 8e tranche, près de la pharmacie" required>
+      <div class="field__error">Un quartier et un repère pour le livreur</div>
+    </div>
+    <div class="field">
       <label>Pointure et coloris de chaque paire</label>
       <div class="pairs" id="sizes"></div>
     </div>
     <button class="btn btn--primary btn--block btn--xl" type="submit">Commander · <span id="submit-total"></span></button>
-    <p class="order-note"><svg class="icon" aria-hidden="true"><use href="#i-cash"/></svg> Paiement à la livraison · <svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg> Livraison gratuite</p>
   </form>
 </div>
 

@@ -534,7 +534,7 @@ HOW_ORDER = f"""<section class="section">
   </div>
 </section>"""
 
-GALLERY_VIDEO = (f'<video class="gallery__video" autoplay muted loop playsinline preload="auto" width="1000" height="1000" '
+GALLERY_VIDEO = (f'<video class="gallery__video" muted loop playsinline preload="none" width="1000" height="1000" '
                  f'poster="assets/video/bohflex-banniere.webp" aria-label="Vidéo de présentation des semelles BOHFLEX">'
                  f'<source src="{HERO_VIDEO}" type="video/mp4"></video>')
 
@@ -559,10 +559,9 @@ product_body = f"""
   <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> › Semelles Confort BOHFLEX</nav>
   <section class="product">
     <div class="gallery">
-      <div class="gallery__main">{GALLERY_VIDEO}</div>
+      <div class="gallery__main">{pic("bohflex-hero", ALT_HERO, eager=True)}</div>
       <div class="gallery__thumbs">
-        <button type="button" aria-current="true" aria-label="Vidéo de présentation" data-video><img src="assets/video/bohflex-banniere.webp" alt="" loading="lazy" decoding="async" width="1000" height="1000"><span class="thumb-play">{ic("play")}</span></button>
-        <button type="button" aria-current="false" aria-label="Photo : les semelles">{pic("bohflex-hero", ALT_HERO, sizes=THUMB)}</button>
+        <button type="button" aria-current="true" aria-label="Photo : les semelles">{pic("bohflex-hero", ALT_HERO, sizes=THUMB)}</button>
         <button type="button" aria-current="false" aria-label="Photo : les caractéristiques">{pic("bohflex-details", ALT_DETAILS, sizes=THUMB)}</button>
         <button type="button" aria-current="false" aria-label="Photo : en situation">{pic("bohflex-securite", "Agent de sécurité tenant un paquet de semelles BOHFLEX", sizes=THUMB)}</button>
         <button type="button" aria-current="false" aria-label="Photo : comment les utiliser">{pic("bohflex-utiliser", ALT_HOW, sizes=THUMB)}</button>
@@ -636,6 +635,18 @@ product_body = f"""
 
 {reviews_section(8)}
 
+<section class="section section--soft" id="video">
+  <div class="container split">
+    <div class="split__media"><div class="video-box">{GALLERY_VIDEO}</div></div>
+    <div>
+      <span class="eyebrow">En vidéo</span>
+      <h2>Regardez l'amorti en action</h2>
+      <p class="muted">Le talon s'enfonce, la semelle absorbe le choc puis reprend sa forme. C'est cet amorti qui soulage vos pieds à chaque pas, du matin au soir.</p>
+      <p style="margin-top:18px"><a class="btn btn--primary" href="commander.html" data-order-link>Je commande mes semelles</a></p>
+    </div>
+  </div>
+</section>
+
 {HOW_ORDER}
 
 <section class="section section--soft" id="offres">
@@ -708,7 +719,6 @@ order_body = f"""
     <div class="order-item__price"><b id="sum-price"></b><a href="produit.html#offre" id="change-offer">Changer</a></div>
   </div>
   <form id="order-form" novalidate>
-    <p class="notice" id="welcome-back" hidden>Bon retour <strong></strong> ! Vos informations sont pré-remplies.</p>
     <div class="field">
       <label for="name">Nom complet</label>
       <input class="input" id="name" name="name" type="text" autocomplete="name" placeholder="Ex : Aminata Koné" required>
@@ -722,28 +732,25 @@ order_body = f"""
       </div>
       <div class="field__error">10 chiffres (ex : 07 00 00 00 00)</div>
     </div>
-    <div class="field-row">
-      <div class="field">
-        <label for="commune">Commune / Ville</label>
-        <select class="select" id="commune" name="commune" required>{city_options}</select>
-        <div class="field__error">Choisissez</div>
-      </div>
-      <div class="field">
-        <label for="address">Quartier, repère</label>
-        <input class="input" id="address" name="address" type="text" autocomplete="street-address" placeholder="Ex : Angré, pharmacie" required>
-        <div class="field__error">Pour le livreur</div>
-      </div>
+    <div class="field">
+      <label for="commune">Commune / Ville</label>
+      <select class="select" id="commune" name="commune" required>{city_options}</select>
+      <div class="field__error">Choisissez votre commune ou votre ville</div>
     </div>
     <div class="field" id="field-other" hidden>
       <input class="input" id="city-other" name="city_other" type="text" autocomplete="address-level2" placeholder="Nom de votre ville">
       <div class="field__error">Indiquez votre ville</div>
     </div>
     <div class="field">
+      <label for="address">Quartier, repère</label>
+      <input class="input" id="address" name="address" type="text" autocomplete="street-address" placeholder="Ex : Angré 8e tranche, près de la pharmacie" required>
+      <div class="field__error">Un quartier et un repère pour le livreur</div>
+    </div>
+    <div class="field">
       <label>Pointure et coloris de chaque paire</label>
       <div class="pairs" id="sizes"></div>
     </div>
     <button class="btn btn--primary btn--block btn--xl" type="submit">Commander · <span id="submit-total"></span></button>
-    <p class="order-note">{ic("cash")} Paiement à la livraison · {ic("truck")} Livraison gratuite</p>
   </form>
 </div>
 

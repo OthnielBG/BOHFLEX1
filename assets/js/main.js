@@ -88,31 +88,13 @@
   function initGallery() {
     var main = $(".gallery__main");
     if (!main) return;
-    var vid = $("video", main);
-    if (vid) {
-      var pr = vid.play();
-      if (pr && pr.catch) pr.catch(function () {});
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(function (en) {
-          en.forEach(function (e) {
-            if (!vid.isConnected) return;
-            if (e.isIntersecting) vid.play().catch(function () {}); else vid.pause();
-          });
-        }, { threshold: 0.2 }).observe(main);
-      }
-    }
     $$(".gallery__thumbs button").forEach(function (b) {
       b.addEventListener("click", function () {
         $$(".gallery__thumbs button").forEach(function (x) { x.setAttribute("aria-current", "false"); });
         b.setAttribute("aria-current", "true");
-        if (vid && b.hasAttribute("data-video")) {
-          main.innerHTML = ""; main.appendChild(vid); vid.play().catch(function () {});
-        } else {
-          if (vid) vid.pause();
-          main.innerHTML = b.innerHTML;
-          var im = $("img", main);
-          if (im) { im.sizes = "(min-width: 900px) 520px, 100vw"; im.loading = "eager"; }
-        }
+        main.innerHTML = b.innerHTML;
+        var im = $("img", main);
+        if (im) { im.sizes = "(min-width: 900px) 520px, 100vw"; im.loading = "eager"; }
       });
     });
   }
@@ -135,6 +117,17 @@
         entries.forEach(function (e) { if (!e.isIntersecting) v.pause(); else if (v.hasAttribute("autoplay")) v.play().catch(function () {}); });
       }, { threshold: 0.2 }).observe(v);
     }
+  }
+
+  /* ---------- Vidéo de la page produit : chargée et lancée seulement quand on arrive dessus ---------- */
+  function initSectionVideo() {
+    var v = $("video.gallery__video");
+    if (!v) return;
+    function go() { v.preload = "auto"; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    if (!("IntersectionObserver" in window)) { go(); return; }
+    new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) go(); else v.pause(); });
+    }, { rootMargin: "200px 0px", threshold: 0.1 }).observe(v);
   }
 
   /* ---------- Sélecteur d'offre (page produit) ---------- */
@@ -464,6 +457,7 @@
   initMenu();
   initGallery();
   initHeroVideo();
+  initSectionVideo();
   initProductPicker();
   initOrderForm();
   initTracking();
