@@ -3,3 +3,10 @@
   Cache-Control: no-cache
 /gestion/sw.js
   Cache-Control: no-cache
+
+# Sécurité : aucune page du site ni de l'appli ne peut être affichée à l'intérieur d'un autre site
+/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
