@@ -281,6 +281,19 @@
     return '<div class="thumb thumb--' + (u || "x") + '"' + (size ? ' style="width:' + size + "px;height:" + size + 'px"' : "") + ">" +
       (src ? '<img src="' + esc(src) + '" alt="" loading="lazy">' : ico(uniIcon(u), "i--lg")) + (extra ? '<span class="more">' + extra + "</span>" : "") + "</div>";
   }
+  // Coloris par paire, lus dans les notes envoyées par le site : « Coloris : 43/44 Noir, 39/40 Gris »
+  var COLORS = { orange: "#E8571A", noir: "#1C1C1C", gris: "#9A9DA1" };
+  function colorPlan(o) {
+    var m = /Coloris\s*:\s*([^\n·]+)/i.exec(o.notes || ""), plan = {};
+    if (!m) return plan;
+    m[1].split(",").forEach(function (part) {
+      var w = part.trim().split(/\s+/), col = w.length > 1 ? w.pop() : "", size = w.join(" ");
+      if (!col) return;
+      (plan[size] = plan[size] || []).push(col);
+    });
+    return plan;
+  }
+  function colorSlug(c) { return String(c || "").toLowerCase().normalize("NFD").replace(/[^a-z]/g, ""); }
   function orderThumb(o) {
     var items = o.order_items || [];
     var src = items.length ? variantImage(items[0].variant_id) : "";
@@ -646,9 +659,16 @@
     var items = o.order_items || [];
     var body =
       '<div class="btn-row" style="margin-bottom:12px;align-items:center">' + pill(o.univers, UNI[o.univers]) + statusPill(o.status) + '<span class="muted small">' + esc(o.ref) + " · " + ago(o.created_at) + "</span></div>" +
-      '<div class="gallery">' + items.map(function (i) {
-        return "<figure>" + thumb(variantImage(i.variant_id), o.univers) + "<figcaption>" + esc(variantName(i.variant_id, false)) + (i.qty > 1 ? " ×" + i.qty : "") + "</figcaption></figure>";
-      }).join("") + "</div>" +
+      '<div class="gallery">' + (function () {
+        var plan = colorPlan(o);
+        return items.map(function (i) {
+          var label = variantName(i.variant_id, false), v = variant(i.variant_id);
+          var col = (v && plan[v.label] && plan[v.label].shift()) || "", slug = colorSlug(col);
+          var dot = col ? '<span class="cdot" style="background:' + (COLORS[slug] || "#ccc") + '"></span>' : "";
+          return '<figure class="' + (slug ? "col-" + slug : "") + '">' + thumb(variantImage(i.variant_id), o.univers) +
+            "<figcaption>" + dot + esc(label) + (col ? " · " + esc(col) : "") + (i.qty > 1 ? " ×" + i.qty : "") + "</figcaption></figure>";
+        }).join("");
+      })() + "</div>" +
       '<div class="hero-amount"><div><small class="muted">' + (o.status === "livree" ? "Encaissé" : o.prepaid_amount ? "Reste à encaisser" : "À encaisser à la livraison") + "</small><br><b>" +
       money(o.status === "livree" ? o.collected_amount : toCollect(o)) + '</b></div><div class="right small muted">Total ' + money(o.total_amount) + (o.prepaid_amount ? "<br>Avance " + money(o.prepaid_amount) : "") + "</div></div>" +
       '<div class="rows">' +
@@ -658,7 +678,7 @@
       '<div class="rowi">' + ico("truck") + "<div>" + (o.mode === "expedition" ? "Expédition intérieur" : "Livraison Abidjan") +
       "<small>" + [o.courier_id ? memberName(o.courier_id) : "Pas encore de livreur", o.delivery_date ? "le " + fday(o.delivery_date) : "", can("gerant") && o.delivery_cost ? "frais " + money(o.delivery_cost) : ""].filter(Boolean).map(esc).join(" · ") + "</small></div></div>" +
       '<div class="rowi">' + ico("send") + "<div>" + esc(SOURCES[o.source] || o.source) + (o.utm ? "<small>" + esc(o.utm) + "</small>" : "") + "</div></div>" +
-      (o.notes ? '<div class="rowi">' + ico("note") + '<div style="white-space:pre-wrap">' + esc(o.notes) + "</div></div>" : "") +
+      (o.notes ? '<div class="rowi">' + ico("note") + '<div style="white-space:pre-wrap">' + esc(o.notes.replace(/^\s*·\s*/, "")) + "</div></div>" : "") +
       "</div>" +
       '<details style="margin-top:12px"><summary class="muted small" style="cursor:pointer">Historique (' + ev.length + ')</summary><ul class="timeline" style="margin-top:8px">' + ev.map(function (e) {
         return "<li>" + fdatetime(e.at) + " — " + (e.status ? "<b>" + esc(ST[e.status] || e.status) + "</b> " : "") + esc(e.note) +
