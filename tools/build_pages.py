@@ -320,10 +320,12 @@ def hero_media():
                 f'<source src="{HERO_VIDEO}" type="video/mp4"></video>')
     return pic("bohflex-hero", "Semelles BOHFLEX orange et blanches posées sur un bloc orange", "hero-video__media", eager=True)
 
-def pic(name, alt, cls="", eager=False, w=1000):
+THUMB = "(min-width: 900px) 120px, 25vw"
+
+def pic(name, alt, cls="", eager=False, w=1000, sizes="(min-width: 900px) 520px, 100vw"):
     attrs = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return (f'<img class="{cls}" src="assets/img/{name}-600.webp" srcset="assets/img/{name}-600.webp 600w, assets/img/{name}-1000.webp 1000w" '
-            f'sizes="(min-width: 900px) 520px, 100vw" alt="{alt}" width="{w}" height="{w}" {attrs}>')
+            f'sizes="{sizes}" alt="{alt}" width="{w}" height="{w}" {attrs}>')
 
 ALT_HERO = "Semelles BOHFLEX orange et blanches posées sur un bloc orange"
 ALT_DETAILS = "Semelle BOHFLEX : soutien de la voûte, nodules de massage, aération respirante, amorti moelleux, talon renforcé, découpable à votre pointure"
@@ -345,7 +347,7 @@ def _slug(t):
 def _sign(i, t, d):
     name = "signe-" + _slug(t)
     if (OUT / f"assets/img/{name}-600.webp").exists():
-        return f'<li class="sign sign--photo">{pic(name, t + " " + d)}<b>{t}</b><span>{d}</span></li>'
+        return f'<li class="sign sign--photo">{pic(name, t + " " + d, sizes="(min-width: 900px) 300px, 50vw")}<b>{t}</b><span>{d}</span></li>'
     return f'<li class="sign"><span class="sign__ico">{ic(i)}</span><b>{t}</b><span>{d}</span></li>'
 signs_html = "".join(_sign(i, t, d) for i, t, d in SIGNS)
 
@@ -540,7 +542,7 @@ GALLERY_VIDEO = (f'<video class="gallery__video" autoplay muted loop playsinline
 # (photos carrées). Tant qu'elles manquent, un emplacement vide s'affiche.
 def _ba(name, label):
     if (OUT / f"assets/img/{name}-600.webp").exists():
-        media = pic(name, label + " BOHFLEX")
+        media = pic(name, label + " BOHFLEX", sizes="(min-width: 760px) 375px, 50vw")
     else:
         media = f'<div class="ba__empty">{ic("image")}<span>Photo « {label} » à venir</span></div>'
     return f'<figure class="ba__item">{media}<figcaption class="ba__tag ba__tag--{name}">{label}</figcaption></figure>'
@@ -560,15 +562,15 @@ product_body = f"""
       <div class="gallery__main">{GALLERY_VIDEO}</div>
       <div class="gallery__thumbs">
         <button type="button" aria-current="true" aria-label="Vidéo de présentation" data-video><img src="assets/video/bohflex-banniere.webp" alt="" loading="lazy" decoding="async" width="1000" height="1000"><span class="thumb-play">{ic("play")}</span></button>
-        <button type="button" aria-current="false" aria-label="Photo : les semelles">{pic("bohflex-hero", ALT_HERO)}</button>
-        <button type="button" aria-current="false" aria-label="Photo : les caractéristiques">{pic("bohflex-details", ALT_DETAILS)}</button>
-        <button type="button" aria-current="false" aria-label="Photo : en situation">{pic("bohflex-securite", "Agent de sécurité tenant un paquet de semelles BOHFLEX")}</button>
-        <button type="button" aria-current="false" aria-label="Photo : comment les utiliser">{pic("bohflex-utiliser", ALT_HOW)}</button>
-        <button type="button" aria-current="false" aria-label="Photo : sur un chantier">{pic("bohflex-btp", "Ouvrier de chantier tenant un paquet de semelles BOHFLEX")}</button>
-        <button type="button" aria-current="false" aria-label="Photo : comparatif">{pic("bohflex-vs", ALT_VS)}</button>
-        <button type="button" aria-current="false" aria-label="Photo : à l'hôpital">{pic("bohflex-sante", "Infirmière tenant un paquet de semelles BOHFLEX")}</button>
-        <button type="button" aria-current="false" aria-label="Photo : en entrepôt">{pic("bohflex-entrepot", "Magasinier dans un entrepôt")}</button>
-        <button type="button" aria-current="false" aria-label="Photo : pour le sport">{pic("bohflex-sport", "Coureur pendant une course en ville")}</button>
+        <button type="button" aria-current="false" aria-label="Photo : les semelles">{pic("bohflex-hero", ALT_HERO, sizes=THUMB)}</button>
+        <button type="button" aria-current="false" aria-label="Photo : les caractéristiques">{pic("bohflex-details", ALT_DETAILS, sizes=THUMB)}</button>
+        <button type="button" aria-current="false" aria-label="Photo : en situation">{pic("bohflex-securite", "Agent de sécurité tenant un paquet de semelles BOHFLEX", sizes=THUMB)}</button>
+        <button type="button" aria-current="false" aria-label="Photo : comment les utiliser">{pic("bohflex-utiliser", ALT_HOW, sizes=THUMB)}</button>
+        <button type="button" aria-current="false" aria-label="Photo : sur un chantier">{pic("bohflex-btp", "Ouvrier de chantier tenant un paquet de semelles BOHFLEX", sizes=THUMB)}</button>
+        <button type="button" aria-current="false" aria-label="Photo : comparatif">{pic("bohflex-vs", ALT_VS, sizes=THUMB)}</button>
+        <button type="button" aria-current="false" aria-label="Photo : à l'hôpital">{pic("bohflex-sante", "Infirmière tenant un paquet de semelles BOHFLEX", sizes=THUMB)}</button>
+        <button type="button" aria-current="false" aria-label="Photo : en entrepôt">{pic("bohflex-entrepot", "Magasinier dans un entrepôt", sizes=THUMB)}</button>
+        <button type="button" aria-current="false" aria-label="Photo : pour le sport">{pic("bohflex-sport", "Coureur pendant une course en ville", sizes=THUMB)}</button>
       </div>
     </div>
     <div class="product__info" id="offre">

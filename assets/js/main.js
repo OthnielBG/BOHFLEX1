@@ -110,6 +110,8 @@
         } else {
           if (vid) vid.pause();
           main.innerHTML = b.innerHTML;
+          var im = $("img", main);
+          if (im) { im.sizes = "(min-width: 900px) 520px, 100vw"; im.loading = "eager"; }
         }
       });
     });

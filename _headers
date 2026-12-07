@@ -10,3 +10,9 @@
   Content-Security-Policy: frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+# Images et vidéo : gardées 1 jour dans le téléphone du visiteur (visites suivantes plus rapides)
+/assets/img/*
+  Cache-Control: public, max-age=86400
+/assets/video/*
+  Cache-Control: public, max-age=86400
