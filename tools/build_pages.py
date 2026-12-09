@@ -70,6 +70,12 @@ def header(active):
 </header>
 """
 
+# Liens des réseaux sociaux : à remplir quand les comptes existent (sinon l'icône n'est pas affichée)
+SOCIALS = {"facebook": "https://www.facebook.com/profile.php?id=61592683427294", "instagram": "", "tiktok": ""}
+def social_links(style=""):
+    return "".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{k.capitalize()}"{style}>{ic(k)}</a>'
+                   for k, u in SOCIALS.items() if u)
+
 FOOTER = f"""<footer class="footer">
   <div class="container">
     <div class="footer__grid">
@@ -77,6 +83,7 @@ FOOTER = f"""<footer class="footer">
         <a class="logo" href="index.html"><img class="logo__mark" src="assets/img/logo-mark.svg" alt="" width="34" height="34"><span>BOHFLEX<b>.</b></span></a>
         <p>Semelles massantes de confort pour celles et ceux qui restent debout toute la journée. Livraison gratuite à Abidjan, expédition partout en Côte d'Ivoire, paiement à la livraison.</p>
         <div class="socials">
+          {social_links()}
           <a href="#" data-wa aria-label="WhatsApp">{ic("whatsapp")}</a>
         </div>
       </div>
@@ -95,7 +102,9 @@ FOOTER = f"""<footer class="footer">
           <li><a href="faq.html">Questions fréquentes</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="a-propos.html">La marque</a></li>
-          <li><a href="mentions-legales.html">Mentions légales et CGV</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="mentions-legales.html#cgv">Conditions de vente</a></li>
+          <li><a href="mentions-legales.html#confidentialite">Confidentialité et cookies</a></li>
         </ul>
       </div>
       <div>
@@ -127,11 +136,6 @@ def sticky(price_offer="3"):
 </div>
 """
 
-# Liens des réseaux sociaux : à remplir quand les comptes existent (sinon l'icône n'est pas affichée)
-SOCIALS = {"facebook": "", "instagram": "", "tiktok": ""}
-def social_links(style=""):
-    return "".join(f'<a href="{u}" target="_blank" rel="noopener" aria-label="{k.capitalize()}"{style}>{ic(k)}</a>'
-                   for k, u in SOCIALS.items() if u)
 
 SCRIPTS = """<script src="assets/js/config.js"></script>
 <script src="assets/js/main.js"></script>
@@ -780,6 +784,7 @@ order_body = f"""
       <li>{ic("phone")} Un conseiller vous appelle pour confirmer la livraison.</li>
       <li>{ic("cash")} Vous payez à la réception du colis, en espèces ou par mobile money (Wave, Orange Money…).</li>
     </ul>
+    <p class="small muted" style="margin:0 0 12px">En confirmant, vous acceptez nos <a href="mentions-legales.html#cgv" target="_blank">conditions de vente</a> et notre <a href="mentions-legales.html#confidentialite" target="_blank">politique de confidentialité</a>.</p>
     <p class="notice notice--error" id="order-error" hidden>L'envoi n'a pas abouti (connexion internet ?). Réessayez, ou envoyez votre commande sur WhatsApp : <a id="order-wa" href="#" target="_blank" rel="noopener">envoyer sur WhatsApp</a>.</p>
     <div class="modal__actions">
       <button class="btn btn--primary btn--block btn--xl" type="button" id="order-confirm">{ic("check")} Je confirme</button>
@@ -895,40 +900,106 @@ contact_body = f"""
 page("contact.html", "Contact | BOHFLEX",
      "Contactez BOHFLEX sur WhatsApp ou par téléphone. Livraison gratuite à Abidjan, expédition partout en Côte d'Ivoire.", contact_body)
 
-# ============================ MENTIONS / CGV ============================
-legal_body = """
-<section class="page-hero"><div class="container"><h1>Mentions légales et CGV</h1><p>Modèle à compléter et à faire valider avant la mise en ligne.</p></div></section>
+# ============================ MENTIONS / CGV / CONFIDENTIALITÉ ============================
+# Informations de l'entreprise : remplissez les valeurs vides. Une ligne vide n'est pas affichée sur le site.
+LEGAL = {
+    "societe": "BOLOU and CO",
+    "forme": "",            # ex : SARL, SARLU, entreprise individuelle
+    "capital": "",          # ex : 1 000 000 FCFA
+    "rccm": "",             # ex : CI-ABJ-03-2026-B12-00000
+    "ncc": "",              # numéro de compte contribuable
+    "adresse": "Abidjan, Côte d'Ivoire",
+    "email": "",
+    "directeur": "",        # nom du responsable de la publication
+    "maj": "9 décembre 2026",
+}
+def _legal_line(label, value):
+    return f"<li><strong>{label} :</strong> {value}</li>" if value else ""
+_editeur = ", ".join(x for x in (LEGAL["societe"], LEGAL["forme"], f'au capital de {LEGAL["capital"]}' if LEGAL["capital"] else "") if x)
+_contact_mail = f' ou par e-mail à <a href="mailto:{LEGAL["email"]}">{LEGAL["email"]}</a>' if LEGAL["email"] else ""
+
+legal_body = f"""
+<section class="page-hero"><div class="container"><h1>Mentions légales</h1><p>Conditions de vente, données personnelles et cookies. Mise à jour le {LEGAL["maj"]}.</p></div></section>
 <section class="section"><div class="container prose">
-  <p class="notice">⚠️ Ce texte est un <strong>modèle de démonstration</strong>. Complétez les champs entre crochets et faites-le relire (idéalement par un juriste) avant toute mise en ligne.</p>
-  <h2>Mentions légales</h2>
+  <nav class="legal-toc" aria-label="Sommaire">
+    <a href="#mentions">Mentions légales</a>
+    <a href="#cgv">Conditions générales de vente</a>
+    <a href="#confidentialite">Politique de confidentialité</a>
+    <a href="#cookies">Cookies</a>
+  </nav>
+
+  <h2 id="mentions">Mentions légales</h2>
   <ul>
-    <li><strong>Éditeur du site :</strong> [Raison sociale / Nom], [Forme juridique], RCCM [numéro], NCC [numéro]</li>
-    <li><strong>Siège :</strong> [Adresse complète], Abidjan, Côte d'Ivoire</li>
-    <li><strong>Contact :</strong> [e-mail] · [téléphone]</li>
-    <li><strong>Directeur de la publication :</strong> [Nom]</li>
-    <li><strong>Hébergeur :</strong> [Nom de l'hébergeur, adresse]</li>
+    <li><strong>Éditeur du site :</strong> {_editeur}, qui exploite la marque BOHFLEX</li>
+    {_legal_line("RCCM", LEGAL["rccm"])}
+    {_legal_line("Compte contribuable (NCC)", LEGAL["ncc"])}
+    <li><strong>Siège :</strong> {LEGAL["adresse"]}</li>
+    <li><strong>Téléphone et WhatsApp :</strong> <a href="#" data-phone></a></li>
+    {_legal_line("E-mail", f'<a href="mailto:{LEGAL["email"]}">{LEGAL["email"]}</a>' if LEGAL["email"] else "")}
+    {_legal_line("Responsable de la publication", LEGAL["directeur"])}
+    <li><strong>Hébergement :</strong> Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis (cloudflare.com)</li>
   </ul>
-  <h2>Données personnelles</h2>
-  <p>Les informations collectées via le formulaire de commande (nom, téléphone, adresse de livraison) servent uniquement au traitement et à la livraison de votre commande. Elles ne sont pas revendues. Conformément à la loi ivoirienne n° 2013-450 relative à la protection des données à caractère personnel, vous pouvez demander l'accès, la rectification ou la suppression de vos données en nous contactant. [À compléter : déclaration ARTCI le cas échéant]</p>
-  <p>Ce site peut utiliser le pixel Meta (Facebook) pour mesurer l'efficacité de ses publicités. [À compléter : bandeau de consentement si nécessaire]</p>
+  <p>Les textes, photos, vidéos, logos et la marque BOHFLEX présents sur ce site appartiennent à {LEGAL["societe"]}. Leur reproduction sans autorisation écrite est interdite.</p>
+
   <h2 id="cgv">Conditions générales de vente</h2>
+  <p>Ces conditions s'appliquent à toute commande passée sur bohflex.com, par WhatsApp ou par téléphone. Passer commande vaut acceptation de ces conditions.</p>
   <h3>1. Produits</h3>
-  <p>Semelles de confort BOHFLEX. Produit de confort, non médical. Les visuels sont non contractuels.</p>
+  <p>Semelles de confort BOHFLEX, vendues par paires, du 35/36 au 45/46, en orange, noir ou gris selon le stock. Ce sont des produits de confort, pas des dispositifs médicaux : ils ne soignent pas et ne remplacent pas l'avis d'un professionnel de santé. Les photos sont aussi fidèles que possible, de légères différences de teinte peuvent exister.</p>
   <h3>2. Prix</h3>
-  <p>Les prix sont indiqués en francs CFA (FCFA), toutes taxes comprises. Offres en vigueur : 2 paires à 6 500 FCFA, 3 paires à 7 500 FCFA. Livraison gratuite à Abidjan ; expédition à l'intérieur du pays : 1 000 FCFA.</p>
+  <p>Les prix sont en francs CFA (FCFA), toutes taxes comprises : 2 paires à <span data-price="2"></span>, 3 paires à <span data-price="3"></span>. La livraison est gratuite à Abidjan. L'expédition vers l'intérieur du pays coûte 1 000 FCFA, ajoutés au total avant la confirmation. Le prix applicable est celui affiché au moment de la commande.</p>
   <h3>3. Commande</h3>
-  <p>La commande est passée via le formulaire du site puis confirmée par WhatsApp ou par téléphone avec notre équipe. Elle n'est définitive qu'après cette confirmation.</p>
+  <p>Vous choisissez votre offre, la pointure et la couleur de chaque paire, puis vous indiquez votre nom, votre téléphone et votre lieu de livraison. Un conseiller vous appelle ou vous écrit sur WhatsApp pour confirmer. La commande n'est définitive qu'après cette confirmation. Nous pouvons refuser une commande incomplète, injoignable ou manifestement fausse.</p>
   <h3>4. Paiement</h3>
-  <p>Paiement à la remise du colis, en espèces ou par mobile money (Wave, Orange Money, MTN MoMo, Moov Money). Aucun acompte n'est demandé.</p>
+  <p>Vous payez à la remise du colis, en espèces ou par mobile money (Wave, Orange Money, MTN MoMo, Moov Money). Aucun acompte ni paiement en ligne n'est demandé.</p>
   <h3>5. Livraison</h3>
-  <p>Livraison à l'adresse indiquée, partout en Côte d'Ivoire. Délai indicatif : 24 h après confirmation de la commande. Le livreur contacte le client avant son passage.</p>
-  <h3>6. Satisfait ou remboursé</h3>
-  <p>[À définir : délai (ex. 7 jours), état du produit, modalités de retour et de remboursement.]</p>
+  <p>À Abidjan, la livraison se fait en 24 h environ après confirmation. Pour l'intérieur du pays, le conseiller vous indique le délai d'expédition. Le livreur vous appelle avant de passer. Vous pouvez vérifier le contenu du colis devant lui avant de payer. Si vous êtes injoignable ou absent à plusieurs reprises, la commande peut être annulée.</p>
+  <h3>6. Échange et remboursement</h3>
+  <p>Si le produit reçu est défectueux, abîmé ou ne correspond pas à votre commande (taille ou couleur), signalez-le sur WhatsApp dans les 7 jours suivant la réception, avec une photo. Nous l'échangeons ou le remboursons, sans frais pour vous.</p>
+  <p>Si vous souhaitez changer de taille, l'échange est possible dans les 7 jours, à condition que les semelles n'aient pas été découpées, portées ou salies. Les frais de livraison de l'échange sont alors à votre charge.</p>
   <h3>7. Réclamations</h3>
-  <p>Pour toute réclamation, contactez-nous sur WhatsApp ou par téléphone.</p>
+  <p>Pour toute question ou réclamation, contactez-nous sur WhatsApp ou au <a href="#" data-phone></a>{_contact_mail}, tous les jours de 6 h à 23 h. Nous cherchons d'abord une solution à l'amiable.</p>
+  <h3>8. Droit applicable</h3>
+  <p>Ces conditions sont soumises au droit ivoirien, notamment la loi n° 2016-412 relative à la consommation et la loi n° 2013-546 relative aux transactions électroniques. À défaut d'accord amiable, les tribunaux d'Abidjan sont compétents.</p>
+
+  <h2 id="confidentialite">Politique de confidentialité</h2>
+  <p>{LEGAL["societe"]} est responsable du traitement de vos données personnelles sur ce site. Nous appliquons la loi ivoirienne n° 2013-450 relative à la protection des données à caractère personnel, sous le contrôle de l'ARTCI, et les principes du RGPD européen.</p>
+  <h3>Les données que nous collectons</h3>
+  <ul>
+    <li><strong>Pour votre commande :</strong> nom, numéro de téléphone, commune ou ville, quartier et repère, offre, pointures et couleurs choisies</li>
+    <li><strong>Pour mesurer nos publicités :</strong> pages vues et actions sur le site (voir la section Cookies)</li>
+  </ul>
+  <p>Nous ne collectons pas de données bancaires, et nous ne demandons jamais de pièce d'identité.</p>
+  <h3>Pourquoi nous les utilisons</h3>
+  <ul>
+    <li>Confirmer, préparer et livrer votre commande, et vous contacter à son sujet</li>
+    <li>Répondre à vos questions et gérer un échange ou une réclamation</li>
+    <li>Tenir notre comptabilité</li>
+    <li>Mesurer l'efficacité de nos publicités sur Facebook et Instagram</li>
+  </ul>
+  <h3>Qui y a accès</h3>
+  <p>Seule l'équipe BOHFLEX (conseillers, préparateurs, livreurs) voit vos données, et uniquement ce qui lui est utile. Nous ne vendons ni ne louons vos données. Elles transitent par nos prestataires techniques : Cloudflare (hébergement du site), Supabase (base de données des commandes), Meta (pixel publicitaire, WhatsApp). Certains de leurs serveurs sont situés hors de Côte d'Ivoire, avec des garanties de sécurité adaptées.</p>
+  <h3>Combien de temps nous les gardons</h3>
+  <ul>
+    <li>Données de commande : 5 ans, pour la comptabilité et la garantie</li>
+    <li>Contacts sans commande : 3 ans après le dernier échange</li>
+    <li>Informations gardées dans votre téléphone pour remplir le formulaire : jusqu'à ce que vous effaciez les données du navigateur</li>
+  </ul>
+  <h3>Vos droits</h3>
+  <p>Vous pouvez à tout moment demander à consulter, corriger ou supprimer vos données, ou refuser d'être recontacté. Écrivez-nous sur WhatsApp ou appelez le <a href="#" data-phone></a>{_contact_mail}. Nous répondons sous 30 jours au plus. Si vous n'êtes pas satisfait de notre réponse, vous pouvez saisir l'ARTCI (artci.ci).</p>
+  <h3>Sécurité</h3>
+  <p>Le site est chiffré (HTTPS). L'accès aux commandes est réservé à l'équipe, avec un mot de passe personnel.</p>
+
+  <h2 id="cookies">Cookies</h2>
+  <p>Un cookie est un petit fichier enregistré sur votre téléphone ou votre ordinateur par le site que vous visitez. Voici ce que bohflex.com utilise :</p>
+  <ul>
+    <li><strong>Mémoire du formulaire</strong> (stockage local du navigateur) : garde votre nom, votre téléphone et votre adresse pour ne pas les retaper à la prochaine commande. Ces informations restent sur votre appareil.</li>
+    <li><strong>Pixel Meta</strong> (cookies _fbp et _fbc) : indique à Facebook et Instagram qu'une personne venue d'une publicité a vu le produit ou commandé. Il sert à mesurer nos publicités et à les montrer aux bonnes personnes. Meta traite ces données selon sa propre politique (facebook.com/privacy).</li>
+  </ul>
+  <p>Pour refuser ces cookies, vous pouvez les bloquer ou les effacer dans les réglages de votre navigateur, et régler vos préférences publicitaires dans votre compte Facebook (Paramètres, Préférences publicitaires). Le site et la commande fonctionnent sans eux.</p>
 </div></section>
 """
-page("mentions-legales.html", "Mentions légales et CGV | BOHFLEX", "Mentions légales et conditions générales de vente BOHFLEX.", legal_body)
+page("mentions-legales.html", "Mentions légales, CGV et confidentialité | BOHFLEX",
+     "Mentions légales, conditions générales de vente, politique de confidentialité et cookies de BOHFLEX.", legal_body)
 
 
 

@@ -791,3 +791,9 @@ body.page-order .topbar, body.page-order .footer { display: none; }
 .pay-note { flex-wrap: wrap; gap: 4px 14px; }
 .pay-note > span { display: inline-flex; align-items: center; gap: 6px; }
 .size-table td:last-child { white-space: nowrap; }
+
+/* Page légale : sommaire */
+.legal-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.legal-toc a { padding: 8px 14px; border: 1px solid rgba(0, 0, 0, .12); border-radius: 999px; font-weight: 600; font-size: .9rem; color: var(--black); text-decoration: none; }
+.prose h3 { font-size: 1.15rem; margin-top: 1.4em; }
+.prose h2[id], .prose h3 { scroll-margin-top: 90px; }
