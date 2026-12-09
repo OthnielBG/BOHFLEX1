@@ -54,10 +54,10 @@ def header(active):
     links = "".join(
         f'<a href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in NAV
     )
-    return f"""<div class="topbar">{ic("gift", "icon topbar__gift")}<strong>Offre spéciale : 3 paires à 7 500 FCFA</strong> · Livraison et expédition partout en Côte d'Ivoire</div>
+    return f"""<div class="topbar">{ic("gift", "icon topbar__gift")}<strong>3 paires à 7 500 FCFA</strong>, livraison gratuite à Abidjan</div>
 <header class="header">
   <div class="container header__inner">
-    <a class="logo" href="index.html" aria-label="BOHFLEX — accueil">
+    <a class="logo" href="index.html" aria-label="Accueil BOHFLEX">
       <img class="logo__mark" src="assets/img/logo-mark.svg" alt="" width="34" height="34"><span>BOHFLEX<b>.</b></span>
     </a>
     <nav class="nav" aria-label="Navigation principale">{links}</nav>
@@ -66,7 +66,7 @@ def header(active):
       <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">{ic("menu")}</button>
     </div>
   </div>
-  <nav class="mobile-menu" id="mobile-menu" aria-label="Menu mobile">{links}<a href="commander.html" style="color:var(--orange)">Commander maintenant →</a></nav>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menu mobile">{links}<a href="commander.html" style="color:var(--orange)">Commander</a></nav>
 </header>
 """
 
@@ -95,7 +95,7 @@ FOOTER = f"""<footer class="footer">
           <li><a href="faq.html">Questions fréquentes</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="a-propos.html">La marque</a></li>
-          <li><a href="mentions-legales.html">Mentions légales &amp; CGV</a></li>
+          <li><a href="mentions-legales.html">Mentions légales et CGV</a></li>
         </ul>
       </div>
       <div>
@@ -108,7 +108,7 @@ FOOTER = f"""<footer class="footer">
         </ul>
       </div>
     </div>
-    <div class="footer__bottom">© <span data-year></span> BOHFLEX — Tous droits réservés. Produit de confort, ne remplace pas un avis médical.</div>
+    <div class="footer__bottom">© <span data-year></span> BOHFLEX. Tous droits réservés. Produit de confort, ne remplace pas un avis médical.</div>
   </div>
 </footer>
 """
@@ -177,7 +177,7 @@ TRUST = f"""<ul class="trust-row">
 
 def offer_card(oid, pairs, best=False):
     badge = '<div class="offer__badge">Le plus avantageux</div>' if best else ""
-    extra = f'<li>{ic("check")} <strong>1 paire offerte</strong> par rapport à l\'offre 2 paires</li>' if best else f'<li>{ic("check")} Idéal pour vous + un proche</li>'
+    extra = f'<li>{ic("check")} <strong>Le meilleur prix par paire</strong></li>' if best else f'<li>{ic("check")} Pour vous et un proche</li>'
     return f"""<article class="offer{' offer--best' if best else ''}">
   {badge}
   <h3 class="offer__title">{pairs} paires</h3>
@@ -187,7 +187,7 @@ def offer_card(oid, pairs, best=False):
   <span class="offer__save" data-save="{oid}"></span>
   <ul>
     {extra}
-    <li>{ic("check")} Toutes pointures 35 → 46</li>
+    <li>{ic("check")} Toutes les pointures, du 35 au 46</li>
     <li>{ic("check")} Livraison gratuite à Abidjan</li>
     <li>{ic("check")} Vous payez à la livraison</li>
   </ul>
@@ -265,7 +265,7 @@ def reviews(n=6):
     for name, city, rating, text, date, *rest in shown[:n]:
         e = html.escape
         title = f"<b class=\"review__title\">{e(rest[0])}</b>" if rest and rest[0] else ""
-        meta = " · ".join(x for x in (e(city), e(date)) if x)
+        meta = ", ".join(x for x in (e(city), e(date)) if x)
         cards += f"""<article class="review">
   <div class="review__top">{stars(rating)}</div>
   {title}<p>{e(text)}</p>
@@ -302,10 +302,10 @@ def reviews_section(n=6):
 REASSURE = f"""<section class="section section--orange">
   <div class="container">
     <div class="reassure">
-      <div class="reassure__item">{ic("truck")}<h3>Livraison gratuite</h3><p>À Abidjan · intérieur 1 000 FCFA</p></div>
+      <div class="reassure__item">{ic("truck")}<h3>Livraison gratuite</h3><p>À Abidjan, 1 000 FCFA pour l'intérieur</p></div>
       <div class="reassure__item">{ic("cash")}<h3>Paiement à la livraison</h3><p>Vous payez quand vous recevez</p></div>
       <div class="reassure__item">{ic("shield")}<h3>Vérifiez avant de payer</h3><p>Vous ouvrez le colis devant le livreur</p></div>
-      <div class="reassure__item">{ic("pin")}<h3>Toute la CI</h3><p>Abidjan et intérieur du pays</p></div>
+      <div class="reassure__item">{ic("pin")}<h3>Toute la Côte d'Ivoire</h3><p>Abidjan et intérieur du pays</p></div>
     </div>
   </div>
 </section>"""
@@ -376,7 +376,7 @@ PEOPLE_SECTION = f"""<section class="section section--soft">
     <div class="section-head">
       <span class="eyebrow">Pour qui ?</span>
       <h2>Pour tous ceux qui tiennent debout</h2>
-      <p class="muted">Gardiens, infirmières, ouvriers, magasiniers, commerçantes, serveurs, sportifs…</p>
+      <p class="muted">Gardiens, infirmières, ouvriers, magasiniers, commerçantes, serveurs et sportifs.</p>
     </div>
     <div class="people">{people_html}</div>
   </div>
@@ -384,7 +384,7 @@ PEOPLE_SECTION = f"""<section class="section section--soft">
 
 # ============================ ACCUEIL ============================
 JOBS = [
-    ("shield", "Sécurité", "Gardes de jour & de nuit"),
+    ("shield", "Sécurité", "Gardes de jour et de nuit"),
     ("helmet", "BTP", "Chantiers, chaussures de sécurité"),
     ("heart", "Santé", "Infirmières, aides-soignants"),
     ("bag", "Commerce", "Marchés, boutiques"),
@@ -404,7 +404,7 @@ index_body = f"""
     </div>
     <div class="hero-video__side">
       <span class="hero__kicker">Semelles massantes de confort</span>
-      <h1 class="hero__title">Fini les pieds en feu après une longue journée debout.</h1>
+      <h1 class="hero__title">Fini les pieds en feu après une longue journée debout</h1>
       <p class="hero__lead">Amorti moelleux, nodules de massage et soutien de la voûte : glissez BOHFLEX dans vos chaussures et sentez la différence dès les premiers pas.</p>
       <a class="btn btn--primary" href="commander.html" data-order-link>Commander maintenant</a>
       {TRUST}
@@ -415,12 +415,12 @@ index_body = f"""
 <section class="section">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">Ça vous parle ?</span>
+      <span class="eyebrow">Les signes</span>
       <h2>Vous vous reconnaissez ?</h2>
       <p class="muted">Si vous cochez au moins un de ces signes, vos pieds réclament plus de confort.</p>
     </div>
     <ul class="signs">{signs_html}</ul>
-    <p class="center" style="margin-top:22px"><a class="btn btn--primary" href="commander.html" data-order-link>J'offre du confort à mes pieds</a></p>
+    <p class="center" style="margin-top:22px"><a class="btn btn--primary" href="commander.html" data-order-link>Je commande mes semelles</a></p>
     <p class="center small muted" style="margin-top:12px">BOHFLEX est un produit de confort. En cas de douleur persistante, consultez un professionnel de santé.</p>
   </div>
 </section>
@@ -468,8 +468,8 @@ index_body = f"""
 
 <section class="section final-cta">
   <div class="container">
-    <h2>Offrez à vos pieds le confort qu'ils méritent</h2>
-    <p class="muted">Commandez en 1 minute. Notre équipe vous appelle pour confirmer, et vous payez seulement à la livraison.</p>
+    <h2>Commandez vos semelles BOHFLEX</h2>
+    <p class="muted">Une minute pour commander. Notre équipe vous appelle pour confirmer, puis vous payez à la livraison.</p>
     <a class="btn btn--primary" href="commander.html" data-order-link>Commander maintenant</a>
     <p class="small muted" style="margin-top:14px">ou <a href="#" data-wa>posez votre question sur WhatsApp</a></p>
   </div>
@@ -481,7 +481,7 @@ ORG_LD = """<script type="application/ld+json">
 </script>
 """
 
-page("index.html", "BOHFLEX — Semelles massantes de confort | Paiement à la livraison en Côte d'Ivoire",
+page("index.html", "BOHFLEX | Semelles massantes de confort, paiement à la livraison",
      "Semelles massantes BOHFLEX : amorti moelleux, nodules de massage, soutien de la voûte, découpables du 35 au 46. 2 paires 6 500 FCFA, 3 paires 7 500 FCFA. Livraison gratuite à Abidjan, paiement à la livraison.",
      index_body, extra_head=ORG_LD)
 
@@ -503,13 +503,13 @@ def picker(name="offre", default="3"):
     return opts
 
 sizes_rows = "".join(
-    f"<tr><td>{s}</td><td>{l}</td><td>{p}</td></tr>"
-    for s, l, p in [("35/36", "22,5 – 23,5 cm", "Découper au trait 35 ou 36"),
-                    ("37/38", "23,5 – 24,5 cm", "Découper au trait 37 ou 38"),
-                    ("39/40", "24,5 – 25,5 cm", "Découper au trait 39 ou 40"),
-                    ("41/42", "25,5 – 26,5 cm", "Découper au trait 41 ou 42"),
-                    ("43/44", "26,5 – 28 cm", "Découper au trait 43 ou 44"),
-                    ("45/46", "28 – 29 cm", "Découper au trait 45 ou 46")]
+    f"<tr><td>{p}</td><td><b>{s}</b></td><td>{l}</td></tr>"
+    for p, s, l in [("35 ou 36", "35/36", "22,5 à 23,5"),
+                    ("37 ou 38", "37/38", "23,5 à 24,5"),
+                    ("39 ou 40", "39/40", "24,5 à 25,5"),
+                    ("41 ou 42", "41/42", "25,5 à 26,5"),
+                    ("43 ou 44", "43/44", "26,5 à 28"),
+                    ("45 ou 46", "45/46", "28 à 29")]
 )
 
 PRODUCT_FAQ = [
@@ -518,7 +518,7 @@ PRODUCT_FAQ = [
     ("Comment se passe le paiement ?", "À la réception de votre colis, en espèces ou par mobile money (Wave, Orange Money, MTN MoMo, Moov Money). Aucun acompte ni dépôt demandé avant la livraison."),
     ("En combien de temps je suis livré ?", "En 24 h à Abidjan. Pour l'intérieur du pays, le conseiller vous indique le délai d'expédition quand il vous appelle pour confirmer la commande."),
     ("Combien coûte la livraison ?", "Gratuite à Abidjan. Expédition à l'intérieur du pays : 1 000 FCFA."),
-    ("Dans quelles chaussures les mettre ?", "Chaussures de sécurité, de travail, baskets, chaussures de ville… Retirez la semelle d'origine si possible."),
+    ("Dans quelles chaussures les mettre ?", "Chaussures de sécurité, de travail, baskets ou chaussures de ville. Retirez la semelle d'origine si possible."),
     ("Est-ce un produit médical ?", "Non, c'est un produit de confort. En cas de douleur persistante, consultez un professionnel de santé."),
 ]
 product_faq_html = "".join(f"<details><summary>{q}</summary><div><p>{a}</p></div></details>" for q, a in PRODUCT_FAQ)
@@ -551,7 +551,7 @@ BEFORE_AFTER = f"""<section class="section" id="avant-apres">
   <div class="container">
     <div class="section-head"><span class="eyebrow">Avant / Après</span><h2>La différence en images</h2></div>
     <div class="ba">{_ba("avant", "Avant")}{_ba("apres", "Après")}</div>
-    <p class="center" style="margin-top:22px"><a class="btn btn--primary" href="commander.html" data-order-link>Je veux ce confort</a></p>
+    <p class="center" style="margin-top:22px"><a class="btn btn--primary" href="commander.html" data-order-link>Je commande mes semelles</a></p>
   </div>
 </section>"""
 
@@ -574,8 +574,8 @@ product_body = f"""
       </div>
     </div>
     <div class="product__info" id="offre">
-      <h1 class="product__hook">Vos pieds vous portent toute la journée. Offrez-leur du confort.</h1>
-      <p class="product__name">Semelles Confort BOHFLEX · massantes, découpables du 35 au 46</p>
+      <h1 class="product__hook">Vos pieds vous portent toute la journée, offrez-leur du confort</h1>
+      <p class="product__name">Semelles massantes BOHFLEX, du 35 au 46</p>
       <form id="product-picker" onsubmit="return false">
         <fieldset class="offer-picker">
           <legend class="sr-only">Choisissez votre offre</legend>
@@ -585,7 +585,7 @@ product_body = f"""
       <p class="swatches">Couleurs disponibles :
         <span><i style="background:#E8571A"></i>Orange</span><span><i style="background:#1C1C1C"></i>Noir</span><span><i style="background:#9A9DA1"></i>Gris</span></p>
       <a class="btn btn--primary btn--block btn--xl" href="commander.html?offre=3" data-order-link>Je commande mes semelles</a>
-      <p class="pay-note">{ic("truck")} Livraison gratuite à Abidjan · {ic("cash")} Paiement à la réception</p>
+      <p class="pay-note"><span>{ic("truck")} Livraison gratuite à Abidjan</span> <span>{ic("cash")} Paiement à la réception</span></p>
       <ul class="check-list">
         <li>{ic("dots")}<span>Nodules de massage sous la plante du pied</span></li>
         <li>{ic("wave")}<span>Amorti moelleux et soutien de la voûte</span></li>
@@ -598,12 +598,12 @@ product_body = f"""
 <section class="section section--soft">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">Ça vous parle ?</span>
+      <span class="eyebrow">Les signes</span>
       <h2>Vous vous reconnaissez ?</h2>
       <p class="muted">Si vous cochez au moins un de ces signes, vos pieds réclament plus de confort.</p>
     </div>
     <ul class="signs">{signs_html}</ul>
-    <p class="center" style="margin-top:22px"><a class="btn btn--primary" href="commander.html" data-order-link>J'offre du confort à mes pieds</a></p>
+    <p class="center" style="margin-top:22px"><a class="btn btn--primary" href="commander.html" data-order-link>Je commande mes semelles</a></p>
     <p class="center small muted" style="margin-top:12px">BOHFLEX est un produit de confort. En cas de douleur persistante, consultez un professionnel de santé.</p>
   </div>
 </section>
@@ -662,16 +662,17 @@ product_body = f"""
     <div class="section-head"><span class="eyebrow">Guide des tailles</span><h2>Trouvez votre pointure</h2></div>
     <div class="table-wrap">
       <table class="size-table">
-        <thead><tr><th>Taille</th><th>Longueur du pied</th><th>Conseil</th></tr></thead>
+        <thead><tr><th>Votre pointure</th><th>À commander</th><th>Pied (cm)</th></tr></thead>
         <tbody>{sizes_rows}</tbody>
       </table>
     </div>
+    <p class="center small muted" style="margin-top:14px">Vous hésitez entre deux pointures ? Prenez la taille au-dessus. Pour mesurer, posez le pied sur une feuille et mesurez du talon au bout du plus long orteil.</p>
   </div>
 </section>
 
 <section class="section section--soft">
   <div class="container" style="max-width:800px">
-    <div class="section-head"><span class="eyebrow">Questions fréquentes</span><h2>Vous vous demandez…</h2></div>
+    <div class="section-head"><span class="eyebrow">FAQ</span><h2>Questions fréquentes</h2></div>
     <div class="faq">{product_faq_html}</div>
     <p class="center small muted" style="margin-top:16px">Une autre question ? <a href="#" data-wa>Écrivez-nous sur WhatsApp</a></p>
   </div>
@@ -681,8 +682,8 @@ product_body = f"""
 
 <section class="section final-cta">
   <div class="container">
-    <h2>Vos pieds vous portent toute la journée. À votre tour.</h2>
-    <p class="muted">Commandez en 1 minute. Un conseiller vous appelle, et vous payez seulement à la livraison.</p>
+    <h2>Prenez soin de vos pieds dès cette semaine</h2>
+    <p class="muted">Une minute pour commander. Un conseiller vous appelle pour confirmer, puis vous payez à la livraison.</p>
     <a class="btn btn--primary btn--xl" href="commander.html" data-order-link>Commander maintenant</a>
   </div>
 </section>
@@ -706,11 +707,11 @@ ABIDJAN = ["Abobo", "Adjamé", "Anyama", "Attécoubé", "Bingerville", "Cocody",
 TOWNS = sorted(["Aboisso", "Abengourou", "Adzopé", "Agboville", "Bondoukou", "Bouaflé", "Bouaké", "Dabou", "Daloa",
                 "Divo", "Ferkessédougou", "Gagnoa", "Grand-Bassam", "Issia", "Jacqueville", "Korhogo", "Man",
                 "Odienné", "San-Pédro", "Sassandra", "Séguéla", "Soubré", "Tiassalé", "Toumodi", "Yamoussoukro"])
-city_options = ('<option value="">Choisir…</option><optgroup label="Abidjan">'
+city_options = ('<option value="">Choisir</option><optgroup label="Abidjan">'
                 + "".join(f'<option value="Abidjan - {c}">{c}</option>' for c in ABIDJAN)
                 + '</optgroup><optgroup label="Intérieur du pays">'
                 + "".join(f'<option value="{c}">{c}</option>' for c in TOWNS)
-                + '</optgroup><option value="autre">Autre ville…</option>')
+                + '</optgroup><option value="autre">Autre ville</option>')
 
 order_body = f"""
 <div class="container order-one" id="order-view">
@@ -751,14 +752,14 @@ order_body = f"""
       <label>Pointure et coloris de chaque paire</label>
       <div class="pairs" id="sizes"></div>
     </div>
-    <button class="btn btn--primary btn--block btn--xl" type="submit">Commander · <span id="submit-total"></span></button>
+    <button class="btn btn--primary btn--block btn--xl" type="submit">Commander pour <span id="submit-total"></span></button>
   </form>
 </div>
 
 <div class="container" id="order-success" hidden>
   <div class="success">
     <div class="success__icon">{ic("check")}</div>
-    <h1>Merci pour votre commande !</h1>
+    <h1>Merci, votre commande est enregistrée</h1>
     <p>Référence : <strong id="success-ref"></strong></p>
     <p>Votre commande est bien enregistrée.</p>
     <p class="muted">Notre équipe vous appelle <strong>très bientôt</strong> au <strong id="success-phone"></strong> pour confirmer l'adresse et le moment de la livraison. Vous payez <strong>seulement à la livraison</strong>.</p>
@@ -776,7 +777,7 @@ order_body = f"""
     <div class="recap-total"><span>À payer à la livraison</span><b id="recap-total"></b></div>
     <ul class="recap-info">
       <li>{ic("phone")} Un conseiller vous appelle pour confirmer la livraison.</li>
-      <li>{ic("cash")} Vous payez à la réception du colis, en espèces ou par mobile money (Wave…).</li>
+      <li>{ic("cash")} Vous payez à la réception du colis, en espèces ou par mobile money (Wave, Orange Money…).</li>
     </ul>
     <p class="notice notice--error" id="order-error" hidden>L'envoi n'a pas abouti (connexion internet ?). Réessayez, ou envoyez votre commande sur WhatsApp : <a id="order-wa" href="#" target="_blank" rel="noopener">envoyer sur WhatsApp</a>.</p>
     <div class="modal__actions">
@@ -787,7 +788,7 @@ order_body = f"""
 </div>
 """
 
-page("commander.html", "Commander — Semelles BOHFLEX | Paiement à la livraison",
+page("commander.html", "Commander vos semelles BOHFLEX",
      "Commandez vos semelles BOHFLEX en 1 minute. Livraison gratuite à Abidjan, paiement à la livraison.",
      order_body, body_class="page-order", extra_head='<meta name="robots" content="noindex">\n')
 
@@ -803,14 +804,13 @@ track_body = f"""
     </div>
     <div class="field">
       <label for="t-ref">Référence de commande <span class="muted small">(optionnel)</span></label>
-      <input class="input" id="t-ref" name="ref" type="text" placeholder="BHF-…">
+      <input class="input" id="t-ref" name="ref" type="text" placeholder="BHF-261209-AB12">
     </div>
     <button class="btn btn--wa btn--block" type="submit">{ic("whatsapp")} Demander le statut</button>
   </form>
-  <p class="small muted center" style="margin-top:14px">Bientôt : suivi automatique en temps réel dans l'application.</p>
 </div></section>
 """
-page("suivi.html", "Suivi de commande — BOHFLEX", "Suivez votre commande de semelles BOHFLEX via WhatsApp.", track_body,
+page("suivi.html", "Suivi de commande | BOHFLEX", "Suivez votre commande de semelles BOHFLEX via WhatsApp.", track_body,
      extra_head='<meta name="robots" content="noindex">\n')
 
 # ============================ À PROPOS ============================
@@ -819,29 +819,29 @@ about_body = f"""
 <section class="section"><div class="container prose">
   <div style="margin-bottom:24px">{pic("bohflex-hero", ALT_HERO, "framed")}</div>
   <h2>Notre histoire</h2>
-  <p>Tout est parti d'un constat simple : autour de nous, les agents de sécurité, les infirmières, les commerçantes du marché, les ouvriers sur les chantiers rentraient tous le soir avec la même plainte : « J'ai mal aux pieds ». BOHFLEX est né pour leur apporter une solution simple, accessible et livrée jusqu'à leur porte.</p>
+  <p>Autour de nous, les agents de sécurité, les infirmières, les commerçantes du marché et les ouvriers rentraient tous le soir avec la même phrase : « J'ai mal aux pieds ». BOHFLEX propose des semelles confortables, à petit prix, livrées jusqu'à leur porte.</p>
   <h2>Notre engagement</h2>
   <ul>
-    <li><strong>Un prix juste</strong> : du confort accessible à tous, à partir de <span data-price="2"></span> les 2 paires.</li>
-    <li><strong>Zéro risque</strong> : vous payez uniquement à la livraison, quand vous avez le produit en main.</li>
+    <li><strong>Un prix juste</strong> : à partir de <span data-price="2"></span> les 2 paires.</li>
+    <li><strong>Paiement à la livraison</strong> : vous payez quand vous avez le produit en main.</li>
     <li><strong>Livraison partout</strong> : gratuite à Abidjan, expédition à l'intérieur du pays pour 1 000 FCFA.</li>
-    <li><strong>Un vrai service client</strong> : une équipe joignable sur WhatsApp pour vous conseiller.</li>
+    <li><strong>Une équipe à l'écoute</strong> : joignable sur WhatsApp, 7j/7, de 6 h à 23 h.</li>
   </ul>
   <h2>Pourquoi BOHFLEX ?</h2>
-  <p>Parce que vos journées sont longues et que vos pieds vous portent du matin au soir. Nos semelles se glissent dans toutes vos chaussures et se découpent à votre pointure : une solution simple pour plus de confort au quotidien.</p>
+  <p>Vos journées sont longues et vos pieds vous portent du matin au soir. Nos semelles se glissent dans toutes vos chaussures et se recoupent aux ciseaux si besoin.</p>
   <p class="center" style="margin-top:28px"><a class="btn btn--primary" href="commander.html">Commander maintenant</a></p>
 </div></section>
 {REASSURE}
 """
-page("a-propos.html", "La marque BOHFLEX — Semelles de confort made for Côte d'Ivoire",
+page("a-propos.html", "La marque BOHFLEX | Semelles de confort ivoiriennes",
      "Découvrez BOHFLEX, la marque de semelles de confort pour les personnes qui travaillent debout en Côte d'Ivoire.", about_body)
 
 # ============================ FAQ ============================
 FAQ = [
-    ("Taille & utilisation", [
+    ("Taille et utilisation", [
         ("Comment choisir ma taille ?", "Choisissez la taille qui correspond à votre pointure habituelle (35/36 jusqu'à 45/46). La semelle se découpe ensuite avec des ciseaux le long du trait correspondant à votre pointure exacte. Consultez le <a href=\"produit.html#tailles\">guide des tailles</a>."),
-        ("Dans quelles chaussures puis-je les mettre ?", "Chaussures de travail, de sécurité, baskets, chaussures de ville… Pour un meilleur confort, retirez la semelle d'origine si votre chaussure le permet."),
-        ("Je peux commander des pointures différentes ?", "Oui ! Dans le formulaire, vous choisissez une pointure pour chaque paire. Idéal pour équiper toute la famille."),
+        ("Dans quelles chaussures puis-je les mettre ?", "Chaussures de travail, de sécurité, baskets ou chaussures de ville. Pour plus de confort, retirez la semelle d'origine si votre chaussure le permet."),
+        ("Je peux commander des pointures différentes ?", "Oui. Dans le formulaire, vous choisissez une pointure pour chaque paire. Pratique pour équiper toute la famille."),
     ]),
     ("Livraison", [
         ("La livraison est-elle gratuite ?", "Oui, à Abidjan, la livraison est gratuite. Pour l'intérieur du pays, l'expédition coûte 1 000 FCFA."),
@@ -852,7 +852,7 @@ FAQ = [
         ("Comment je paie ?", "Vous payez au moment où vous recevez votre colis, en espèces ou par mobile money (Wave, Orange Money, MTN MoMo, Moov Money)."),
         ("Dois-je payer un acompte pour confirmer ?", "Non. Aucun dépôt ni acompte n'est demandé : vous payez uniquement à la réception."),
     ]),
-    ("Entretien & garantie", [
+    ("Entretien et garantie", [
         ("Comment entretenir mes semelles ?", "Lavez-les à la main à l'eau tiède savonneuse, puis laissez-les sécher à l'air libre, à l'abri du soleil direct. Ne pas mettre en machine ni au sèche-linge."),
         ("Combien de temps durent-elles ?", "Avec un usage quotidien, comptez plusieurs mois de confort. Nous conseillons de les remplacer dès que la mousse s'affaisse."),
         ("Et si je ne suis pas satisfait ?", "Vous vérifiez le colis à la livraison avant de payer. Pour toute question après réception, écrivez-nous sur WhatsApp : nous trouvons une solution ensemble. Voir aussi nos <a href=\"mentions-legales.html#cgv\">CGV</a>."),
@@ -870,11 +870,11 @@ faq_ld_items = ",".join(
     for _, items in FAQ for q, a in items
 )
 faq_body = f"""
-<section class="page-hero"><div class="container"><h1>Questions fréquentes</h1><p>Taille, livraison, paiement, entretien : toutes les réponses. Vous ne trouvez pas ? <a href="#" data-wa>Écrivez-nous sur WhatsApp</a>.</p></div></section>
+<section class="page-hero"><div class="container"><h1>Questions fréquentes</h1><p>Taille, livraison, paiement et entretien. Votre question n'y est pas ? <a href="#" data-wa>Écrivez-nous sur WhatsApp</a>.</p></div></section>
 <section class="section"><div class="container"><div class="faq">{faq_html}</div>
 <p class="center" style="margin-top:28px"><a class="btn btn--primary" href="commander.html">Commander maintenant</a></p></div></section>
 """
-page("faq.html", "FAQ — Semelles BOHFLEX : taille, livraison, paiement",
+page("faq.html", "Questions fréquentes | Semelles BOHFLEX",
      "Toutes les réponses sur les semelles BOHFLEX : choix de la taille, livraison gratuite à Abidjan, paiement à la livraison, entretien.",
      faq_body, extra_head=f'<script type="application/ld+json">{{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{faq_ld_items}]}}</script>\n')
 
@@ -891,12 +891,12 @@ contact_body = f"""
   </div>
 </div></section>
 """
-page("contact.html", "Contact — BOHFLEX | WhatsApp & téléphone",
+page("contact.html", "Contact | BOHFLEX",
      "Contactez BOHFLEX sur WhatsApp ou par téléphone. Livraison gratuite à Abidjan, expédition partout en Côte d'Ivoire.", contact_body)
 
 # ============================ MENTIONS / CGV ============================
 legal_body = """
-<section class="page-hero"><div class="container"><h1>Mentions légales &amp; CGV</h1><p>Modèle à compléter et à faire valider avant la mise en ligne.</p></div></section>
+<section class="page-hero"><div class="container"><h1>Mentions légales et CGV</h1><p>Modèle à compléter et à faire valider avant la mise en ligne.</p></div></section>
 <section class="section"><div class="container prose">
   <p class="notice">⚠️ Ce texte est un <strong>modèle de démonstration</strong>. Complétez les champs entre crochets et faites-le relire (idéalement par un juriste) avant toute mise en ligne.</p>
   <h2>Mentions légales</h2>
@@ -927,15 +927,15 @@ legal_body = """
   <p>Pour toute réclamation, contactez-nous sur WhatsApp ou par téléphone.</p>
 </div></section>
 """
-page("mentions-legales.html", "Mentions légales & CGV — BOHFLEX", "Mentions légales et conditions générales de vente BOHFLEX.", legal_body)
+page("mentions-legales.html", "Mentions légales et CGV | BOHFLEX", "Mentions légales et conditions générales de vente BOHFLEX.", legal_body)
 
 
 
 # ============================ 404 ============================
-page("404.html", "Page introuvable — BOHFLEX", "Cette page n'existe pas.", """
+page("404.html", "Page introuvable | BOHFLEX", "Cette page n'existe pas.", """
 <section class="section"><div class="container center" style="max-width:520px">
   <h1>Page introuvable</h1>
-  <p class="muted">Le lien est peut-être incomplet. Retrouvez nos semelles ici :</p>
+  <p class="muted">Le lien est peut-être incomplet.</p>
   <p><a class="btn btn--primary" href="/produit">Voir les semelles</a></p>
 </div></section>
 """, extra_head='<meta name="robots" content="noindex">\n')

@@ -320,11 +320,11 @@
     function openModal(o) {
       var dl = $("#recap-list");
       var rows = [
-        ["Produit", "Semelles BOHFLEX · " + o.offer],
+        ["Produit", "Semelles BOHFLEX, " + o.offer],
         ["Paires", pairsText(o)],
         ["Nom", o.name],
         ["Téléphone", "+225 " + o.phone],
-        ["Livraison", o.city + " · " + o.address + (o.shipping ? " (expédition " + fcfa(o.shipping) + ")" : " (gratuite)")]
+        ["Livraison", o.city + ", " + o.address + (o.shipping ? " (expédition " + fcfa(o.shipping) + ")" : " (gratuite)")]
       ];
       setText("recap-total", fcfa(o.price + (o.shipping || 0)));
       dl.innerHTML = "";
