@@ -196,10 +196,14 @@
     function syncOther() { other.hidden = commune.value !== "autre"; }
     commune.addEventListener("change", syncOther);
     function cityValue() { return commune.value === "autre" ? form.elements.city_other.value.trim() : commune.value; }
+    // Livraison gratuite à Abidjan ; expédition payante pour l'intérieur du pays
+    function shipFee() { return commune.value && commune.value.indexOf("Abidjan") !== 0 ? (CFG.shippingInterior || 0) : 0; }
+    function syncTotal() { setText("submit-total", fcfa(selectedOffer().price + shipFee())); }
+    commune.addEventListener("change", syncTotal);
 
     setText("sum-offer", offer.label);
     setText("sum-price", fcfa(offer.price));
-    setText("submit-total", fcfa(offer.price));
+    syncTotal();
 
     form.addEventListener("change", function (e) {
       var f = e.target.closest(".field");
@@ -281,7 +285,8 @@
         phone: phone.replace(/(\d{2})(?=\d)/g, "$1 "),
         city: cityValue(),
         address: form.elements.address.value.trim(),
-        notes: "",
+        shipping: shipFee(),
+        notes: shipFee() ? "Expédition intérieur : +" + fcfa(shipFee()) + " (total " + fcfa(offer.price + shipFee()) + ")" : "",
         source: document.referrer || "direct",
         utm: window.location.search.replace(/^\?/, "")
       };
@@ -307,7 +312,8 @@
         "🏠 Adresse / repère : " + o.address
       );
       if (o.notes) lines.push("📝 Remarques : " + o.notes);
-      lines.push("", "💵 Paiement à la livraison", "Réf : " + o.ref);
+      if (o.shipping) lines.push("🚚 Expédition intérieur : " + fcfa(o.shipping));
+      lines.push("", "💵 Total à payer à la livraison : " + fcfa(o.price + (o.shipping || 0)), "Réf : " + o.ref);
       return lines.join("\n");
     }
 
@@ -318,9 +324,9 @@
         ["Paires", pairsText(o)],
         ["Nom", o.name],
         ["Téléphone", "+225 " + o.phone],
-        ["Livraison", o.city + " · " + o.address + " (gratuite)"]
+        ["Livraison", o.city + " · " + o.address + (o.shipping ? " (expédition " + fcfa(o.shipping) + ")" : " (gratuite)")]
       ];
-      setText("recap-total", fcfa(o.price));
+      setText("recap-total", fcfa(o.price + (o.shipping || 0)));
       dl.innerHTML = "";
       rows.forEach(function (r) {
         var dt = document.createElement("dt"); dt.textContent = r[0];

@@ -75,7 +75,7 @@ FOOTER = f"""<footer class="footer">
     <div class="footer__grid">
       <div>
         <a class="logo" href="index.html"><img class="logo__mark" src="assets/img/logo-mark.svg" alt="" width="34" height="34"><span>BOHFLEX<b>.</b></span></a>
-        <p>Semelles massantes de confort pour celles et ceux qui restent debout toute la journée. Livraison gratuite partout en Côte d'Ivoire, paiement à la livraison.</p>
+        <p>Semelles massantes de confort pour celles et ceux qui restent debout toute la journée. Livraison gratuite à Abidjan, expédition partout en Côte d'Ivoire, paiement à la livraison.</p>
         <div class="socials">
           <a href="#" data-wa aria-label="WhatsApp">{ic("whatsapp")}</a>
         </div>
@@ -170,7 +170,7 @@ def page(fname, title, desc, body, active=None, body_class="", extra_head=""):
     (OUT / fname).write_text(prerender(html), encoding="utf-8")
 
 TRUST = f"""<ul class="trust-row">
-  <li>{ic("truck")} Livraison gratuite</li>
+  <li>{ic("truck")} Livraison gratuite à Abidjan</li>
   <li>{ic("cash")} Paiement à la livraison</li>
   <li>{ic("pin")} Toute la Côte d'Ivoire</li>
 </ul>"""
@@ -188,7 +188,7 @@ def offer_card(oid, pairs, best=False):
   <ul>
     {extra}
     <li>{ic("check")} Toutes pointures 35 → 46</li>
-    <li>{ic("check")} Livraison gratuite</li>
+    <li>{ic("check")} Livraison gratuite à Abidjan</li>
     <li>{ic("check")} Vous payez à la livraison</li>
   </ul>
   <a class="btn {'btn--primary' if best else 'btn--dark'} btn--block" href="commander.html?offre={oid}">Je choisis {pairs} paires</a>
@@ -302,7 +302,7 @@ def reviews_section(n=6):
 REASSURE = f"""<section class="section section--orange">
   <div class="container">
     <div class="reassure">
-      <div class="reassure__item">{ic("truck")}<h3>Livraison gratuite</h3><p>Partout en Côte d'Ivoire</p></div>
+      <div class="reassure__item">{ic("truck")}<h3>Livraison gratuite</h3><p>À Abidjan · intérieur 1 000 FCFA</p></div>
       <div class="reassure__item">{ic("cash")}<h3>Paiement à la livraison</h3><p>Vous payez quand vous recevez</p></div>
       <div class="reassure__item">{ic("shield")}<h3>Vérifiez avant de payer</h3><p>Vous ouvrez le colis devant le livreur</p></div>
       <div class="reassure__item">{ic("pin")}<h3>Toute la CI</h3><p>Abidjan et intérieur du pays</p></div>
@@ -456,7 +456,7 @@ index_body = f"""
     <div class="section-head">
       <span class="eyebrow">Nos offres</span>
       <h2>Choisissez votre pack</h2>
-      <p class="muted">Livraison gratuite et paiement à la livraison sur toutes les offres.</p>
+      <p class="muted">Livraison gratuite à Abidjan et paiement à la livraison sur toutes les offres.</p>
     </div>
     {OFFERS}
   </div>
@@ -482,7 +482,7 @@ ORG_LD = """<script type="application/ld+json">
 """
 
 page("index.html", "BOHFLEX — Semelles massantes de confort | Paiement à la livraison en Côte d'Ivoire",
-     "Semelles massantes BOHFLEX : amorti moelleux, nodules de massage, soutien de la voûte, découpables du 35 au 46. 2 paires 6 500 FCFA, 3 paires 7 500 FCFA. Livraison gratuite partout en Côte d'Ivoire, paiement à la livraison.",
+     "Semelles massantes BOHFLEX : amorti moelleux, nodules de massage, soutien de la voûte, découpables du 35 au 46. 2 paires 6 500 FCFA, 3 paires 7 500 FCFA. Livraison gratuite à Abidjan, paiement à la livraison.",
      index_body, extra_head=ORG_LD)
 
 # ============================ PRODUIT ============================
@@ -515,8 +515,9 @@ sizes_rows = "".join(
 PRODUCT_FAQ = [
     ("Comment choisir ma pointure ?", "Choisissez votre pointure habituelle (de 35/36 à 45/46). La semelle se découpe ensuite aux ciseaux le long du trait de votre pointure exacte."),
     ("Je peux prendre des pointures différentes ?", "Oui : vous choisissez une pointure pour chaque paire. Pratique pour équiper toute la famille."),
-    ("Comment se passe le paiement ?", "En espèces, au livreur, quand vous recevez votre colis. Aucun paiement en ligne."),
-    ("En combien de temps je suis livré ?", "En 24 h. Un conseiller vous appelle d'abord pour confirmer votre commande."),
+    ("Comment se passe le paiement ?", "À la réception de votre colis, en espèces ou par mobile money (Wave, Orange Money, MTN MoMo, Moov Money). Aucun acompte ni dépôt demandé avant la livraison."),
+    ("En combien de temps je suis livré ?", "En 24 h à Abidjan. Pour l'intérieur du pays, le conseiller vous indique le délai d'expédition quand il vous appelle pour confirmer la commande."),
+    ("Combien coûte la livraison ?", "Gratuite à Abidjan. Expédition à l'intérieur du pays : 1 000 FCFA."),
     ("Dans quelles chaussures les mettre ?", "Chaussures de sécurité, de travail, baskets, chaussures de ville… Retirez la semelle d'origine si possible."),
     ("Est-ce un produit médical ?", "Non, c'est un produit de confort. En cas de douleur persistante, consultez un professionnel de santé."),
 ]
@@ -584,7 +585,7 @@ product_body = f"""
       <p class="swatches">Couleurs disponibles :
         <span><i style="background:#E8571A"></i>Orange</span><span><i style="background:#1C1C1C"></i>Noir</span><span><i style="background:#9A9DA1"></i>Gris</span></p>
       <a class="btn btn--primary btn--block btn--xl" href="commander.html?offre=3" data-order-link>Je commande mes semelles</a>
-      <p class="pay-note">{ic("truck")} Livraison gratuite · {ic("cash")} Paiement à la réception</p>
+      <p class="pay-note">{ic("truck")} Livraison gratuite à Abidjan · {ic("cash")} Paiement à la réception</p>
       <ul class="check-list">
         <li>{ic("dots")}<span>Nodules de massage sous la plante du pied</span></li>
         <li>{ic("wave")}<span>Amorti moelleux et soutien de la voûte</span></li>
@@ -695,7 +696,7 @@ PRODUCT_LD = """<script type="application/ld+json">
 </script>
 """
 
-page("produit.html", "Semelles Orthopédiques BOHFLEX - 2 paires 6 500 FCFA | Livraison gratuite CI",
+page("produit.html", "Semelles Orthopédiques BOHFLEX - 2 paires 6 500 FCFA | Livraison gratuite Abidjan",
      "Semelles massantes BOHFLEX : nodules de massage, soutien de la voûte, amorti moelleux. Se découpent de la pointure 35 à 46. Paiement à la livraison partout en Côte d'Ivoire.",
      product_body, extra_head=PRODUCT_LD)
 
@@ -775,7 +776,7 @@ order_body = f"""
     <div class="recap-total"><span>À payer à la livraison</span><b id="recap-total"></b></div>
     <ul class="recap-info">
       <li>{ic("phone")} Un conseiller vous appelle pour confirmer la livraison.</li>
-      <li>{ic("cash")} Vous payez en espèces, à la réception du colis.</li>
+      <li>{ic("cash")} Vous payez à la réception du colis, en espèces ou par mobile money (Wave…).</li>
     </ul>
     <p class="notice notice--error" id="order-error" hidden>L'envoi n'a pas abouti (connexion internet ?). Réessayez, ou envoyez votre commande sur WhatsApp : <a id="order-wa" href="#" target="_blank" rel="noopener">envoyer sur WhatsApp</a>.</p>
     <div class="modal__actions">
@@ -787,7 +788,7 @@ order_body = f"""
 """
 
 page("commander.html", "Commander — Semelles BOHFLEX | Paiement à la livraison",
-     "Commandez vos semelles BOHFLEX en 1 minute. Livraison gratuite partout en Côte d'Ivoire, paiement à la livraison.",
+     "Commandez vos semelles BOHFLEX en 1 minute. Livraison gratuite à Abidjan, paiement à la livraison.",
      order_body, body_class="page-order", extra_head='<meta name="robots" content="noindex">\n')
 
 # ============================ SUIVI ============================
@@ -823,7 +824,7 @@ about_body = f"""
   <ul>
     <li><strong>Un prix juste</strong> : du confort accessible à tous, à partir de <span data-price="2"></span> les 2 paires.</li>
     <li><strong>Zéro risque</strong> : vous payez uniquement à la livraison, quand vous avez le produit en main.</li>
-    <li><strong>Livraison partout</strong> : Abidjan et l'intérieur du pays, gratuitement.</li>
+    <li><strong>Livraison partout</strong> : gratuite à Abidjan, expédition à l'intérieur du pays pour 1 000 FCFA.</li>
     <li><strong>Un vrai service client</strong> : une équipe joignable sur WhatsApp pour vous conseiller.</li>
   </ul>
   <h2>Pourquoi BOHFLEX ?</h2>
@@ -843,17 +844,17 @@ FAQ = [
         ("Je peux commander des pointures différentes ?", "Oui ! Dans le formulaire, vous choisissez une pointure pour chaque paire. Idéal pour équiper toute la famille."),
     ]),
     ("Livraison", [
-        ("La livraison est-elle vraiment gratuite ?", "Oui, la livraison est gratuite partout en Côte d'Ivoire, à Abidjan comme à l'intérieur du pays."),
-        ("Quel est le délai de livraison ?", "En 24 h, après confirmation de votre commande par téléphone."),
+        ("La livraison est-elle gratuite ?", "Oui, à Abidjan, la livraison est gratuite. Pour l'intérieur du pays, l'expédition coûte 1 000 FCFA."),
+        ("Quel est le délai de livraison ?", "En 24 h à Abidjan, après confirmation de votre commande par téléphone. Pour l'intérieur du pays, le conseiller vous indique le délai d'expédition."),
         ("Comment se passe la livraison ?", "Notre équipe vous contacte sur WhatsApp ou par téléphone pour confirmer la commande, puis le livreur vous appelle avant de passer à l'adresse indiquée."),
     ]),
     ("Paiement", [
-        ("Comment je paie ?", "Vous payez en espèces au livreur, au moment où vous recevez votre colis. Aucun paiement en ligne n'est demandé."),
-        ("Puis-je payer par Wave ou Orange Money ?", "Le paiement mobile (Wave, Orange Money, MTN MoMo, Moov Money) arrive bientôt. En attendant, demandez à notre équipe sur WhatsApp si c'est possible pour votre livraison."),
+        ("Comment je paie ?", "Vous payez au moment où vous recevez votre colis, en espèces ou par mobile money (Wave, Orange Money, MTN MoMo, Moov Money)."),
+        ("Dois-je payer un acompte pour confirmer ?", "Non. Aucun dépôt ni acompte n'est demandé : vous payez uniquement à la réception."),
     ]),
     ("Entretien & garantie", [
-        ("Comment entretenir mes semelles ?", "Lavez-les à la main à l'eau tiède savonneuse, puis laissez-les sécher à l'air libre, à l'abri du soleil direct. Ne pas mettre en machine ni au sèche-linge. <em>[À vérifier selon le produit]</em>"),
-        ("Combien de temps durent-elles ?", "Avec un usage quotidien, comptez plusieurs mois de confort. Nous conseillons de les remplacer dès que la mousse s'affaisse. <em>[À vérifier]</em>"),
+        ("Comment entretenir mes semelles ?", "Lavez-les à la main à l'eau tiède savonneuse, puis laissez-les sécher à l'air libre, à l'abri du soleil direct. Ne pas mettre en machine ni au sèche-linge."),
+        ("Combien de temps durent-elles ?", "Avec un usage quotidien, comptez plusieurs mois de confort. Nous conseillons de les remplacer dès que la mousse s'affaisse."),
         ("Et si je ne suis pas satisfait ?", "Vous vérifiez le colis à la livraison avant de payer. Pour toute question après réception, écrivez-nous sur WhatsApp : nous trouvons une solution ensemble. Voir aussi nos <a href=\"mentions-legales.html#cgv\">CGV</a>."),
         ("Est-ce un dispositif médical ?", "Non. Les semelles BOHFLEX sont un produit de confort. En cas de douleur persistante, consultez un professionnel de santé."),
     ]),
@@ -874,7 +875,7 @@ faq_body = f"""
 <p class="center" style="margin-top:28px"><a class="btn btn--primary" href="commander.html">Commander maintenant</a></p></div></section>
 """
 page("faq.html", "FAQ — Semelles BOHFLEX : taille, livraison, paiement",
-     "Toutes les réponses sur les semelles BOHFLEX : choix de la taille, livraison gratuite en Côte d'Ivoire, paiement à la livraison, entretien.",
+     "Toutes les réponses sur les semelles BOHFLEX : choix de la taille, livraison gratuite à Abidjan, paiement à la livraison, entretien.",
      faq_body, extra_head=f'<script type="application/ld+json">{{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{faq_ld_items}]}}</script>\n')
 
 # ============================ CONTACT ============================
@@ -891,7 +892,7 @@ contact_body = f"""
 </div></section>
 """
 page("contact.html", "Contact — BOHFLEX | WhatsApp & téléphone",
-     "Contactez BOHFLEX sur WhatsApp ou par téléphone. Livraison gratuite partout en Côte d'Ivoire.", contact_body)
+     "Contactez BOHFLEX sur WhatsApp ou par téléphone. Livraison gratuite à Abidjan, expédition partout en Côte d'Ivoire.", contact_body)
 
 # ============================ MENTIONS / CGV ============================
 legal_body = """
@@ -913,11 +914,11 @@ legal_body = """
   <h3>1. Produits</h3>
   <p>Semelles de confort BOHFLEX. Produit de confort, non médical. Les visuels sont non contractuels.</p>
   <h3>2. Prix</h3>
-  <p>Les prix sont indiqués en francs CFA (FCFA), toutes taxes comprises. Offres en vigueur : 2 paires à 6 500 FCFA, 3 paires à 7 500 FCFA. Livraison gratuite en Côte d'Ivoire.</p>
+  <p>Les prix sont indiqués en francs CFA (FCFA), toutes taxes comprises. Offres en vigueur : 2 paires à 6 500 FCFA, 3 paires à 7 500 FCFA. Livraison gratuite à Abidjan ; expédition à l'intérieur du pays : 1 000 FCFA.</p>
   <h3>3. Commande</h3>
   <p>La commande est passée via le formulaire du site puis confirmée par WhatsApp ou par téléphone avec notre équipe. Elle n'est définitive qu'après cette confirmation.</p>
   <h3>4. Paiement</h3>
-  <p>Paiement en espèces à la livraison, à la remise du colis. [Moyens de paiement mobile à ajouter ultérieurement.]</p>
+  <p>Paiement à la remise du colis, en espèces ou par mobile money (Wave, Orange Money, MTN MoMo, Moov Money). Aucun acompte n'est demandé.</p>
   <h3>5. Livraison</h3>
   <p>Livraison à l'adresse indiquée, partout en Côte d'Ivoire. Délai indicatif : 24 h après confirmation de la commande. Le livreur contacte le client avant son passage.</p>
   <h3>6. Satisfait ou remboursé</h3>

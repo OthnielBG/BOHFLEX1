@@ -26,6 +26,9 @@ window.BOHFLEX_CONFIG = {
   // Prix unitaire de référence (sert au prix barré / ancrage)
   unitPrice: 4500,
 
+  // Frais d'expédition pour l'intérieur du pays (la livraison est gratuite à Abidjan)
+  shippingInterior: 1000,
+
   // Offres disponibles
   offers: [
     { id: "2", pairs: 2, price: 6500, label: "2 paires", badge: "" },
