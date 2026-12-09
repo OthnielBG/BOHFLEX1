@@ -328,9 +328,9 @@ def pic(name, alt, cls="", eager=False, w=1000, sizes="(min-width: 900px) 520px,
             f'sizes="{sizes}" alt="{alt}" width="{w}" height="{w}" {attrs}>')
 
 ALT_HERO = "Semelles BOHFLEX orange et blanches posées sur un bloc orange"
-ALT_DETAILS = "Semelle BOHFLEX : soutien de la voûte, nodules de massage, aération respirante, amorti moelleux, talon renforcé, découpable à votre pointure"
+ALT_DETAILS = "Semelle BOHFLEX : soutien de la voûte, nodules de massage, aération respirante, amorti moelleux, talon renforcé, se recoupe aux ciseaux si besoin"
 ALT_VS = "Comparatif BOHFLEX contre semelles ordinaires : confortable toute la journée, garde sa forme longtemps, masse le pied à chaque pas, soulage les pieds fatigués, agréable dès la première utilisation"
-ALT_HOW = "Comment utiliser : 1. retirez l'ancienne semelle de la chaussure, 2. insérez la semelle BOHFLEX, 3. si besoin, découpez-la à votre pointure, 4. profitez d'un confort toute la journée"
+ALT_HOW = "Comment utiliser : 1. retirez l'ancienne semelle de la chaussure, 2. insérez la semelle BOHFLEX, 3. si elle est un peu grande, recoupez la pointe, 4. profitez d'un confort toute la journée"
 
 SIGNS = [
     ("foot", "Talons douloureux", "en fin de journée"),
@@ -357,7 +357,7 @@ FEATURES = [
     ("wave", "Amorti moelleux", "La mousse absorbe les chocs, même sur sol dur."),
     ("wind", "Aération respirante", "Des perforations qui laissent respirer le pied."),
     ("shield", "Talon renforcé", "Plus de maintien là où le pied appuie le plus."),
-    ("scissors", "Découpable à votre pointure", ""),
+    ("scissors", "Prête à porter, recoupable si besoin", ""),
 ]
 features_html = "".join(f'<li>{ic(i)}<div><b>{t}</b>{f"<span>{d}</span>" if d else ""}</div></li>' for i, t, d in FEATURES)
 
@@ -482,7 +482,7 @@ ORG_LD = """<script type="application/ld+json">
 """
 
 page("index.html", "BOHFLEX | Semelles massantes de confort, paiement à la livraison",
-     "Semelles massantes BOHFLEX : amorti moelleux, nodules de massage, soutien de la voûte, découpables du 35 au 46. 2 paires 6 500 FCFA, 3 paires 7 500 FCFA. Livraison gratuite à Abidjan, paiement à la livraison.",
+     "Semelles massantes BOHFLEX : amorti moelleux, nodules de massage, soutien de la voûte, du 35 au 46. 2 paires 6 500 FCFA, 3 paires 7 500 FCFA. Livraison gratuite à Abidjan, paiement à la livraison.",
      index_body, extra_head=ORG_LD)
 
 # ============================ PRODUIT ============================
@@ -513,7 +513,8 @@ sizes_rows = "".join(
 )
 
 PRODUCT_FAQ = [
-    ("Comment choisir ma pointure ?", "Choisissez votre pointure habituelle (de 35/36 à 45/46). La semelle se découpe ensuite aux ciseaux le long du trait de votre pointure exacte."),
+    ("Comment choisir ma pointure ?", "Choisissez votre pointure habituelle, de 35/36 à 45/46. Les semelles sont livrées déjà à la taille : vous les glissez directement dans vos chaussures."),
+    ("Faut-il découper la semelle ?", "Non, elle est déjà à la taille. Si vous prenez une taille au-dessus, vous pouvez recouper la pointe aux ciseaux pour l'ajuster."),
     ("Je peux prendre des pointures différentes ?", "Oui : vous choisissez une pointure pour chaque paire. Pratique pour équiper toute la famille."),
     ("Comment se passe le paiement ?", "À la réception de votre colis, en espèces ou par mobile money (Wave, Orange Money, MTN MoMo, Moov Money). Aucun acompte ni dépôt demandé avant la livraison."),
     ("En combien de temps je suis livré ?", "En 24 h à Abidjan. Pour l'intérieur du pays, le conseiller vous indique le délai d'expédition quand il vous appelle pour confirmer la commande."),
@@ -666,7 +667,7 @@ product_body = f"""
         <tbody>{sizes_rows}</tbody>
       </table>
     </div>
-    <p class="center small muted" style="margin-top:14px">Vous hésitez entre deux pointures ? Prenez la taille au-dessus. Pour mesurer, posez le pied sur une feuille et mesurez du talon au bout du plus long orteil.</p>
+    <p class="center small muted" style="margin-top:14px">Les semelles sont livrées à la taille. Entre deux pointures, prenez la taille au-dessus et recoupez la pointe aux ciseaux si besoin. Pour mesurer, posez le pied sur une feuille et mesurez du talon au bout du plus long orteil.</p>
   </div>
 </section>
 
@@ -691,14 +692,14 @@ product_body = f"""
 
 PRODUCT_LD = """<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Product","name":"Semelles Confort BOHFLEX","brand":{"@type":"Brand","name":"BOHFLEX"},
-"image":"https://bohflex.com/assets/img/bohflex-hero-1000.webp","description":"Semelles massantes de confort, se découpent suivant la pointure (35 à 46).",
+"image":"https://bohflex.com/assets/img/bohflex-hero-1000.webp","description":"Semelles massantes de confort, du 35 au 46.",
 "offers":[{"@type":"Offer","name":"2 paires","price":"6500","priceCurrency":"XOF","availability":"https://schema.org/InStock","areaServed":"CI"},
 {"@type":"Offer","name":"3 paires","price":"7500","priceCurrency":"XOF","availability":"https://schema.org/InStock","areaServed":"CI"}]}
 </script>
 """
 
 page("produit.html", "Semelles Orthopédiques BOHFLEX - 2 paires 6 500 FCFA | Livraison gratuite Abidjan",
-     "Semelles massantes BOHFLEX : nodules de massage, soutien de la voûte, amorti moelleux. Se découpent de la pointure 35 à 46. Paiement à la livraison partout en Côte d'Ivoire.",
+     "Semelles massantes BOHFLEX : nodules de massage, soutien de la voûte, amorti moelleux. Du 35 au 46. Livraison gratuite à Abidjan, paiement à la livraison.",
      product_body, extra_head=PRODUCT_LD)
 
 # ============================ COMMANDER ============================
@@ -828,7 +829,7 @@ about_body = f"""
     <li><strong>Une équipe à l'écoute</strong> : joignable sur WhatsApp, 7j/7, de 6 h à 23 h.</li>
   </ul>
   <h2>Pourquoi BOHFLEX ?</h2>
-  <p>Vos journées sont longues et vos pieds vous portent du matin au soir. Nos semelles se glissent dans toutes vos chaussures et se recoupent aux ciseaux si besoin.</p>
+  <p>Vos journées sont longues et vos pieds vous portent du matin au soir. Nos semelles sont livrées à votre taille et se glissent dans toutes vos chaussures.</p>
   <p class="center" style="margin-top:28px"><a class="btn btn--primary" href="commander.html">Commander maintenant</a></p>
 </div></section>
 {REASSURE}
@@ -839,7 +840,7 @@ page("a-propos.html", "La marque BOHFLEX | Semelles de confort ivoiriennes",
 # ============================ FAQ ============================
 FAQ = [
     ("Taille et utilisation", [
-        ("Comment choisir ma taille ?", "Choisissez la taille qui correspond à votre pointure habituelle (35/36 jusqu'à 45/46). La semelle se découpe ensuite avec des ciseaux le long du trait correspondant à votre pointure exacte. Consultez le <a href=\"produit.html#tailles\">guide des tailles</a>."),
+        ("Comment choisir ma taille ?", "Choisissez la taille de votre pointure habituelle (de 35/36 à 45/46). Les semelles sont livrées déjà à la taille. Si vous prenez une taille au-dessus, recoupez la pointe aux ciseaux pour l'ajuster. Consultez le <a href=\"produit.html#tailles\">guide des tailles</a>."),
         ("Dans quelles chaussures puis-je les mettre ?", "Chaussures de travail, de sécurité, baskets ou chaussures de ville. Pour plus de confort, retirez la semelle d'origine si votre chaussure le permet."),
         ("Je peux commander des pointures différentes ?", "Oui. Dans le formulaire, vous choisissez une pointure pour chaque paire. Pratique pour équiper toute la famille."),
     ]),
