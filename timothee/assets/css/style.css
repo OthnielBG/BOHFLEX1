@@ -150,7 +150,7 @@ button { cursor: pointer; }
 
 /* Liste de la sélection */
 .index { border-top: 1px solid var(--ink); }
-.index a { display: grid; grid-template-columns: 34px 72px 1fr auto; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .35s var(--ease); }
+.index a { display: grid; grid-template-columns: 34px 72px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .35s var(--ease); }
 .index a:hover { padding-left: 8px; }
 .index__n { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .index img { width: 72px; height: 72px; object-fit: contain; background: var(--stone); mix-blend-mode: multiply; }
@@ -183,7 +183,8 @@ button { cursor: pointer; }
 .faq details p { margin: 0 0 20px; color: var(--ink-2); max-width: 44em; }
 
 /* ---------- Fiche produit ---------- */
-.pdp { display: grid; gap: 26px; padding-bottom: 40px; }
+.pdp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; padding-bottom: 40px; }
+.pdp > * { min-width: 0; }
 .gal { position: relative; margin: 0 calc(var(--gut) * -1); }
 .gal__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .gal__track::-webkit-scrollbar { display: none; }
@@ -346,3 +347,9 @@ button { cursor: pointer; }
 .field input::placeholder { color: #B4B4AF; opacity: 1; }
 .field select:invalid { color: #B4B4AF; }
 .field select option { color: var(--ink); }
+@media (max-width: 400px) {
+  .index a { grid-template-columns: 60px minmax(0, 1fr) auto; gap: 12px; }
+  .index__n { display: none; }
+  .index img { width: 60px; height: 60px; }
+  .index__p { font-size: 14px; }
+}
