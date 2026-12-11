@@ -77,7 +77,15 @@
     paint();
   }
   $$(".reel").forEach(function (r) { carousel($(".reel__track", r), $(".reel__dots", r), $(".reel__count", r), $("[data-prev]", r), $("[data-next]", r)); });
-  $$(".gal").forEach(function (g) { carousel($(".gal__track", g), $(".gal__dots", g)); });
+  /* Galerie produit : grande image + vignettes (clic ou glissé, les deux restent synchronisés) */
+  $$(".gal").forEach(function (g) {
+    var track = $(".gal__track", g), thumbs = $$(".thumb", g), raf;
+    if (!thumbs.length) return;
+    function idx() { return Math.round(track.scrollLeft / track.clientWidth); }
+    function paint() { var i = idx(); thumbs.forEach(function (t, k) { t.classList.toggle("is-on", k === i); }); }
+    track.addEventListener("scroll", function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); }, { passive: true });
+    thumbs.forEach(function (t, k) { t.addEventListener("click", function () { track.scrollTo({ left: k * track.clientWidth, behavior: "smooth" }); }); });
+  });
 
   /* Vidéo : lancée seulement quand elle est visible */
   $$("video[data-src]").forEach(function (v) {

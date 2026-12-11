@@ -13,7 +13,7 @@ OUT = ROOT / "timothee"
 SITE = "https://timotheestore.com"     # domaine définitif
 PREVIEW = True                          # True : Google n'indexe pas encore le site
 BRAND = "TIMOTHÉE STORE"
-HERO_VIDEO = ""                         # ex. "assets/video/ouverture.mp4" quand la vidéo sera prête
+HERO_VIDEO = "assets/video/ouverture.mp4"  # vidéo d'ouverture de la page d'accueil (image fixe : même nom + -poster.webp)
 LOOKS = ["assets/img/look-zara-costume.webp", "assets/img/look-tommy-terrasse.webp", "assets/img/look-zara-chemise.webp",
          "assets/img/look-tommy-pouce.webp", "assets/img/look-tommy-boutique.webp"]
 # Originaux (photos, vidéo) rangés dans brand/timothee/<modèle>/ pour plus tard
@@ -50,6 +50,12 @@ TOWNS = sorted(["Aboisso", "Abengourou", "Adzopé", "Agboville", "Bondoukou", "B
                 "Divo", "Ferkessédougou", "Gagnoa", "Grand-Bassam", "Issia", "Jacqueville", "Korhogo", "Man",
                 "Odienné", "San-Pédro", "Sassandra", "Séguéla", "Sinfra", "Soubré", "Tiassalé", "Toumodi",
                 "Yamoussoukro"])
+
+# Avis clients. N'ajouter que des avis de vrais clients (nom tel que le client l'accepte, ville, mois).
+# "model" = slug de la sacoche. Exemple :
+# {"model": "sacoche-zara", "name": "Didier K.", "city": "Cocody", "date": "janvier 2026", "stars": 5,
+#  "text": "Bon rapport qualité-prix.", "photo": "assets/img/avis/didier.webp"},
+REVIEWS = []
 
 FAQ = [
     ("Les sacoches sont-elles authentiques ?", "Oui. Les modèles de marque sont des produits originaux, livrés avec leur étiquette. Vous les vérifiez à la livraison, avant de payer."),
@@ -164,31 +170,42 @@ def faq_html():
 
 
 # ============================ Accueil ============================
-slides = "".join(f"""<a class="slide" href="{p['slug']}"><div class="slide__img"><img src="{p['img']}" alt="Sacoche {p['name']}" {"" if i == 0 else 'loading="lazy"'} width="600" height="600"></div>
-<span class="slide__n">{i + 1:02d}</span><div class="slide__cap"><b>{p['name']}</b><span>{fcfa(p['price'])}</span></div></a>""" for i, p in enumerate(PRODUCTS))
-dots = "".join("<i></i>" for _ in PRODUCTS)
 index_list = "".join(f"""<a href="{p['slug']}"><span class="index__n">{i + 1:02d}</span><img src="{p['img']}" alt="" loading="lazy" width="110" height="110"><span><b>{p['name']}</b><small>{p['line']}</small></span><span class="index__p">{fcfa(p['price'])}</span></a>""" for i, p in enumerate(PRODUCTS))
-film = f"""<section class="film rv"><video muted loop playsinline preload="none" data-src="{HERO_VIDEO}"></video><div class="film__cap wrap"><p>Portée en ville,<br>tous les jours</p></div></section>""" if HERO_VIDEO else ""
+def stars(n):
+    return f'<span class="stars" aria-label="{n} sur 5">' + "".join(f'<i class="{"on" if k < n else ""}"></i>' for k in range(5)) + "</span>"
+
+
+def reviews_html(items, title, wa_msg):
+    """Bloc avis : la liste des avis, ou une invitation à donner le sien s'il n'y en a pas encore."""
+    if items:
+        avg = sum(r["stars"] for r in items) / len(items)
+        cards = "".join(f"""<figure class="review rv">{stars(r['stars'])}<blockquote>{r['text']}</blockquote>
+<figcaption><b>{r['name']}</b>{', ' + r['city'] if r.get('city') else ''}<span>{r.get('date', '')}</span></figcaption>{f'<img src="{r["photo"]}" alt="Photo envoyée par {r["name"]}" loading="lazy">' if r.get('photo') else ''}</figure>""" for r in items)
+        head = f'<p class="reviews__avg">{stars(round(avg))}<b>{avg:.1f}</b> sur 5, {len(items)} avis</p>'
+    else:
+        cards, head = "", '<p class="reviews__empty">Pas encore d\'avis publié ici. Vous avez acheté chez nous ? Dites-nous ce que vous en pensez.</p>'
+    return f"""<section class="section" id="avis"><div class="wrap">
+<div class="section__head"><div><p class="kicker rv">Avis clients</p><h2 class="h2 rv">{title}</h2></div></div>
+{head}<div class="reviews">{cards}</div>
+<p style="margin-top:24px"><a class="link" href="#" data-wa="{wa_msg}">Donner mon avis sur WhatsApp</a></p></div></section>"""
 looks = f"""<section class="section"><div class="wrap"><div class="section__head"><h2 class="h2 rv">Comment <b>elle se porte</b></h2></div>
 <div class="looks">{"".join(f'<figure class="rv"><img src="{src}" alt="Sacoche portée" loading="lazy"></figure>' for src in LOOKS)}</div></div></section>""" if LOOKS else ""
 
 home = f"""
-<section class="hero"><div class="wrap hero__grid">
-  <h1 class="display rv">{len(PRODUCTS)} sacoches,<br><b>aucune de trop</b></h1>
-  <div class="rv rv--d1"><p class="lead">Une sélection courte de sacoches pour homme, de marque et authentiques. Livrées à Abidjan en 24 h, payées à la réception.</p>
-  <a class="btn" href="#selection">Voir la sélection</a></div>
-</div></section>
-<section class="reel" aria-label="Les sacoches">
-  <div class="reel__track">{slides}</div>
-  <div class="reel__bar"><div class="reel__dots">{dots}</div><span class="reel__count"></span>
-  <div class="reel__arrows"><button type="button" data-prev aria-label="Sacoche précédente">{ic("prev")}</button><button type="button" data-next aria-label="Sacoche suivante">{ic("next")}</button></div></div>
+<section class="opening">
+  <video autoplay muted loop playsinline poster="{HERO_VIDEO[:-4]}-poster.webp" src="{HERO_VIDEO}"></video>
+  <div class="opening__cap"><div class="wrap">
+    <h1 class="opening__title">Sacoches homme<br><b>de marque</b></h1>
+    <p>Livrées à Abidjan en 24 h, payées à la réception</p>
+    <a class="btn btn--light" href="#selection">Voir la sélection</a>
+  </div></div>
 </section>
-{film}
 <section class="section" id="selection"><div class="wrap">
   <div class="section__head"><div><p class="kicker rv">La sélection</p><h2 class="h2 rv">Choisissez <b>la vôtre</b></h2></div></div>
   <div class="index rv">{index_list}</div>
 </div></section>
 {looks}
+{reviews_html(REVIEWS, "Ce qu'en disent <b>nos clients</b>", "Bonjour TIMOTHÉE STORE, je veux donner mon avis sur ma sacoche")}
 <section class="section section--stone" id="engagements"><div class="wrap">
   <div class="section__head"><div><p class="kicker rv">Nos engagements</p><h2 class="h2 rv">Acheter <b>sans risque</b></h2></div></div>
   <div class="promises">{promises()}</div>
@@ -213,17 +230,28 @@ for p in PRODUCTS:
         cls = "" if k == 0 else ' class="cover" loading="lazy"'
         return f'<figure><img src="{s}" alt="Sacoche {p["name"]}" width="600" height="600"{cls}></figure>'
     gal = "".join(shot(k, s) for k, s in enumerate(shots))
-    gdots = "".join("<i></i>" for _ in shots) if len(shots) > 1 else ""
+    def thumb(k, s):
+        src = s[:-4] + "-poster.webp" if s.endswith(".mp4") else s
+        play = '<span class="thumb__play" aria-hidden="true"></span>' if s.endswith(".mp4") else ""
+        lab = "la vidéo" if s.endswith(".mp4") else f"la photo {k + 1}"
+        return f'<button type="button" class="thumb{" is-on" if k == 0 else ""}" data-go="{k}" aria-label="Voir {lab}"><img src="{src}" alt="" loading="lazy">{play}</button>'
+    thumbs = f'<div class="gal__thumbs">{"".join(thumb(k, s) for k, s in enumerate(shots))}</div>' if len(shots) > 1 else ""
+    mine = [r for r in REVIEWS if r["model"] == p["slug"]]
+    rating = ""
+    if mine:
+        avg = sum(r["stars"] for r in mine) / len(mine)
+        rating = f'<a class="pdp__rating" href="#avis">{stars(round(avg))}<span>{avg:.1f} sur 5, {len(mine)} avis</span></a>'
+
     sw = "".join(f'<button type="button" class="swatch{" is-on" if k == 0 else ""}" data-color="{lab}" aria-pressed="{"true" if k == 0 else "false"}"><i style="background:{hx}"></i>{lab}</button>'
                  for k, (lab, hx) in enumerate(p["colors"]))
-    more = "".join(f"""<a class="slide" href="{o['slug']}"><div class="slide__img"><img src="{o['img']}" alt="Sacoche {o['name']}" loading="lazy" width="600" height="600"></div><div class="slide__cap"><b>{o['name']}</b><span>{fcfa(o['price'])}</span></div></a>""" for o in others)
+    more = "".join(f"""<a href="{o['slug']}"><span class="index__n">{PRODUCTS.index(o) + 1:02d}</span><img src="{o['img']}" alt="" loading="lazy" width="110" height="110"><span><b>{o['name']}</b><small>{o['line']}</small></span><span class="index__p">{fcfa(o['price'])}</span></a>""" for o in others)
     body = f"""
 <div class="wrap"><div class="pdp" data-product="{p['slug']}">
-  <div class="gal"><div class="gal__track">{gal}</div><div class="gal__dots">{gdots}</div></div>
+  <div class="gal"><div class="gal__track">{gal}</div>{thumbs}</div>
   <div>
     <p class="crumbs"><a href="./">Accueil</a> / <a href="./#selection">La sélection</a></p>
     <h1 class="pdp__name">{p['name']}</h1>
-    <div class="pdp__price">{fcfa(p['price'])}</div>
+    <div class="pdp__price">{fcfa(p['price'])}</div>{rating}
     <p class="pdp__tag">{p['pitch']}</p>
     <div class="opt"><div class="opt__lab"><span>Couleur</span><span data-color-label>{p['colors'][0][0]}</span></div><div class="swatches">{sw}</div></div>
     <div class="opt"><div class="opt__lab"><span>Quantité</span></div><div class="qty"><button type="button" data-step="-1" aria-label="Moins">−</button><output>1</output><button type="button" data-step="1" aria-label="Plus">+</button></div></div>
@@ -234,8 +262,9 @@ for p in PRODUCTS:
     <details><summary>Échange</summary><p>Vous regardez la sacoche avant de payer. Si elle présente un défaut ou si ce n'est pas le bon modèle, nous l'échangeons sans frais dans les 7 jours.</p></details></div>
   </div>
 </div></div>
-<section class="section section--tight"><div class="wrap"><h2 class="h2" style="margin-bottom:6px">Vous aimerez <b>aussi</b></h2></div>
-<div class="reel"><div class="reel__track">{more}</div></div></section>
+{reviews_html(mine, f"Avis sur la <b>{p['name']}</b>", f"Bonjour TIMOTHÉE STORE, je veux donner mon avis sur la sacoche {p['name']}")}
+<section class="section section--tight"><div class="wrap"><h2 class="h2" style="margin-bottom:18px">Vous aimerez <b>aussi</b></h2>
+<div class="index">{more}</div></div></section>
 <div class="buybar"><div><b>{p['name']}</b>{fcfa(p['price'])}</div><button class="btn" type="button" data-buy>Commander</button></div>
 """
     page(p["slug"] + ".html", f"Sacoche {p['name']}, {p['line']} | {BRAND}",
