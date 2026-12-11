@@ -590,16 +590,16 @@
      COMMANDES
      ======================================================================== */
   var ORDER_TABS = [
+    ["all", "Toutes", null],
     ["todo", "À confirmer", ["nouvelle", "injoignable"]],
     ["confirmee", "Confirmées", ["confirmee"]],
     ["route", "En livraison", ["en_livraison"]],
     ["livree", "Livrées", ["livree"]],
-    ["ko", "Retours / annulées", ["retour", "annulee"]],
-    ["all", "Toutes", null]
+    ["ko", "Retours / annulées", ["retour", "annulee"]]
   ];
 
   async function vOrders(el) {
-    var st = vstate("commandes", { tab: role() === "stock" ? "confirmee" : "todo", search: "", days: "30" });
+    var st = vstate("commandes", { tab: role() === "stock" ? "confirmee" : "all", search: "", days: "30" });
     var actions = (can("gerant", "closeuse") ? '<button class="btn btn--primary" id="new-order">' + ico("plus") + "<span>Nouvelle</span></button>" : "") +
       (can("gerant") ? '<button class="btn btn--icon" id="oexport" title="Exporter en CSV (Excel)" aria-label="Exporter en CSV">' + ico("download") + "</button>" : "");
     el.innerHTML = header("Commandes", "", actions, true) +
