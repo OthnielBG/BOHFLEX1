@@ -373,3 +373,4 @@ dialog::backdrop { background: rgba(13,27,51,.55); }
 
 /* Coloris de chaque paire (photo teintée tant qu'il n'y a pas de photo par couleur) */
 .gallery figcaption .cdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; border: 1px solid rgba(0, 0, 0, .2); }
+.chip .cdot, .tile__label .cdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; border: 1px solid rgba(0, 0, 0, .2); }

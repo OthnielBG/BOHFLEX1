@@ -430,6 +430,7 @@ declare
   u text := case when p->>'univers' = 'passion' then 'passion' else 'bienetre' end;
   ph text := public.norm_phone(p->>'phone');
   cid uuid; oid uuid; off public.offers; prod uuid; v uuid; s text; lbl text;
+  cols text[] := string_to_array(coalesce(p->>'color',''), ','); i int := 0;
   rf text := left(coalesce(nullif(p->>'ref',''), public.make_ref(u)), 40);
   cogs integer;
 begin
@@ -456,21 +457,30 @@ begin
           left(coalesce(p->>'utm',''),300), 'nouvelle')
   returning id into oid;
 
-  -- une ligne par pointure / variante demandée
+  -- une ligne par paire : variante « pointure coloris » (ex. 43/44 Noir), sinon la pointure seule
   foreach s in array string_to_array(coalesce(p->>'sizes',''), ',') loop
     lbl := trim(s);
     if lbl = '' then continue; end if;
-    select va.id into v from public.variants va join public.products pr on pr.id = va.product_id
-      where pr.univers = u and va.label = lbl and va.active order by pr.created_at limit 1;
+    i := i + 1;
+    v := null;
+    if coalesce(array_length(cols, 1), 0) >= i and trim(cols[i]) <> '' then
+      select va.id into v from public.variants va join public.products pr on pr.id = va.product_id
+        where pr.univers = u and lower(va.label) = lower(trim(cols[i])) and va.active order by pr.created_at limit 1;
+    end if;
+    if v is null then
+      select va.id into v from public.variants va join public.products pr on pr.id = va.product_id
+        where pr.univers = u and (va.label = lbl or va.label like lbl || ' %') and va.active
+        order by pr.created_at, va.sort limit 1;
+    end if;
     if v is not null then
       insert into public.order_items (order_id, variant_id, qty, unit_price)
       values (oid, v, 1, coalesce(off.price, 0) / greatest(coalesce(off.qty, 1), 1));
     end if;
   end loop;
 
-  select coalesce(sum(i.qty * coalesce(pc.cost_price,0)),0) into cogs
-  from public.order_items i join public.variants va on va.id = i.variant_id
-  left join public.product_costs pc on pc.product_id = va.product_id where i.order_id = oid;
+  select coalesce(sum(it.qty * coalesce(pc.cost_price,0)),0) into cogs
+  from public.order_items it join public.variants va on va.id = it.variant_id
+  left join public.product_costs pc on pc.product_id = va.product_id where it.order_id = oid;
   insert into public.order_costs (order_id, cogs) values (oid, cogs);
 
   insert into public.order_events (order_id, status, note) values (oid, 'nouvelle', 'Commande reçue du site');

@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /gestion/
+Disallow: /commander
+Disallow: /suivi
+
+Sitemap: https://bohflex.com/sitemap.xml

@@ -993,7 +993,7 @@ legal_body = f"""
   <p>Un cookie est un petit fichier enregistré sur votre téléphone ou votre ordinateur par le site que vous visitez. Voici ce que bohflex.com utilise :</p>
   <ul>
     <li><strong>Mémoire du formulaire</strong> (stockage local du navigateur) : garde votre nom, votre téléphone et votre adresse pour ne pas les retaper à la prochaine commande. Ces informations restent sur votre appareil.</li>
-    <li><strong>Pixel Meta</strong> (cookies _fbp et _fbc) : indique à Facebook et Instagram qu'une personne venue d'une publicité a vu le produit ou commandé. Il sert à mesurer nos publicités et à les montrer aux bonnes personnes. Meta traite ces données selon sa propre politique (facebook.com/privacy).</li>
+    <li><strong>Pixel Meta</strong> (cookies _fbp et _fbc) : indique à Facebook et Instagram qu'une personne venue d'une publicité a vu le produit ou commandé. Il sert à mesurer nos publicités et à les montrer aux bonnes personnes. Quand vous commandez, votre numéro de téléphone, votre prénom et votre ville sont aussi transmis à Meta sous forme chiffrée (illisible), pour relier la commande à la publicité vue. Meta traite ces données selon sa propre politique (facebook.com/privacy).</li>
   </ul>
   <p>Pour refuser ces cookies, vous pouvez les bloquer ou les effacer dans les réglages de votre navigateur, et régler vos préférences publicitaires dans votre compte Facebook (Paramètres, Préférences publicitaires). Le site et la commande fonctionnent sans eux.</p>
 </div></section>
@@ -1011,4 +1011,14 @@ page("404.html", "Page introuvable | BOHFLEX", "Cette page n'existe pas.", """
   <p><a class="btn btn--primary" href="/produit">Voir les semelles</a></p>
 </div></section>
 """, extra_head='<meta name="robots" content="noindex">\n')
+
+
+# ============================ Google : sitemap et robots ============================
+import datetime
+_today = datetime.date.today().isoformat()
+_urls = [("", "1.0"), ("produit", "0.9"), ("faq", "0.6"), ("a-propos", "0.5"), ("contact", "0.5"), ("mentions-legales", "0.2")]
+(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    "".join(f"  <url><loc>{SITE}/{u}</loc><lastmod>{_today}</lastmod><priority>{pr}</priority></url>\n" for u, pr in _urls) +
+    "</urlset>\n", encoding="utf-8")
+(OUT / "robots.txt").write_text(f"User-agent: *\nDisallow: /gestion/\nDisallow: /commander\nDisallow: /suivi\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 print("ok")

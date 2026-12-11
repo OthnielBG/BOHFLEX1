@@ -250,3 +250,7 @@ Les **achats de marchandise** apparaissent à part (trésorerie). Ils ne sont pa
 - Des modèles de messages WhatsApp modifiables
 - L'export comptable
 - La récupération automatique des dépenses pub Meta
+
+## Mise à jour n°5 : stock des semelles par pointure et coloris
+
+Dans **SQL Editor**, ouvrez une **New query**, collez tout le fichier [`supabase/maj-05-coloris.sql`](supabase/maj-05-coloris.sql) et cliquez sur **Run**. Le stock de chaque pointure est alors suivi par coloris (Orange, Noir, Gris), et les commandes du site sont rattachées au bon coloris. Pour une nouvelle installation, lancez ce fichier après `schema.sql`.

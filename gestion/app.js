@@ -670,9 +670,10 @@
         return items.map(function (i) {
           var label = variantName(i.variant_id, false), v = variant(i.variant_id);
           var col = (v && plan[v.label] && plan[v.label].shift()) || "", slug = colorSlug(col);
+          if (!col && v && / \S+$/.test(v.label) && COLORS[colorSlug(v.label.split(" ").pop())]) slug = colorSlug(v.label.split(" ").pop());
           var dot = col ? '<span class="cdot" style="background:' + (COLORS[slug] || "#ccc") + '"></span>' : "";
           return '<figure class="' + (slug ? "col-" + slug : "") + '">' + thumb(colorImage(slug, variantImage(i.variant_id)), o.univers) +
-            "<figcaption>" + dot + esc(label) + (col ? ", " + esc(col) : "") + (i.qty > 1 ? " ×" + i.qty : "") + "</figcaption></figure>";
+            "<figcaption>" + (dot || (slug ? '<span class="cdot" style="background:' + COLORS[slug] + '"></span>' : "")) + esc(label) + (col ? ", " + esc(col) : "") + (i.qty > 1 ? " ×" + i.qty : "") + "</figcaption></figure>";
         }).join("");
       })() + "</div>" +
       '<div class="hero-amount"><div><small class="muted">' + (o.status === "livree" ? "Encaissé" : o.prepaid_amount ? "Reste à encaisser" : "À encaisser à la livraison") + "</small><br><b>" +
@@ -779,6 +780,8 @@
     var pairs = t.match(/(\d+)\s*paires?/i); r.pairs = pairs ? int(pairs[1]) : 0;
     var sizes = grab(/Pointures?\s*(?:\(s\))?\s*:\s*(.+)/i);
     r.sizes = sizes ? sizes.split(/[,;]| et /).map(function (s) { return s.trim(); }).filter(Boolean) : [];
+    var cols = grab(/Coloris\s*:\s*(.+)/i);
+    r.colors = cols ? cols.split(/[,;]| et /).map(function (s) { return s.trim(); }).filter(Boolean) : [];
     r.ref = grab(/R[ée]f[^:\n]*:\s*([A-Z]{3}-[\w-]+)/i);
     return r;
   }
@@ -823,6 +826,14 @@
 
     function uni() { return ($("#of input[name=univers]:checked") || {}).value || "bienetre"; }
     function uniProducts() { return S.products.filter(function (p) { return p.univers === uni() && (p.active || lines.some(function (l) { return l.product_id === p.id; })); }); }
+    function norm(x) { return String(x || "").toLowerCase().replace(/\s+/g, " ").trim(); }
+    // Semelles : variantes « pointure coloris » (ex. 43/44 Noir), choisies en deux temps
+    function splitVariants(vs) {
+      if (vs.length < 2 || !vs.every(function (v) { return /^\d\S* \S/.test(v.label); })) return null;
+      var sizes = [], cols = [];
+      vs.forEach(function (v) { var k = v.label.indexOf(" "), a = v.label.slice(0, k), b = v.label.slice(k + 1); if (sizes.indexOf(a) < 0) sizes.push(a); if (cols.indexOf(b) < 0) cols.push(b); });
+      return { sizes: sizes, cols: cols, find: function (a, b) { return vs.find(function (v) { return v.label === a + " " + b; }); } };
+    }
     function productVariants(pid) { return S.variants.filter(function (v) { return v.product_id === pid && (v.active || lines.some(function (l) { return l.variant_id === v.id; })); }); }
     function currentOffer() { return S.offers.find(function (x) { return x.id === d.offer_id; }); }
     function renderOffers() {
@@ -853,7 +864,7 @@
         });
       });
     }
-    function applyOffer(id, sizes) {
+    function applyOffer(id, sizes, colors) {
       d.offer_id = id;
       var x = S.offers.find(function (y) { return y.id === id; });
       if (!x) { renderLines(); return; }
@@ -863,8 +874,9 @@
       lines = [];
       for (var i = 0; i < x.qty; i++) {
         var vid = keep[i] ? keep[i].variant_id : "";
-        if (sizes && sizes[i]) { var v = productVariants(pid).find(function (vv) { return vv.label.replace(/\s/g, "") === sizes[i].replace(/\s/g, ""); }); vid = v ? v.id : ""; }
-        lines.push({ product_id: pid, variant_id: vid, qty: 1, unit_price: unit });
+        var want = sizes && sizes[i] ? sizes[i] + (colors && colors[i] ? " " + colors[i] : "") : "";
+        if (want) { var v = productVariants(pid).find(function (vv) { return norm(vv.label) === norm(want); }); vid = v ? v.id : ""; }
+        lines.push({ product_id: pid, variant_id: vid, qty: 1, unit_price: unit, _size: sizes && sizes[i] ? sizes[i].replace(/\s/g, "") : "" });
       }
       lines[lines.length - 1].unit_price = x.price - unit * (x.qty - 1);
       $("#of [name=total_amount]").value = x.price; totalManual = false;
@@ -882,9 +894,22 @@
           (!l.product_id ? '<select data-k="product_id" style="margin-bottom:8px"><option value="">Choisir le modèle</option>' + prods.map(function (p) {
             return '<option value="' + p.id + '"' + (p.id === l.product_id ? " selected" : "") + ">" + esc(p.name) + "</option>";
           }).join("") + "</select>" : "") +
-          (vs.length > 1 ? '<div class="chips">' + vs.map(function (v) {
-            return '<button type="button" class="chip' + (v.id === l.variant_id ? " is-on" : "") + (v.stock <= 0 ? " is-out" : "") + '" data-v="' + v.id + '">' + esc(v.label) + "<small>" + (v.stock <= 0 ? "rupture" : "stock " + v.stock) + "</small></button>";
-          }).join("") + "</div>" : "") +
+          (function () {
+            if (vs.length < 2) return "";
+            var sp = splitVariants(vs);
+            if (!sp) return '<div class="chips">' + vs.map(function (v) {
+              return '<button type="button" class="chip' + (v.id === l.variant_id ? " is-on" : "") + (v.stock <= 0 ? " is-out" : "") + '" data-v="' + v.id + '">' + esc(v.label) + "<small>" + (v.stock <= 0 ? "rupture" : "stock " + v.stock) + "</small></button>";
+            }).join("") + "</div>";
+            var cur = variant(l.variant_id), cs = cur ? cur.label.slice(0, cur.label.indexOf(" ")) : (l._size || ""), cc = cur ? cur.label.slice(cur.label.indexOf(" ") + 1) : (l._col || "");
+            return '<div class="chips">' + sp.sizes.map(function (a) {
+              var n = sp.cols.reduce(function (t, b) { var v = sp.find(a, b); return t + (v ? Math.max(v.stock, 0) : 0); }, 0);
+              return '<button type="button" class="chip' + (a === cs ? " is-on" : "") + (n <= 0 ? " is-out" : "") + '" data-size="' + esc(a) + '">' + esc(a) + "<small>" + (n <= 0 ? "rupture" : "stock " + n) + "</small></button>";
+            }).join("") + '</div><div class="chips" style="margin-top:6px">' + sp.cols.map(function (b) {
+              var v = cs ? sp.find(cs, b) : null, n = v ? v.stock : null, slug = colorSlug(b);
+              return '<button type="button" class="chip' + (b === cc ? " is-on" : "") + (n != null && n <= 0 ? " is-out" : "") + '" data-col="' + esc(b) + '"><span class="cdot" style="background:' + (COLORS[slug] || "#ccc") + '"></span>' + esc(b) +
+                "<small>" + (n == null ? "choisir la pointure" : n <= 0 ? "rupture" : "stock " + n) + "</small></button>";
+            }).join("") + "</div>";
+          })() +
           (offer ? "" : '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><label class="f">Quantité<input data-k="qty" inputmode="numeric" value="' + l.qty + '"></label>' +
             '<label class="f">Prix unitaire<input data-k="unit_price" inputmode="numeric" value="' + l.unit_price + '"></label></div>') +
           "</div>";
@@ -902,6 +927,16 @@
           renderLines(); autoTotal();
         });
         $$("[data-v]", row).forEach(function (c) { c.addEventListener("click", function () { lines[i].variant_id = c.getAttribute("data-v"); renderLines(); }); });
+        function pick(a, b) {
+          var l = lines[i], cur = variant(l.variant_id);
+          if (cur && cur.label.indexOf(" ") > 0) { l._size = cur.label.slice(0, cur.label.indexOf(" ")); l._col = cur.label.slice(cur.label.indexOf(" ") + 1); }
+          if (a) l._size = a; if (b) l._col = b;
+          var sp = splitVariants(productVariants(l.product_id)), v = sp && l._size && l._col ? sp.find(l._size, l._col) : null;
+          l.variant_id = v ? v.id : "";
+          renderLines();
+        }
+        $$("[data-size]", row).forEach(function (c) { c.addEventListener("click", function () { pick(c.getAttribute("data-size"), ""); }); });
+        $$("[data-col]", row).forEach(function (c) { c.addEventListener("click", function () { pick("", c.getAttribute("data-col")); }); });
         $$("input[data-k]", row).forEach(function (inp) {
           inp.addEventListener("change", function () { lines[i][inp.getAttribute("data-k")] = int(inp.value); autoTotal(); });
         });
@@ -930,7 +965,7 @@
       if (r.notes) $("#of [name=notes]").value = r.notes;
       if (r.ref) $("#of [name=source]").value = "site";
       var x = r.pairs && S.offers.find(function (y) { return y.univers === uni() && y.active && y.qty === r.pairs; });
-      if (x) { renderOffers(); $('#of input[name=offer_id][value="' + x.id + '"]').checked = true; applyOffer(x.id, r.sizes); }
+      if (x) { renderOffers(); $('#of input[name=offer_id][value="' + x.id + '"]').checked = true; applyOffer(x.id, r.sizes, r.colors); }
       $("#paste-box").hidden = true;
       toast("Commande remplie : vérifiez puis validez", "ok");
       if (r.ref) {
@@ -960,7 +995,7 @@
     async function submit() {
       var f = formData($("#of"));
       if (digits(f.phone).length < 8) { toast("Numéro de téléphone invalide", "err"); return; }
-      if (!lines.length || lines.some(function (l) { return !l.variant_id; })) { toast(uni() === "bienetre" ? "Choisissez une pointure pour chaque paire" : "Choisissez le modèle et la couleur de chaque article", "err"); return; }
+      if (!lines.length || lines.some(function (l) { return !l.variant_id; })) { toast(uni() === "bienetre" ? "Choisissez la pointure et le coloris de chaque paire" : "Choisissez le modèle et la couleur de chaque article", "err"); return; }
       var payload = {
         id: o ? o.id : null, univers: f.univers, customer_name: f.customer_name, phone: digits(f.phone), city: f.city, address: f.address,
         source: f.source, mode: f.mode || "abidjan", offer_id: f.offer_id || null, total_amount: int(f.total_amount),
@@ -1228,7 +1263,7 @@
       '<button class="btn" id="mv-in">' + ico("plus") + '<span>Entrée</span></button><button class="btn btn--primary" id="new-prod">' + ico("package") + "<span>Produit</span></button>", true);
     if (!prods.length) html += empty("package", "Aucun produit. Créez vos sacoches avec « Produit » (une variante par couleur).");
     prods.forEach(function (p) {
-      var vs = S.variants.filter(function (v) { return v.product_id === p.id; });
+      var vs = S.variants.filter(function (v) { return v.product_id === p.id && (v.active || v.stock !== 0); });
       var qty = vs.reduce(function (s, v) { return s + Math.max(v.stock, 0); }, 0);
       var cost = S.costs[p.id] || 0; totalValue += qty * cost;
       html += '<div class="card"' + (p.active ? "" : ' style="opacity:.6"') + '><div class="prod">' + thumb(p.image_url, p.univers) +
