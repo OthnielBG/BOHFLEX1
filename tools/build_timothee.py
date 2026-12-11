@@ -14,7 +14,8 @@ SITE = "https://timotheestore.com"     # domaine définitif
 PREVIEW = True                          # True : Google n'indexe pas encore le site
 BRAND = "TIMOTHÉE STORE"
 HERO_VIDEO = ""                         # ex. "assets/video/ouverture.mp4" quand la vidéo sera prête
-LOOKS = ["assets/img/look-tommy-terrasse.webp", "assets/img/look-tommy-pouce.webp", "assets/img/look-tommy-boutique.webp"]
+LOOKS = ["assets/img/look-zara-costume.webp", "assets/img/look-tommy-terrasse.webp", "assets/img/look-zara-chemise.webp",
+         "assets/img/look-tommy-pouce.webp", "assets/img/look-tommy-boutique.webp"]
 # Originaux (photos, vidéo) rangés dans brand/timothee/<modèle>/ pour plus tard
 
 # Chaque modèle. « model » doit être EXACTEMENT le nom du produit dans l'application (Stock).
@@ -26,6 +27,7 @@ PRODUCTS = [
      "details": ["Toile marine et bandes noires", "Bandoulière réglable", "Format compact : téléphone, portefeuille, clés, chargeur", "Produit Tommy Hilfiger authentique, livré avec son étiquette"]},
     {"slug": "sacoche-zara", "model": "Sacoche Zara", "name": "Zara", "line": "Rabat noir lisse",
      "price": 15000, "img": "assets/img/zara.webp", "colors": [("Noir", "#141414")],
+     "photos": ["assets/video/zara.mp4", "assets/img/zara-face.webp", "assets/img/zara-porte-chemise.webp", "assets/img/zara-sac-shopping.webp", "assets/img/zara-interieur.webp"],
      "pitch": "Une ligne nette, un rabat lisse et rien de plus. Elle se porte avec un costume comme avec un t-shirt.",
      "details": ["Rabat noir à l'aspect cuir lisse", "Large bandoulière réglable", "Se porte à l'épaule ou en travers", "Produit Zara authentique"]},
     {"slug": "sacoche-lacoste", "model": "Sacoche Lacoste", "name": "Lacoste", "line": "Monogramme gris, pochette assortie",
