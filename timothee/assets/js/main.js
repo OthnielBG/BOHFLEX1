@@ -167,6 +167,11 @@
   }
 
   /* ---------- Commande ---------- */
+  var back = $("[data-back]");
+  if (back) back.addEventListener("click", function (e) {
+    var r = document.referrer;
+    if (r && r.indexOf(location.origin) === 0 && history.length > 1) { e.preventDefault(); history.back(); }
+  });
   var co = $("#checkout");
   if (co) {
     var form = $("#order-form"), city = form.elements.city;

@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body class="is-sheet">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
@@ -30,7 +30,7 @@
 <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 9h14l-3-3M20 15H6l3 3"/></symbol>
 </svg>
 <a class="sr" href="#main">Aller au contenu</a>
-<header class="nav"><div class="wrap nav__in">
+<header class="sheet-bar"><b>Votre commande</b><a class="icon-btn" href="./" data-back aria-label="Fermer"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></a></header><header class="nav"><div class="wrap nav__in">
   <a class="logo" href="./">TIMOTHÉE STORE</a>
   <nav class="nav__links" aria-label="Menu principal"><a href="./#selection">La sélection</a><a href="./#engagements">Nos engagements</a><a href="./#questions">Questions</a></nav>
   <div class="nav__act">
@@ -52,17 +52,16 @@
   </aside>
   <div>
     <h1 class="h2 checkout__t">Vos <b>coordonnées</b></h1>
-    <p class="muted checkout__l">Un conseiller vous appelle pour confirmer, puis on vous livre.</p>
     <form id="order-form" class="form" novalidate>
       <div class="field"><label for="f-name">Nom et prénom</label><input id="f-name" name="name" autocomplete="name"><div class="err">Indiquez votre nom</div></div>
-      <div class="field-row"><div class="field"><label for="f-phone">Téléphone</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07 00 00 00 00"><div class="err">Numéro à 10 chiffres</div></div>
-      <div class="field"><label for="f-city">Commune</label><select id="f-city" name="city"><option value="">Choisir</option><optgroup label="Abidjan"><option value="Abidjan - Abobo">Abobo</option><option value="Abidjan - Adjamé">Adjamé</option><option value="Abidjan - Anyama">Anyama</option><option value="Abidjan - Attécoubé">Attécoubé</option><option value="Abidjan - Bingerville">Bingerville</option><option value="Abidjan - Cocody">Cocody</option><option value="Abidjan - Koumassi">Koumassi</option><option value="Abidjan - Marcory">Marcory</option><option value="Abidjan - Plateau">Plateau</option><option value="Abidjan - Port-Bouët">Port-Bouët</option><option value="Abidjan - Songon">Songon</option><option value="Abidjan - Treichville">Treichville</option><option value="Abidjan - Yopougon">Yopougon</option></optgroup><optgroup label="Intérieur du pays"><option value="Abengourou">Abengourou</option><option value="Aboisso">Aboisso</option><option value="Adzopé">Adzopé</option><option value="Agboville">Agboville</option><option value="Bondoukou">Bondoukou</option><option value="Bouaflé">Bouaflé</option><option value="Bouaké">Bouaké</option><option value="Dabou">Dabou</option><option value="Daloa">Daloa</option><option value="Divo">Divo</option><option value="Ferkessédougou">Ferkessédougou</option><option value="Gagnoa">Gagnoa</option><option value="Grand-Bassam">Grand-Bassam</option><option value="Issia">Issia</option><option value="Jacqueville">Jacqueville</option><option value="Korhogo">Korhogo</option><option value="Man">Man</option><option value="Odienné">Odienné</option><option value="San-Pédro">San-Pédro</option><option value="Sassandra">Sassandra</option><option value="Sinfra">Sinfra</option><option value="Soubré">Soubré</option><option value="Séguéla">Séguéla</option><option value="Tiassalé">Tiassalé</option><option value="Toumodi">Toumodi</option><option value="Yamoussoukro">Yamoussoukro</option></optgroup><option value="autre">Autre ville</option></select><div class="err">Choisissez votre ville</div></div></div>
+      <div class="field"><label for="f-phone">Téléphone</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07 00 00 00 00"><div class="err">Numéro à 10 chiffres</div></div>
+      <div class="field"><label for="f-city">Commune ou ville</label><select id="f-city" name="city"><option value="">Choisir</option><optgroup label="Abidjan"><option value="Abidjan - Abobo">Abobo</option><option value="Abidjan - Adjamé">Adjamé</option><option value="Abidjan - Anyama">Anyama</option><option value="Abidjan - Attécoubé">Attécoubé</option><option value="Abidjan - Bingerville">Bingerville</option><option value="Abidjan - Cocody">Cocody</option><option value="Abidjan - Koumassi">Koumassi</option><option value="Abidjan - Marcory">Marcory</option><option value="Abidjan - Plateau">Plateau</option><option value="Abidjan - Port-Bouët">Port-Bouët</option><option value="Abidjan - Songon">Songon</option><option value="Abidjan - Treichville">Treichville</option><option value="Abidjan - Yopougon">Yopougon</option></optgroup><optgroup label="Intérieur du pays"><option value="Abengourou">Abengourou</option><option value="Aboisso">Aboisso</option><option value="Adzopé">Adzopé</option><option value="Agboville">Agboville</option><option value="Bondoukou">Bondoukou</option><option value="Bouaflé">Bouaflé</option><option value="Bouaké">Bouaké</option><option value="Dabou">Dabou</option><option value="Daloa">Daloa</option><option value="Divo">Divo</option><option value="Ferkessédougou">Ferkessédougou</option><option value="Gagnoa">Gagnoa</option><option value="Grand-Bassam">Grand-Bassam</option><option value="Issia">Issia</option><option value="Jacqueville">Jacqueville</option><option value="Korhogo">Korhogo</option><option value="Man">Man</option><option value="Odienné">Odienné</option><option value="San-Pédro">San-Pédro</option><option value="Sassandra">Sassandra</option><option value="Sinfra">Sinfra</option><option value="Soubré">Soubré</option><option value="Séguéla">Séguéla</option><option value="Tiassalé">Tiassalé</option><option value="Toumodi">Toumodi</option><option value="Yamoussoukro">Yamoussoukro</option></optgroup><option value="autre">Autre ville</option></select><div class="err">Choisissez votre ville</div></div>
       <div class="field" id="field-other" hidden><label for="f-other">Votre ville</label><input id="f-other" name="city_other"></div>
       <div class="field"><label for="f-address">Quartier et repère</label><input id="f-address" name="address" placeholder="Ex : Angré 8e tranche, près de la pharmacie"><div class="err">Indiquez où vous livrer</div></div>
-      <div class="field"><label for="f-note">Précision (facultatif)</label><input id="f-note" name="note" placeholder="Ex : appeler après 17 h"></div>
+      <details class="more"><summary>Ajouter une précision (facultatif)</summary><div class="field"><label for="f-note" class="sr">Précision</label><input id="f-note" name="note" placeholder="Ex : appeler après 17 h"></div></details>
       <div class="alert" id="order-error" hidden>La commande n'a pas pu partir. Vérifiez votre connexion, puis réessayez, ou <a id="wa-fallback" href="#" target="_blank" rel="noopener">envoyez-la sur WhatsApp</a>.</div>
-      <button class="btn btn--block" id="submit" type="submit">Commander pour <span id="submit-total"></span></button>
-      <p class="fine"><svg class="i" aria-hidden="true"><use href="#i-cash"/></svg><span>Un conseiller vous appelle pour confirmer. Vous payez à la réception, en espèces ou mobile money, sans acompte. En commandant, vous acceptez nos <a href="mentions-legales">conditions de vente</a>.</span></p>
+      <div class="checkout__go"><button class="btn btn--block" id="submit" type="submit">Commander pour <span id="submit-total"></span></button>
+      <p class="fine">En commandant, vous acceptez nos <a href="mentions-legales">conditions de vente</a>.</p></div>
     </form>
   </div>
 </div>

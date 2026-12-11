@@ -103,7 +103,7 @@ def ic(name, cls="i"):
     return f'<svg class="{cls}" aria-hidden="true"><use href="#i-{name}"/></svg>'
 
 
-def page(fname, title, desc, body, active=""):
+def page(fname, title, desc, body, active="", sheet=False):
     url = SITE + "/" + ("" if fname == "index.html" else fname.replace(".html", ""))
     robots = '<meta name="robots" content="noindex">\n' if PREVIEW or fname == "404.html" else ""
     links = [("./#selection", "La sélection"), ("./#engagements", "Nos engagements"), ("./#questions", "Questions")]
@@ -125,10 +125,10 @@ def page(fname, title, desc, body, active=""):
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body{' class="is-sheet"' if sheet else ''}>
 {ICONS}
 <a class="sr" href="#main">Aller au contenu</a>
-<header class="nav"><div class="wrap nav__in">
+{f'<header class="sheet-bar"><b>Votre commande</b><a class="icon-btn" href="./" data-back aria-label="Fermer">{ic("x")}</a></header>' if sheet else ''}<header class="nav"><div class="wrap nav__in">
   <a class="logo" href="./">{BRAND}</a>
   <nav class="nav__links" aria-label="Menu principal">{"".join(f'<a href="{h}">{t}</a>' for h, t in links)}</nav>
   <div class="nav__act">
@@ -305,17 +305,16 @@ checkout = f"""
   </aside>
   <div>
     <h1 class="h2 checkout__t">Vos <b>coordonnées</b></h1>
-    <p class="muted checkout__l">Un conseiller vous appelle pour confirmer, puis on vous livre.</p>
     <form id="order-form" class="form" novalidate>
       <div class="field"><label for="f-name">Nom et prénom</label><input id="f-name" name="name" autocomplete="name"><div class="err">Indiquez votre nom</div></div>
-      <div class="field-row"><div class="field"><label for="f-phone">Téléphone</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07 00 00 00 00"><div class="err">Numéro à 10 chiffres</div></div>
-      <div class="field"><label for="f-city">Commune</label><select id="f-city" name="city">{city_options}</select><div class="err">Choisissez votre ville</div></div></div>
+      <div class="field"><label for="f-phone">Téléphone</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07 00 00 00 00"><div class="err">Numéro à 10 chiffres</div></div>
+      <div class="field"><label for="f-city">Commune ou ville</label><select id="f-city" name="city">{city_options}</select><div class="err">Choisissez votre ville</div></div>
       <div class="field" id="field-other" hidden><label for="f-other">Votre ville</label><input id="f-other" name="city_other"></div>
       <div class="field"><label for="f-address">Quartier et repère</label><input id="f-address" name="address" placeholder="Ex : Angré 8e tranche, près de la pharmacie"><div class="err">Indiquez où vous livrer</div></div>
-      <div class="field"><label for="f-note">Précision (facultatif)</label><input id="f-note" name="note" placeholder="Ex : appeler après 17 h"></div>
+      <details class="more"><summary>Ajouter une précision (facultatif)</summary><div class="field"><label for="f-note" class="sr">Précision</label><input id="f-note" name="note" placeholder="Ex : appeler après 17 h"></div></details>
       <div class="alert" id="order-error" hidden>La commande n'a pas pu partir. Vérifiez votre connexion, puis réessayez, ou <a id="wa-fallback" href="#" target="_blank" rel="noopener">envoyez-la sur WhatsApp</a>.</div>
-      <button class="btn btn--block" id="submit" type="submit">Commander pour <span id="submit-total"></span></button>
-      <p class="fine">{ic("cash")}<span>Un conseiller vous appelle pour confirmer. Vous payez à la réception, en espèces ou mobile money, sans acompte. En commandant, vous acceptez nos <a href="mentions-legales">conditions de vente</a>.</span></p>
+      <div class="checkout__go"><button class="btn btn--block" id="submit" type="submit">Commander pour <span id="submit-total"></span></button>
+      <p class="fine">En commandant, vous acceptez nos <a href="mentions-legales">conditions de vente</a>.</p></div>
     </form>
   </div>
 </div>
@@ -330,7 +329,7 @@ checkout = f"""
 </div>
 </div>
 """
-page("commander.html", f"Commander | {BRAND}", "Finalisez votre commande, paiement à la réception.", checkout)
+page("commander.html", f"Commander | {BRAND}", "Finalisez votre commande, paiement à la réception.", checkout, sheet=True)
 
 # ============================ Mentions ============================
 legal = f"""

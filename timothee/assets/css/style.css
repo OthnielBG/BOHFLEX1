@@ -309,26 +309,34 @@ button { cursor: pointer; }
 .reviews__ph img { flex: 0 0 auto; width: 120px; height: 120px; object-fit: cover; }
 @media (min-width: 860px) { .reviews__ph img { width: 150px; height: 150px; } }
 
-/* Commande : tout tient sur un écran de téléphone */
+/* Commande : fenêtre plein écran, sans menu ni pied de page */
+.is-sheet .nav, .is-sheet .foot { display: none; }
+.sheet-bar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 max(12px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left)); background: var(--bg, #fff); border-bottom: 1px solid var(--line); }
+.sheet-bar b { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; }
+.is-sheet main { min-height: calc(100svh - 56px); animation: sheet-in .28s cubic-bezier(.2, .8, .2, 1); }
+@keyframes sheet-in { from { transform: translateY(24px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .is-sheet main { animation: none; } }
 .summary__k { margin-bottom: 12px; }
-.checkout__t { margin-bottom: 8px; }
-.checkout__l { margin: 0 0 22px; }
-.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.fine { display: flex; gap: 10px; align-items: flex-start; margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
-.fine svg { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 1px; color: var(--ink-2); }
+.checkout__t { margin-bottom: 18px; }
+.checkout__go { display: grid; gap: 8px; }
+.more summary { cursor: pointer; font-size: 14px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; list-style: none; padding: 4px 0; }
+.more summary::-webkit-details-marker { display: none; }
+.more[open] summary { display: none; }
+.fine { margin: 0; font-size: 12px; line-height: 1.4; color: var(--muted); text-align: center; }
 @media (max-width: 959px) {
-  .checkout { gap: 16px; padding: 12px 0 28px; }
-  .summary { padding: 12px 14px; }
-  .summary__k, .rows .rows__sub, .checkout__l { display: none; }
-  .checkout__t { margin-bottom: 6px !important; }
-  .summary .line { grid-template-columns: 44px 1fr auto; gap: 12px; padding: 8px 0; }
-  .summary .line img { width: 44px; height: 44px; }
-  .summary .line b { font-size: 15px; }
-  .rows { margin-top: 8px; gap: 4px; font-size: 14px; }
-  .rows .total { font-size: 15px; padding-top: 8px; }
-  .checkout__t { font-size: 26px; margin-bottom: 2px; }
-  .checkout__l { margin-bottom: 10px; font-size: 14px; }
-  .form { gap: 10px; }
-  .field label { font-size: 11px; margin-bottom: 2px; }
-  .field input, .field select { min-height: 40px; padding: 6px 0; font-size: 16px; }
+  .checkout { gap: 12px; padding: 10px 0 0; }
+  .summary { padding: 10px 14px; }
+  .summary__k, .rows .rows__sub, .checkout__t { display: none; }
+  .sheet-bar { height: 50px; }
+  .is-sheet main { min-height: calc(100svh - 50px); }
+  .summary .line { grid-template-columns: 36px 1fr auto; gap: 12px; padding: 5px 0; }
+  .summary .line img { width: 36px; height: 36px; }
+  .summary .line b { font-size: 15px; display: inline; margin-right: 6px; }
+  .summary .line small { font-size: 13px; }
+  .rows { margin-top: 6px; gap: 2px; font-size: 14px; }
+  .rows .total { font-size: 15px; padding-top: 6px; }
+  .form { gap: 8px; }
+  .field label { font-size: 11px; margin-bottom: 0; }
+  .field input, .field select { min-height: 36px; padding: 4px 0; font-size: 16px; }
+  .checkout__go { position: sticky; bottom: 0; background: var(--bg, #fff); padding: 8px 0 max(8px, env(safe-area-inset-bottom)); margin-top: 4px; }
 }
