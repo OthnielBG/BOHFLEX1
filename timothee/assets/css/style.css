@@ -335,8 +335,14 @@ button { cursor: pointer; }
   .summary .line small { font-size: 13px; }
   .rows { margin-top: 6px; gap: 2px; font-size: 14px; }
   .rows .total { font-size: 15px; padding-top: 6px; }
-  .form { gap: 8px; }
-  .field label { font-size: 11px; margin-bottom: 0; }
-  .field input, .field select { min-height: 36px; padding: 4px 0; font-size: 16px; }
+  .form { gap: 14px; }
+  .field label { font-size: 11px; margin-bottom: 4px; }
+  .field input, .field select { min-height: 40px; padding: 6px 0; font-size: 16px; }
   .checkout__go { position: sticky; bottom: 0; background: var(--bg, #fff); padding: 8px 0 max(8px, env(safe-area-inset-bottom)); margin-top: 4px; }
 }
+
+/* Libellés foncés, exemples clairs : on ne confond plus les deux */
+.field label { color: var(--ink); font-weight: 600; }
+.field input::placeholder { color: #B4B4AF; opacity: 1; }
+.field select:invalid { color: #B4B4AF; }
+.field select option { color: var(--ink); }

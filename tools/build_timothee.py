@@ -308,7 +308,7 @@ checkout = f"""
     <form id="order-form" class="form" novalidate>
       <div class="field"><label for="f-name">Nom et prénom</label><input id="f-name" name="name" autocomplete="name" placeholder="Ex : Kouassi Jean-Marc"><div class="err">Indiquez votre nom</div></div>
       <div class="field"><label for="f-phone">Téléphone</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07 00 00 00 00"><div class="err">Numéro à 10 chiffres</div></div>
-      <div class="field"><label for="f-city">Commune ou ville</label><select id="f-city" name="city">{city_options}</select><div class="err">Choisissez votre ville</div></div>
+      <div class="field"><label for="f-city">Commune ou ville</label><select id="f-city" name="city" required>{city_options}</select><div class="err">Choisissez votre ville</div></div>
       <div class="field" id="field-other" hidden><label for="f-other">Votre ville</label><input id="f-other" name="city_other"></div>
       <div class="field"><label for="f-address">Quartier et repère</label><input id="f-address" name="address" placeholder="Ex : Angré 8e tranche, près de la pharmacie"><div class="err">Indiquez où vous livrer</div></div>
       <details class="more"><summary>Ajouter une précision (facultatif)</summary><div class="field"><label for="f-note" class="sr">Précision</label><input id="f-note" name="note" placeholder="Ex : appeler après 17 h"></div></details>
