@@ -306,7 +306,7 @@ checkout = f"""
   <div>
     <h1 class="h2 checkout__t">Vos <b>coordonnées</b></h1>
     <form id="order-form" class="form" novalidate>
-      <div class="field"><label for="f-name">Nom et prénom</label><input id="f-name" name="name" autocomplete="name"><div class="err">Indiquez votre nom</div></div>
+      <div class="field"><label for="f-name">Nom et prénom</label><input id="f-name" name="name" autocomplete="name" placeholder="Ex : Kouassi Jean-Marc"><div class="err">Indiquez votre nom</div></div>
       <div class="field"><label for="f-phone">Téléphone</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07 00 00 00 00"><div class="err">Numéro à 10 chiffres</div></div>
       <div class="field"><label for="f-city">Commune ou ville</label><select id="f-city" name="city">{city_options}</select><div class="err">Choisissez votre ville</div></div>
       <div class="field" id="field-other" hidden><label for="f-other">Votre ville</label><input id="f-other" name="city_other"></div>
