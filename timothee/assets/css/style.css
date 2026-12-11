@@ -189,7 +189,7 @@ button { cursor: pointer; }
 .gal__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .gal__track::-webkit-scrollbar { display: none; }
 .gal__track figure { flex: 0 0 100%; margin: 0; scroll-snap-align: start; aspect-ratio: 1; background: var(--stone); display: grid; place-items: center; overflow: hidden; }
-.gal__track img { width: 86%; mix-blend-mode: multiply; }
+.gal__track img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .gal__track img.cover { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
 .gal__track video { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* Vignettes sous la grande image */
