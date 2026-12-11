@@ -300,23 +300,22 @@ city_options = ('<option value="">Choisir</option><optgroup label="Abidjan">'
 checkout = f"""
 <div class="wrap">
 <div id="checkout" class="checkout">
-  <aside class="summary"><p class="kicker" style="margin-bottom:12px">Votre commande</p><div id="sum-lines"></div>
-    <div class="rows"><div><span>Sacoches</span><span id="sum-sub"></span></div><div><span>Livraison</span><span id="sum-ship"></span></div><div class="total"><span>Total à payer à la réception</span><span id="sum-total"></span></div></div>
+  <aside class="summary"><p class="kicker summary__k">Votre commande</p><div id="sum-lines"></div>
+    <div class="rows"><div class="rows__sub"><span>Sacoches</span><span id="sum-sub"></span></div><div><span>Livraison</span><span id="sum-ship"></span></div><div class="total"><span>Total à payer à la réception</span><span id="sum-total"></span></div></div>
   </aside>
   <div>
-    <h1 class="h2" style="margin-bottom:8px">Vos <b>coordonnées</b></h1>
-    <p class="muted" style="margin:0 0 26px">Un conseiller vous appelle pour confirmer, puis le livreur vous apporte la sacoche.</p>
+    <h1 class="h2 checkout__t">Vos <b>coordonnées</b></h1>
+    <p class="muted checkout__l">Un conseiller vous appelle pour confirmer, puis on vous livre.</p>
     <form id="order-form" class="form" novalidate>
       <div class="field"><label for="f-name">Nom et prénom</label><input id="f-name" name="name" autocomplete="name"><div class="err">Indiquez votre nom</div></div>
-      <div class="field"><label for="f-phone">Téléphone</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07 00 00 00 00"><div class="err">Numéro à 10 chiffres</div></div>
-      <div class="field"><label for="f-city">Commune ou ville</label><select id="f-city" name="city">{city_options}</select><div class="err">Choisissez votre ville</div></div>
+      <div class="field-row"><div class="field"><label for="f-phone">Téléphone</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07 00 00 00 00"><div class="err">Numéro à 10 chiffres</div></div>
+      <div class="field"><label for="f-city">Commune</label><select id="f-city" name="city">{city_options}</select><div class="err">Choisissez votre ville</div></div></div>
       <div class="field" id="field-other" hidden><label for="f-other">Votre ville</label><input id="f-other" name="city_other"></div>
       <div class="field"><label for="f-address">Quartier et repère</label><input id="f-address" name="address" placeholder="Ex : Angré 8e tranche, près de la pharmacie"><div class="err">Indiquez où vous livrer</div></div>
       <div class="field"><label for="f-note">Précision (facultatif)</label><input id="f-note" name="note" placeholder="Ex : appeler après 17 h"></div>
-      <div class="pay">{ic("cash")}<span>Vous payez à la réception, en espèces ou mobile money. Aucun acompte.</span></div>
       <div class="alert" id="order-error" hidden>La commande n'a pas pu partir. Vérifiez votre connexion, puis réessayez, ou <a id="wa-fallback" href="#" target="_blank" rel="noopener">envoyez-la sur WhatsApp</a>.</div>
       <button class="btn btn--block" id="submit" type="submit">Commander pour <span id="submit-total"></span></button>
-      <p class="muted" style="font-size:13px;margin:0">En commandant, vous acceptez nos <a href="mentions-legales">conditions de vente</a>.</p>
+      <p class="fine">{ic("cash")}<span>Un conseiller vous appelle pour confirmer. Vous payez à la réception, en espèces ou mobile money, sans acompte. En commandant, vous acceptez nos <a href="mentions-legales">conditions de vente</a>.</span></p>
     </form>
   </div>
 </div>
