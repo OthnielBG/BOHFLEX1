@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "timothee"
 
-SITE = "https://bohflex.com/timothee"   # à remplacer par le domaine définitif (ex. https://timotheestore.com)
+SITE = "https://timotheestore.com"     # domaine définitif
 PREVIEW = True                          # True : Google n'indexe pas encore le site
 BRAND = "TIMOTHÉE STORE"
 HERO_VIDEO = ""                         # ex. "assets/video/ouverture.mp4" quand la vidéo sera prête

@@ -11,8 +11,10 @@ window.TS_CONFIG = {
   supabaseUrl: "https://wohvofrogfdjyjnegguz.supabase.co",
   supabaseAnonKey: "sb_publishable_ZvpazvE56-hOgGZCERxXOw_uAWdrAwU",
 
-  // Pixel Meta de TIMOTHÉE STORE (laisser vide tant qu'il n'est pas créé)
-  metaPixelId: "",
+  // Pixel Meta de TIMOTHÉE STORE (ensemble de données « Données TIMOTHEE »)
+  metaPixelId: "1558124682080903",
+  // Le pixel ne s'active que sur ces adresses (pas sur l'aperçu bohflex.com/timothee/)
+  pixelHosts: ["timotheestore.com", "www.timotheestore.com"],
 
   // Expédition hors Abidjan (FCFA), livraison gratuite à Abidjan
   shippingInterior: 1000
