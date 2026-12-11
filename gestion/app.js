@@ -14,7 +14,7 @@
      Constantes
      ------------------------------------------------------------------------ */
   var UNI = { passion: "Sacoches", bienetre: "Semelles" };
-  var UNI_LONG = { passion: "Passion · Sacoches", bienetre: "Bien-être · Semelles", commun: "Commun" };
+  var UNI_LONG = { passion: "Sacoches (Passion)", bienetre: "Semelles (Bien-être)", commun: "Commun" };
   var ST = {
     nouvelle: "Nouvelle", injoignable: "Injoignable", confirmee: "Confirmée",
     en_livraison: "En livraison", livree: "Livrée", retour: "Retour", annulee: "Annulée"
@@ -93,7 +93,7 @@
   }
   function num(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
   function money(n) { return num(n) + " F"; }
-  function pct(a, b) { return b ? Math.round((a / b) * 100) + " %" : "—"; }
+  function pct(a, b) { return b ? Math.round((a / b) * 100) + " %" : "-"; }
   function int(v) { var n = parseInt(String(v == null ? "" : v).replace(/\s/g, ""), 10); return isNaN(n) ? 0 : n; }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   // Côte d'Ivoire = UTC toute l'année
@@ -270,9 +270,9 @@
   function variantImage(id) { var v = variant(id); if (!v) return ""; var p = product(v.product_id); return v.image_url || (p && p.image_url) || ""; }
   function itemsText(o) {
     var items = o.order_items || [];
-    if (!items.length) return "—";
+    if (!items.length) return "Aucun article";
     var offer = S.offers.find(function (x) { return x.id === o.offer_id; });
-    if (offer) return offer.name + " · " + items.map(function (i) { return variantName(i.variant_id, false) + (i.qty > 1 ? " ×" + i.qty : ""); }).join(", ");
+    if (offer) return offer.name + " : " + items.map(function (i) { return variantName(i.variant_id, false) + (i.qty > 1 ? " ×" + i.qty : ""); }).join(", ");
     return items.map(function (i) { return variantName(i.variant_id) + (i.qty > 1 ? " ×" + i.qty : ""); }).join(", ");
   }
   function toCollect(o) { return Math.max((o.total_amount || 0) - (o.prepaid_amount || 0), 0); }
@@ -294,9 +294,15 @@
     return plan;
   }
   function colorSlug(c) { return String(c || "").toLowerCase().normalize("NFD").replace(/[^a-z]/g, ""); }
+  var COLOR_IMG = { noir: "produits/semelle-noir.webp", orange: "produits/semelle-orange.webp", gris: "produits/semelle-gris.webp" };
+  function colorImage(slug, fallback) { return COLOR_IMG[slug] || fallback; }
   function orderThumb(o) {
     var items = o.order_items || [];
     var src = items.length ? variantImage(items[0].variant_id) : "";
+    if (o.univers === "bienetre") {
+      var first = /Coloris\s*:\s*[^,\n]*?\s(\S+)\s*(,|$|\n)/i.exec(o.notes || "");
+      if (first) src = colorImage(colorSlug(first[1]), src);
+    }
     var distinct = {}; items.forEach(function (i) { var v = variant(i.variant_id); if (v) distinct[v.product_id + "|" + (v.image_url || "")] = 1; });
     var n = Object.keys(distinct).length;
     return thumb(src, o.univers, n > 1 ? "+" + (n - 1) : "");
@@ -315,7 +321,7 @@
       "📍 " + [o.city, o.address].filter(Boolean).join(", ")
     ];
     if (o.delivery_date) lines.push("🚚 Livraison prévue le " + fday(o.delivery_date));
-    lines.push("", "Merci pour votre confiance !");
+    lines.push("", "Merci pour votre confiance.");
     return lines.join("\n");
   }
   function callBackMsg(o) {
@@ -326,7 +332,7 @@
     var b = brandName(c.univers), n = firstName(c.name);
     var hi = "Bonjour" + (n ? " " + n : "") + ", c'est " + b + " 😊 ";
     if (c.stage === "panier") return hi + "Nous avons bien reçu votre demande de commande. Pouvez-vous nous confirmer votre adresse et le moment qui vous arrange pour la livraison ? Paiement à la livraison.";
-    if (c.stage === "client" && isOldClient(c)) return hi + "Cela fait un moment ! Nous avons des nouveautés et une offre spéciale pour nos anciens clients. Voulez-vous que je vous envoie les détails ?";
+    if (c.stage === "client" && isOldClient(c)) return hi + "Cela fait un moment. Nous avons des nouveautés et une offre spéciale pour nos anciens clients. Voulez-vous que je vous envoie les détails ?";
     if (c.stage === "client") return hi + "Êtes-vous satisfait(e) de votre commande ? Votre avis compte beaucoup pour nous 🙏";
     return hi + "Vous nous aviez contactés au sujet de " + productWord(c.univers) + ". Avez-vous des questions ? Nous livrons partout en Côte d'Ivoire, paiement à la livraison.";
   }
@@ -363,11 +369,11 @@
       '<div class="app">' +
       '<aside class="side"><div class="side__brand"><img src="' + LOGO + '" alt=""><div><b>' + brandHtml() + '</b><small>GESTION</small></div></div>' +
       "<nav>" + views.map(navLink).join("") + "</nav>" +
-      '<div class="side__foot">' + esc(S.me.full_name || S.me.email) + "<br><small>" + esc((ROLES[S.me.role] || "") + (lockedUni() ? " · " + UNI[lockedUni()] : "")) +
+      '<div class="side__foot">' + esc(S.me.full_name || S.me.email) + "<br><small>" + esc((ROLES[S.me.role] || "") + (lockedUni() ? ", " + UNI[lockedUni()] : "")) +
       '</small><br><button type="button" id="logout">' + ico("logout", "i--sm") + "Se déconnecter</button></div></aside>" +
       '<header class="topbar"><img src="' + LOGO + '" alt=""><b>' + brandHtml() + '</b><span class="sp"></span><button type="button" class="install-btn btn btn--sm" title="Installer l\'application" aria-label="Installer l\'application">' + ico("install", "i--sm") + "Installer</button>" +
       '<span class="who">' +
-      esc(firstName(S.me.full_name) || S.me.email) + "<br>" + esc((ROLES[S.me.role] || "") + (lockedUni() ? " · " + UNI[lockedUni()] : "")) + "</span></header>" +
+      esc(firstName(S.me.full_name) || S.me.email) + "<br>" + esc((ROLES[S.me.role] || "") + (lockedUni() ? ", " + UNI[lockedUni()] : "")) + "</span></header>" +
       '<main class="main" id="view" tabindex="-1"></main>' +
       '<nav class="tabbar" aria-label="Navigation">' + tabs.map(navLink).join("") +
       (views.length > 5 ? '<button type="button" id="more-btn">' + ico("grid") + "<span>Plus</span></button>" : "") + "</nav>" +
@@ -484,7 +490,7 @@
     if (can("gerant")) {
       html += '<div class="kpis">' +
         kpi("truck", "cyan", "En livraison", onRoad.length, money(onRoad.reduce(function (s, o) { return s + toCollect(o); }, 0)) + " à encaisser", "#/livreurs") +
-        kpi("trend", "ok", "CA du mois", money(delivered.reduce(function (s, o) { return s + o.total_amount; }, 0)), delivered.length + " livrées · " + dToday.length + " aujourd'hui", "#/finances") +
+        kpi("trend", "ok", "CA du mois", money(delivered.reduce(function (s, o) { return s + o.total_amount; }, 0)), delivered.length + " livrées, dont " + dToday.length + " aujourd'hui", "#/finances") +
         kpi("cash", due ? "bad" : "", "Chez les livreurs", money(due), "à récupérer", "#/livreurs") +
         kpi("package", low.length ? "warn" : "", "Stock bas", low.length, "variantes à réapprovisionner", "#/stock") + "</div>";
     }
@@ -496,7 +502,7 @@
     var todo = nouvelles.concat(injoignables);
     if (can("gerant", "closeuse")) {
       html += '<div class="grid-2"><div>' + sectionTitle("inbox", "À confirmer (" + todo.length + ")", "#/commandes") +
-        '<div class="list">' + (todo.length ? todo.slice(0, 12).map(orderCard).join("") : empty("check", "Tout est confirmé, bravo !")) + "</div></div>" +
+        '<div class="list">' + (todo.length ? todo.slice(0, 12).map(orderCard).join("") : empty("check", "Tout est confirmé")) + "</div></div>" +
         "<div>" + sectionTitle("bell", "Relances du jour (" + follow.length + ")", "#/prospects") +
         '<div class="list">' + (follow.length ? follow.slice(0, 10).map(contactCard).join("") : empty("bell", "Aucune relance prévue aujourd'hui")) + "</div>" +
         (toShip.length ? sectionTitle("send", "Confirmées à expédier (" + toShip.length + ")", "#/commandes") + '<div class="list">' + toShip.slice(0, 8).map(orderCard).join("") + "</div>" : "") +
@@ -542,8 +548,8 @@
       '<div class="oc__main" role="button" tabindex="0">' + orderThumb(o) +
       '<div class="oc__body"><div class="oc__name">' + esc(o.customer_name || "Sans nom") + " " + statusPill(o.status) + "</div>" +
       '<div class="oc__line">' + ico("tag") + "<span>" + esc(itemsText(o)) + "</span></div>" +
-      '<div class="oc__line">' + ico("pin") + "<span>" + esc(o.city || "—") + (o.mode === "expedition" ? " · expédition" : "") + "</span></div>" +
-      (o.courier_id && (o.status === "en_livraison" || o.status === "confirmee") ? '<div class="oc__line">' + ico("truck") + "<span>" + esc(memberName(o.courier_id)) + (o.delivery_date ? " · " + fdayShort(o.delivery_date) : "") + "</span></div>" : "") +
+      '<div class="oc__line">' + ico("pin") + "<span>" + esc(o.city || "Ville non renseignée") + (o.mode === "expedition" ? ", expédition" : "") + "</span></div>" +
+      (o.courier_id && (o.status === "en_livraison" || o.status === "confirmee") ? '<div class="oc__line">' + ico("truck") + "<span>" + esc(memberName(o.courier_id)) + (o.delivery_date ? ", " + fdayShort(o.delivery_date) : "") + "</span></div>" : "") +
       '</div><div class="oc__aside"><div class="oc__amount">' + money(o.total_amount) + '</div><div class="oc__time' + (late ? " is-late" : "") + '">' + ago(o.created_at) + "</div>" +
       (S.uni === "all" ? '<span class="dot dot--' + o.univers + '" title="' + UNI[o.univers] + '"></span>' : "") + "</div></div>" + acts + "</article>";
   }
@@ -575,7 +581,7 @@
   function afterConfirm(o) {
     openModal({
       title: "Commande confirmée",
-      body: '<div class="note note--info" style="margin-bottom:12px">' + ico("check") + "<span><b>" + esc(o.customer_name || "Le client") + "</b> · " + esc(itemsText(o)) + " · " + money(o.total_amount) + "</span></div>" +
+      body: '<div class="note note--info" style="margin-bottom:12px">' + ico("check") + "<span><b>" + esc(o.customer_name || "Le client") + "</b>, " + esc(itemsText(o)) + ", " + money(o.total_amount) + "</span></div>" +
         "<p>Envoyez-lui le récapitulatif sur WhatsApp, puis confiez la commande à un livreur.</p>",
       actions: [
         { label: "Plus tard", onClick: closeModal },
@@ -658,30 +664,30 @@
     var o = r[0], ev = r[1];
     var items = o.order_items || [];
     var body =
-      '<div class="btn-row" style="margin-bottom:12px;align-items:center">' + pill(o.univers, UNI[o.univers]) + statusPill(o.status) + '<span class="muted small">' + esc(o.ref) + " · " + ago(o.created_at) + "</span></div>" +
+      '<div class="btn-row" style="margin-bottom:12px;align-items:center">' + pill(o.univers, UNI[o.univers]) + statusPill(o.status) + '<span class="muted small">' + esc(o.ref) + ", " + ago(o.created_at) + "</span></div>" +
       '<div class="gallery">' + (function () {
         var plan = colorPlan(o);
         return items.map(function (i) {
           var label = variantName(i.variant_id, false), v = variant(i.variant_id);
           var col = (v && plan[v.label] && plan[v.label].shift()) || "", slug = colorSlug(col);
           var dot = col ? '<span class="cdot" style="background:' + (COLORS[slug] || "#ccc") + '"></span>' : "";
-          return '<figure class="' + (slug ? "col-" + slug : "") + '">' + thumb(variantImage(i.variant_id), o.univers) +
-            "<figcaption>" + dot + esc(label) + (col ? " · " + esc(col) : "") + (i.qty > 1 ? " ×" + i.qty : "") + "</figcaption></figure>";
+          return '<figure class="' + (slug ? "col-" + slug : "") + '">' + thumb(colorImage(slug, variantImage(i.variant_id)), o.univers) +
+            "<figcaption>" + dot + esc(label) + (col ? ", " + esc(col) : "") + (i.qty > 1 ? " ×" + i.qty : "") + "</figcaption></figure>";
         }).join("");
       })() + "</div>" +
       '<div class="hero-amount"><div><small class="muted">' + (o.status === "livree" ? "Encaissé" : o.prepaid_amount ? "Reste à encaisser" : "À encaisser à la livraison") + "</small><br><b>" +
       money(o.status === "livree" ? o.collected_amount : toCollect(o)) + '</b></div><div class="right small muted">Total ' + money(o.total_amount) + (o.prepaid_amount ? "<br>Avance " + money(o.prepaid_amount) : "") + "</div></div>" +
       '<div class="rows">' +
-      '<div class="rowi">' + ico("user") + "<div><b>" + esc(o.customer_name || "—") + '</b><br><a href="' + telUrl(o.phone) + '">' + esc(fphone(o.phone)) + "</a></div></div>" +
-      '<div class="rowi">' + ico("pin") + "<div>" + esc(o.city || "—") + (o.address ? "<small>" + esc(o.address) + "</small>" : "") + "</div></div>" +
+      '<div class="rowi">' + ico("user") + "<div><b>" + esc(o.customer_name || "Nom non renseigné") + '</b><br><a href="' + telUrl(o.phone) + '">' + esc(fphone(o.phone)) + "</a></div></div>" +
+      '<div class="rowi">' + ico("pin") + "<div>" + esc(o.city || "Ville non renseignée") + (o.address ? "<small>" + esc(o.address) + "</small>" : "") + "</div></div>" +
       '<div class="rowi">' + ico("tag") + "<div>" + esc(itemsText(o)) + "</div></div>" +
       '<div class="rowi">' + ico("truck") + "<div>" + (o.mode === "expedition" ? "Expédition intérieur" : "Livraison Abidjan") +
-      "<small>" + [o.courier_id ? memberName(o.courier_id) : "Pas encore de livreur", o.delivery_date ? "le " + fday(o.delivery_date) : "", can("gerant") && o.delivery_cost ? "frais " + money(o.delivery_cost) : ""].filter(Boolean).map(esc).join(" · ") + "</small></div></div>" +
+      "<small>" + [o.courier_id ? memberName(o.courier_id) : "Pas encore de livreur", o.delivery_date ? "le " + fday(o.delivery_date) : "", can("gerant") && o.delivery_cost ? "frais " + money(o.delivery_cost) : ""].filter(Boolean).map(esc).join(", ") + "</small></div></div>" +
       '<div class="rowi">' + ico("send") + "<div>" + esc(SOURCES[o.source] || o.source) + (o.utm ? "<small>" + esc(o.utm) + "</small>" : "") + "</div></div>" +
       (o.notes ? '<div class="rowi">' + ico("note") + '<div style="white-space:pre-wrap">' + esc(o.notes.replace(/^\s*·\s*/, "")) + "</div></div>" : "") +
       "</div>" +
       '<details style="margin-top:12px"><summary class="muted small" style="cursor:pointer">Historique (' + ev.length + ')</summary><ul class="timeline" style="margin-top:8px">' + ev.map(function (e) {
-        return "<li>" + fdatetime(e.at) + " — " + (e.status ? "<b>" + esc(ST[e.status] || e.status) + "</b> " : "") + esc(e.note) +
+        return "<li>" + fdatetime(e.at) + ", " + (e.status ? "<b>" + esc(ST[e.status] || e.status) + "</b> " : "") + esc(e.note) +
           (e.by_user ? ' <span class="muted">(' + esc(memberName(e.by_user)) + ")</span>" : "") + "</li>";
       }).join("") + "</ul></details>";
 
@@ -737,7 +743,7 @@
     body += '<label class="f">' + (status === "retour" ? "Motif du retour" : status === "annulee" ? "Motif de l'annulation" : "Commentaire (facultatif)") + '<input name="note"></label></div>';
     return new Promise(function (resolve) {
       openModal({
-        title: status ? ST[status] + " · " + (o.customer_name || o.ref) : "Changer le statut",
+        title: status ? ST[status] + " : " + (o.customer_name || o.ref) : "Changer le statut",
         body: body,
         actions: [
           { label: "Annuler", onClick: function () { orderDetail(o.id); resolve(); } },
@@ -834,7 +840,7 @@
         var vs = productVariants(p.id), stock = vs.reduce(function (s, v) { return s + Math.max(v.stock, 0); }, 0);
         var n = lines.filter(function (l) { return l.product_id === p.id; }).reduce(function (s, l) { return s + (l.qty || 0); }, 0);
         return '<button type="button" class="pick__item' + (n ? " is-on" : "") + '" data-pick="' + p.id + '">' + thumb(p.image_url, p.univers) +
-          "<b>" + esc(p.name.replace(/^Sacoche\s+/i, "")) + "</b><small>" + money(p.sale_price) + " · " + (stock > 0 ? "stock " + stock : "rupture") + "</small>" +
+          "<b>" + esc(p.name.replace(/^Sacoche\s+/i, "")) + "</b><small>" + money(p.sale_price) + ", " + (stock > 0 ? "stock " + stock : "rupture") + "</small>" +
           (n ? '<span class="pick__n">' + n + "</span>" : "") + "</button>";
       }).join("") + "</div>";
       $$("[data-pick]", box).forEach(function (b) {
@@ -871,9 +877,9 @@
         var img = l.variant_id ? variantImage(l.variant_id) : (product(l.product_id) || {}).image_url;
         return '<div class="line" data-i="' + i + '" style="border:1px solid var(--line);border-radius:12px;padding:10px">' +
           '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">' + thumb(img, uni(), "", 40) +
-          '<b style="flex:1">' + word + " " + (i + 1) + (l.variant_id ? ' <span class="muted" style="font-weight:500">· ' + esc(variantName(l.variant_id, prods.length > 1)) + "</span>" : "") + "</b>" +
+          '<b style="flex:1">' + word + " " + (i + 1) + (l.variant_id ? ' <span class="muted" style="font-weight:500">' + esc(variantName(l.variant_id, prods.length > 1)) + "</span>" : "") + "</b>" +
           (offer ? "" : '<button type="button" class="x" data-del aria-label="Retirer">' + ico("x", "i--sm") + "</button>") + "</div>" +
-          (!l.product_id ? '<select data-k="product_id" style="margin-bottom:8px"><option value="">— Choisir le modèle —</option>' + prods.map(function (p) {
+          (!l.product_id ? '<select data-k="product_id" style="margin-bottom:8px"><option value="">Choisir le modèle</option>' + prods.map(function (p) {
             return '<option value="' + p.id + '"' + (p.id === l.product_id ? " selected" : "") + ">" + esc(p.name) + "</option>";
           }).join("") + "</select>" : "") +
           (vs.length > 1 ? '<div class="chips">' + vs.map(function (v) {
@@ -1013,7 +1019,7 @@
       '<div class="thumb thumb--round thumb--' + c.univers + '">' + esc(initials(c.name)) + "</div>" +
       '<div class="oc__body"><div class="oc__name">' + esc(c.name || fphone(c.phone)) + " " + stage + "</div>" +
       (c.interest ? '<div class="oc__line">' + ico("tag") + "<span>" + esc(c.interest) + "</span></div>" : "") +
-      '<div class="oc__line">' + ico("pin") + "<span>" + esc([c.city, SOURCES[c.source] || c.source].filter(Boolean).join(" · ")) + "</span></div>" +
+      '<div class="oc__line">' + ico("pin") + "<span>" + esc([c.city, SOURCES[c.source] || c.source].filter(Boolean).join(", ")) + "</span></div>" +
       (c.notes ? '<div class="oc__line">' + ico("note") + "<span>" + esc(c.notes) + "</span></div>" : "") +
       '</div><div class="oc__aside">' + (c.next_followup ? '<div class="oc__time' + (late ? " is-late" : "") + '">' + ico("bell", "i--sm") + " " + fdayShort(c.next_followup) + "</div>" : "") +
       (c.orders_delivered ? '<div class="oc__time">' + c.orders_delivered + " cde livrée" + (c.orders_delivered > 1 ? "s" : "") + "</div>" : "") + "</div></div>" +
@@ -1044,7 +1050,7 @@
 
   async function vContacts(el) {
     var st = vstate("prospects", { tab: "relance", search: "" });
-    el.innerHTML = header("Prospects & clients", "", '<button class="btn btn--primary" id="new-contact">' + ico("plus") + "<span>Nouveau</span></button>" +
+    el.innerHTML = header("Prospects et clients", "", '<button class="btn btn--primary" id="new-contact">' + ico("plus") + "<span>Nouveau</span></button>" +
       (can("gerant") ? '<button class="btn btn--icon" id="cexport" title="Exporter en CSV" aria-label="Exporter en CSV">' + ico("download") + "</button>" : ""), true) +
       '<div class="tabs" id="ctabs"></div>' +
       '<div class="toolbar"><div class="search">' + ico("search") + '<input type="search" id="csearch" placeholder="Nom, téléphone, ville…" value="' + esc(st.search) + '"></div></div>' +
@@ -1083,7 +1089,7 @@
     var body = '<div class="btn-row" style="margin-bottom:10px">' + pill(c.univers, UNI[c.univers]) + pill(c.stage, STAGES[c.stage]) + (isOldClient(c) ? pill("ancien", "Ancien client") : "") + "</div>" +
       '<div class="rows">' +
       '<div class="rowi">' + ico("phone") + '<div><a href="' + telUrl(c.phone) + '">' + esc(fphone(c.phone)) + "</a></div></div>" +
-      '<div class="rowi">' + ico("pin") + "<div>" + esc(c.city || "—") + "<small>" + esc(SOURCES[c.source] || c.source) + " · contact depuis le " + fdate(c.created_at) + "</small></div></div>" +
+      '<div class="rowi">' + ico("pin") + "<div>" + esc(c.city || "Ville non renseignée") + "<small>" + esc(SOURCES[c.source] || c.source) + ", contact depuis le " + fdate(c.created_at) + "</small></div></div>" +
       (c.interest ? '<div class="rowi">' + ico("tag") + "<div>" + esc(c.interest) + "</div></div>" : "") +
       (c.notes ? '<div class="rowi">' + ico("note") + '<div style="white-space:pre-wrap">' + esc(c.notes) + "</div></div>" : "") +
       '<div class="rowi">' + ico("bell") + "<div>" + (c.next_followup ? "Relance prévue " + fdayShort(c.next_followup) : "Aucune relance prévue") + "</div></div></div>" +
@@ -1120,7 +1126,7 @@
       '<label class="f">Prochaine relance<input type="date" name="next_followup" value="' + (d.next_followup || "") + '"></label></div>' +
       '<label class="f">Intéressé par<input name="interest" value="' + esc(d.interest || "") + '" placeholder="ex. sacoche noire, 3 paires pointure 42…"></label>' +
       '<label class="f">Notes<textarea name="notes">' + esc(d.notes || "") + "</textarea></label>" +
-      (S.members.length > 1 ? '<label class="f">Suivi par<select name="assigned_to"><option value="">—</option>' +
+      (S.members.length > 1 ? '<label class="f">Suivi par<select name="assigned_to"><option value="">Personne</option>' +
         S.members.filter(function (m) { return m.active && (m.role === "closeuse" || m.role === "gerant"); }).map(function (m) {
           return '<option value="' + m.id + '"' + (m.id === d.assigned_to ? " selected" : "") + ">" + esc(m.full_name || m.email) + "</option>";
         }).join("") + "</select></label>" : "") +
@@ -1190,9 +1196,9 @@
   }
   function courierStatus(o, status) {
     if (status === "en_livraison") {
-      return q(S.sb.rpc("set_order_status", { p_order: o.id, p_status: status, p_note: "" })).then(function () { toast("Bonne route !", "ok"); if (S.refresh) S.refresh(); }).catch(fail);
+      return q(S.sb.rpc("set_order_status", { p_order: o.id, p_status: status, p_note: "" })).then(function () { toast("Livraison en cours", "ok"); if (S.refresh) S.refresh(); }).catch(fail);
     }
-    var body = '<div class="form"><p><b>' + esc(o.customer_name) + "</b> · " + esc(itemsText(o)) + "</p>" +
+    var body = '<div class="form"><p><b>' + esc(o.customer_name) + "</b>, " + esc(itemsText(o)) + "</p>" +
       (status === "livree" ? '<label class="f">Montant encaissé (FCFA)<input name="collected" inputmode="numeric" value="' + toCollect(o) + '"></label>' : "") +
       '<label class="f">' + (status === "retour" ? "Motif du retour *" : "Commentaire (facultatif)") + '<input name="note"></label></div>';
     openModal({
@@ -1227,7 +1233,7 @@
       var cost = S.costs[p.id] || 0; totalValue += qty * cost;
       html += '<div class="card"' + (p.active ? "" : ' style="opacity:.6"') + '><div class="prod">' + thumb(p.image_url, p.univers) +
         '<div style="min-width:0"><b>' + esc(p.name) + '</b><div class="btn-row" style="margin-top:4px">' + pill(p.univers, UNI[p.univers]) + (p.active ? "" : pill("annulee", "Archivé")) + "</div>" +
-        '<div class="muted small" style="margin-top:4px">Vente ' + money(p.sale_price) + (showCost ? " · achat " + money(cost) + " · " + qty + " en stock (" + money(qty * cost) + ")" : "") + "</div></div>" +
+        '<div class="muted small" style="margin-top:4px">Vente ' + money(p.sale_price) + (showCost ? ", achat " + money(cost) + ", " + qty + " en stock (" + money(qty * cost) + ")" : "") + "</div></div>" +
         '<button class="btn btn--icon" data-edit="' + p.id + '" title="Modifier le produit" aria-label="Modifier le produit">' + ico("edit") + "</button></div>" +
         '<div class="tiles">' + vs.map(function (v) {
           var cls = v.stock <= 0 ? " tile--out" : v.stock <= v.alert_threshold ? " tile--low" : "";
@@ -1390,7 +1396,7 @@
           await q(S.sb.rpc("stock_move", { p_variant: f.variant, p_qty: n, p_kind: "entree", p_note: f.note }));
           if (f.expense && int(f.amount) > 0) {
             var p = product(variant(f.variant).product_id);
-            await q(S.sb.from("expenses").insert({ univers: p.univers, category: "achat_stock", amount: int(f.amount), at: today(), label: n + " × " + variantName(f.variant) + (f.note ? " — " + f.note : ""), created_by: S.me.id }));
+            await q(S.sb.from("expenses").insert({ univers: p.univers, category: "achat_stock", amount: int(f.amount), at: today(), label: n + " × " + variantName(f.variant) + (f.note ? ", " + f.note : ""), created_by: S.me.id }));
           }
           toast("+" + n + " en stock", "ok"); afterChange();
         } }
@@ -1398,7 +1404,7 @@
     });
   }
   function inventory(v) {
-    var body = '<form class="form" id="inf"><p>' + esc(variantName(v.id)) + " — stock dans l'application : <b>" + v.stock + "</b></p>" +
+    var body = '<form class="form" id="inf"><p>' + esc(variantName(v.id)) + ", stock dans l'application : <b>" + v.stock + "</b></p>" +
       '<label class="f">Quantité réellement comptée *<input name="real" inputmode="numeric" value="' + v.stock + '"></label>' +
       '<label class="f">Motif<input name="note" placeholder="ex. inventaire mensuel, article abîmé…"></label></form>';
     openModal({
@@ -1426,7 +1432,7 @@
       body: rows.length ? '<div class="scroll-x"><table class="t"><thead><tr><th>Date</th><th>Article</th><th>Type</th><th class="num">Qté</th><th>Note</th></tr></thead><tbody>' +
         rows.map(function (m) {
           return '<tr><td class="nowrap">' + fdatetime(m.at) + "</td><td>" + esc(variantName(m.variant_id)) + "</td><td>" + K[m.kind] + '</td><td class="num ' + (m.qty < 0 ? "neg" : "pos") + '">' +
-            (m.qty > 0 ? "+" : "") + m.qty + "</td><td>" + esc(m.note) + (m.by_user ? ' <span class="muted">· ' + esc(memberName(m.by_user)) + "</span>" : "") + "</td></tr>";
+            (m.qty > 0 ? "+" : "") + m.qty + "</td><td>" + esc(m.note) + (m.by_user ? ' <span class="muted">par ' + esc(memberName(m.by_user)) + "</span>" : "") + "</td></tr>";
         }).join("") + "</tbody></table></div>" : empty("history", "Aucun mouvement"),
       actions: [{ label: "Fermer", onClick: closeModal }]
     });
@@ -1476,8 +1482,8 @@
     html += '<div class="list list--2">' + bal.map(function (b) {
       return '<article class="oc"><div class="oc__main" style="cursor:default"><div class="thumb thumb--round">' + esc(initials(b.full_name)) + "</div>" +
         '<div class="oc__body"><div class="oc__name">' + esc(b.full_name || memberName(b.courier_id)) + "</div>" +
-        '<div class="oc__line">' + ico("truck") + "<span>" + b.in_progress + " en cours · " + b.delivered + " livrées · " + b.returned + " retours · taux " + pct(b.delivered, b.delivered + b.returned) + "</span></div>" +
-        '<div class="oc__line">' + ico("cash") + "<span>Encaissé " + money(b.collected) + " · frais " + money(b.fees) + " · versé " + money(b.remitted) + "</span></div>" +
+        '<div class="oc__line">' + ico("truck") + "<span>" + b.in_progress + " en cours, " + b.delivered + " livrées, " + b.returned + " retours, taux de livraison " + pct(b.delivered, b.delivered + b.returned) + "</span></div>" +
+        '<div class="oc__line">' + ico("cash") + "<span>Encaissé " + money(b.collected) + ", frais " + money(b.fees) + ", versé " + money(b.remitted) + "</span></div>" +
         '</div><div class="oc__aside"><div class="oc__amount" style="color:' + (b.due > 0 ? "var(--bad)" : "var(--ok)") + '">' + money(b.due) + '</div><div class="oc__time">à reverser</div></div></div>' +
         '<div class="oc__acts oc__acts--3"><a class="btn btn--icon" href="' + telUrl(b.phone) + '" aria-label="Appeler">' + ico("phone") + "</a>" +
         '<button class="btn btn--icon" data-run="' + b.courier_id + '" title="Ses livraisons" aria-label="Ses livraisons">' + ico("orders") + "</button>" +
@@ -1558,7 +1564,7 @@
       return "<tr" + (cls ? ' class="' + cls + '"' : "") + "><td>" + label + "</td>" + cols.map(function (c) {
         var v = R[c[0]][key]; var s = sign && v ? "− " : "";
         var color = key === "net" ? (v < 0 ? "neg" : "pos") : "";
-        return '<td class="num ' + color + '">' + (c[0] === "commun" && (key === "ca" || key === "cogs" || key === "marge") ? "—" : s + money(v)) + "</td>";
+        return '<td class="num ' + color + '">' + (c[0] === "commun" && (key === "ca" || key === "cogs" || key === "marge") ? "-" : s + money(v)) + "</td>";
       }).join("") + "</tr>";
     }
     var T = R.total;
@@ -1572,8 +1578,8 @@
       '<div class="kpis">' +
       kpi("trend", "", "Chiffre d'affaires", money(T.ca), T.n + " commandes livrées") +
       kpi("wallet", T.net < 0 ? "bad" : "ok", "Bénéfice net", money(T.net), "marge nette " + pct(T.net, T.ca)) +
-      kpi("send", "violet", "ROAS", T.pub ? (T.ca / T.pub).toFixed(1).replace(".", ",") + " ×" : "—", "CA ÷ pub (" + money(T.pub) + ")") +
-      kpi("tag", "warn", "Coût pub / livrée", T.n ? money(T.pub / T.n) : "—", "pub ÷ commandes livrées") +
+      kpi("send", "violet", "ROAS", T.pub ? (T.ca / T.pub).toFixed(1).replace(".", ",") + " ×" : "-", "CA ÷ pub (" + money(T.pub) + ")") +
+      kpi("tag", "warn", "Coût pub / livrée", T.n ? money(T.pub / T.n) : "-", "pub ÷ commandes livrées") +
       kpi("inbox", "", "Commandes reçues", created.length, "ce mois-ci") +
       kpi("check", "ok", "Taux de confirmation", pct(conf, created.length), conf + " confirmées") +
       kpi("truck", "cyan", "Taux de livraison", pct(T.n, T.n + ret), ret + " retour(s)") +
@@ -1584,7 +1590,7 @@
       row("Livraison & transport", "liv", true) + row("Publicité", "pub", true) + row("Autres dépenses", "autres", true) +
       row("Bénéfice net", "net", false, "total") + "</tbody></table>" +
       '<p class="muted small" style="margin:8px 0 0">Les achats de marchandise sont comptés via le coût d\'achat des produits vendus, pas ici. Les dépenses « Commun » ne sont réparties sur aucun produit.</p></div>' +
-      '<div class="card"><h2>Bénéfice net — 6 derniers mois</h2><div class="bars">' + months.map(function (m, i) {
+      '<div class="card"><h2>Bénéfice net sur 6 mois</h2><div class="bars">' + months.map(function (m, i) {
         var h = Math.round(Math.abs(nets[i]) / maxAbs * 100);
         return '<div class="bar"><b>' + num(Math.round(nets[i] / 1000)) + 'k</b><i class="' + (nets[i] < 0 ? "neg" : "") + '" style="height:' + h + '%"></i>' + monthLabel(m) + "</div>";
       }).join("") + "</div></div>" + sectionTitle("cash", "Dépenses du mois");
@@ -1638,8 +1644,8 @@
       S.members.map(function (m) {
         return '<div data-m="' + m.id + '" style="display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px">' +
           '<div class="thumb thumb--round" style="width:42px;height:42px">' + esc(initials(m.full_name || m.email)) + "</div>" +
-          '<div style="min-width:0"><b>' + esc(m.full_name || "—") + '</b> <span class="muted small">' + esc(m.email) + "</span>" +
-          '<div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap"><select data-k="role" style="flex:1;min-width:150px" aria-label="Rôle">' + opts(ROLES, m.role, "— Aucun rôle —") + "</select>" +
+          '<div style="min-width:0"><b>' + esc(m.full_name || "Sans nom") + '</b> <span class="muted small">' + esc(m.email) + "</span>" +
+          '<div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap"><select data-k="role" style="flex:1;min-width:150px" aria-label="Rôle">' + opts(ROLES, m.role, "Aucun rôle") + "</select>" +
           '<select data-k="univers" style="flex:1;min-width:150px" aria-label="Activité" title="Activité de la closeuse"' + (m.role === "closeuse" ? "" : " hidden") + ">" + opts({ passion: "Sacoches uniquement", bienetre: "Semelles uniquement" }, m.univers || "", "Les deux activités") + "</select>" +
           '<label class="check"><input type="checkbox" data-k="active"' + (m.active ? " checked" : "") + "> Actif</label>" +
           '<button class="btn btn--sm btn--primary" data-save>' + ico("check", "i--sm") + "OK</button></div></div></div>";
@@ -1738,8 +1744,8 @@
     if (mode !== "forgot") f += '<label class="f">Mot de passe<input type="password" name="password" required autocomplete="' + (mode === "login" ? "current-password" : "new-password") + '"></label>';
     $("#root").innerHTML = '<div class="auth"><div class="card">' + authLogo() + "<h1>" + titles[mode] + "</h1>" +
       '<form class="form" id="authf" novalidate style="margin-top:14px">' + f + '<button class="btn btn--primary btn--block" type="submit">' + (mode === "login" ? "Se connecter" : mode === "signup" ? "Créer mon compte" : mode === "forgot" ? "Recevoir le lien" : "Enregistrer") + "</button></form>" +
-      '<p class="small" style="margin:16px 0 0">' +
-      (mode === "login" ? '<a href="#" data-m="signup">Créer un compte</a> · <a href="#" data-m="forgot">Mot de passe oublié ?</a>' : mode === "reset" ? "" : '<a href="#" data-m="login">← Retour à la connexion</a>') +
+      '<p class="small" style="margin:16px 0 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
+      (mode === "login" ? '<a href="#" data-m="signup">Créer un compte</a><a href="#" data-m="forgot">Mot de passe oublié ?</a>' : mode === "reset" ? "" : '<a href="#" data-m="login">Retour à la connexion</a>') +
       "</p></div></div>";
     $$("[data-m]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); authScreen(a.getAttribute("data-m")); }); });
     $("#authf").addEventListener("submit", async function (e) {
@@ -1786,7 +1792,7 @@
   }
 
   function setupScreen() {
-    $("#root").innerHTML = '<div class="setup"><h1>' + esc(APP) + ' — installation</h1>' +
+    $("#root").innerHTML = '<div class="setup"><h1>' + 'Installation de ' + esc(APP) + '</h1>' +
       "<p>L'application n'est pas encore reliée à sa base de données. Suivez le guide <b>gestion/README.md</b> :</p><ol>" +
       "<li>Créez un projet gratuit sur <b>supabase.com</b>.</li>" +
       "<li>Dans <b>SQL Editor</b>, exécutez le fichier <code>gestion/supabase/schema.sql</code>.</li>" +
@@ -1895,7 +1901,7 @@
     if (lockedUni() && row.univers !== lockedUni()) return;
     var who = row.customer_name || fphone(row.phone);
     var title = row.source === "site" ? "Nouvelle commande du site" : "Nouvelle commande";
-    var body = who + " · " + money(row.total_amount) + (row.city ? " · " + row.city : "") + " — " + UNI[row.univers];
+    var body = who + ", " + money(row.total_amount) + (row.city ? ", " + row.city : "") + ", " + UNI[row.univers];
     beep();
     if (navigator.vibrate) try { navigator.vibrate([180, 80, 180]); } catch (e) { /* ignore */ }
     if (document.hidden) { unseen++; document.title = "(" + unseen + ") " + baseTitle; }
@@ -1956,7 +1962,7 @@
     if (Notification.permission === "default") return '<div class="note note--info" style="margin-bottom:14px;align-items:center">' + ico("bellring") +
       '<span style="flex:1">Activez les alertes pour être prévenue dès qu\'une commande arrive du site.</span><button type="button" class="btn btn--sm btn--primary" data-notif>Activer</button></div>';
     if (Notification.permission === "denied") return '<div class="note" style="margin-bottom:14px">' + ico("alert") +
-      "<span>Les notifications sont bloquées sur ce téléphone. Pour les réactiver : touchez le cadenas à côté de l'adresse (ou les réglages de l'application), puis Notifications → Autoriser.</span></div>";
+      "<span>Les notifications sont bloquées sur ce téléphone. Pour les réactiver : touchez le cadenas à côté de l'adresse (ou les réglages de l'application), puis Notifications et Autoriser.</span></div>";
     return "";
   }
   function bindNotif(root) {
