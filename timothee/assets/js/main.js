@@ -21,10 +21,20 @@
   }
 
   /* ---------- Pixel Meta (seulement si un identifiant est configuré) ---------- */
-  function track(ev, params) { if (typeof window.fbq === "function") window.fbq("track", ev, params || {}); }
+  function track(ev, params, opts) { if (typeof window.fbq === "function") window.fbq("track", ev, params || {}, opts || {}); }
+  // Correspondance avancée : le pixel chiffre ces données (SHA-256) avant l'envoi à Meta
+  function plain(v) { return String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, ""); }
+  function matchData(c) {
+    if (!c || !c.phone) return {};
+    var d = String(c.phone).replace(/\D/g, "").slice(-10), city = String(c.city || "");
+    var m = { ph: "225" + d, external_id: d, country: "ci" }, fn = plain(String(c.name || "").trim().split(/\s+/)[0]);
+    var ct = plain(city.indexOf("Abidjan") === 0 ? "Abidjan" : city);
+    if (fn) m.fn = fn; if (ct) m.ct = ct;
+    return m;
+  }
   if (CFG.metaPixelId) {
     !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
-    window.fbq("init", CFG.metaPixelId); track("PageView");
+    window.fbq("init", CFG.metaPixelId, matchData(store(CLIENT_KEY))); track("PageView");
   }
 
   /* ---------- En-tête et menu ---------- */
@@ -203,7 +213,9 @@
         btn.disabled = false; btn.innerHTML = label;
         if (!ok) { $("#order-error").hidden = false; $("#wa-fallback").href = waLink(waText(o)); return; }
         store(CLIENT_KEY, { name: o.name, phone: o.phone, city: o.city, address: o.address });
-        track("Purchase", { currency: "XOF", value: o.total, num_items: cartCount(c), content_ids: c.map(function (l) { return l.slug; }), content_type: "product" });
+        if (CFG.metaPixelId && typeof window.fbq === "function") window.fbq("init", CFG.metaPixelId, matchData(o));
+        track("Purchase", { currency: "XOF", value: o.total, num_items: cartCount(c), content_ids: c.map(function (l) { return l.slug; }), content_type: "product",
+          contents: c.map(function (l) { return { id: l.slug, quantity: l.qty }; }) }, { eventID: o.ref });
         setCart([]);
         co.hidden = true; var done = $("#done"); done.hidden = false;
         $("#done-ref").textContent = o.ref; $("#done-phone").textContent = "+225 " + o.phone.replace(/(\d{2})(?=\d)/g, "$1 ");
