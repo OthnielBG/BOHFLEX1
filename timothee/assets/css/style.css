@@ -353,3 +353,21 @@ button { cursor: pointer; }
   .index img { width: 60px; height: 60px; }
   .index__p { font-size: 14px; }
 }
+
+/* Portefeuille : proposé avec chaque sacoche */
+.pdp__bundle { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+.addon { display: grid; grid-template-columns: 22px 56px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 14px; margin: 18px 0 0; border: 1px solid var(--line); cursor: pointer; transition: border-color .2s; }
+.addon:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.addon input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+.addon img { width: 56px; height: 56px; object-fit: cover; background: var(--stone); }
+.addon b { display: block; font-size: 15px; font-weight: 600; }
+.addon small { color: var(--muted); font-size: 13px; }
+.addon-card { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 22px; padding: 14px; background: var(--stone); text-decoration: none; color: inherit; }
+.addon-card img { width: 96px; height: 96px; object-fit: cover; }
+.addon-card small { display: block; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.addon-card b { display: block; font-size: 17px; font-weight: 600; margin: 2px 0; }
+.addon-card > span > span { font-size: 14px; color: var(--ink-2); }
+.addon-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; margin: 6px 0 0; padding: 6px 10px 6px 6px; border: 1px dashed #A9A9A4; background: rgba(255, 255, 255, .6); font: inherit; font-size: 14px; text-align: left; color: var(--ink); cursor: pointer; }
+.addon-row[hidden] { display: none; }
+.addon-row img { width: 36px; height: 36px; object-fit: cover; }
+.addon-row b { font-weight: 600; white-space: nowrap; }

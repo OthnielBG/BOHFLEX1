@@ -31,7 +31,8 @@ PRODUCTS = [
      "pitch": "Une ligne nette, un rabat lisse et rien de plus. Elle se porte avec un costume comme avec un t-shirt.",
      "details": ["Rabat noir à l'aspect cuir lisse", "Large bandoulière réglable", "Se porte à l'épaule ou en travers", "Produit Zara authentique"]},
     {"slug": "sacoche-lacoste", "model": "Sacoche Lacoste", "name": "Lacoste", "line": "Monogramme gris, pochette assortie",
-     "price": 15000, "img": "assets/img/lacoste.webp", "colors": [("Gris", "#6E6E6E")],
+     "price": 15000, "img": "assets/img/lacoste-trois-quarts.webp", "colors": [("Gris", "#6E6E6E")],
+     "photos": ["assets/img/lacoste-porte-epaule.webp", "assets/img/lacoste-dos.webp", "assets/img/lacoste.webp", "assets/img/lacoste-porte-main.webp", "assets/img/lacoste-interieur.webp"],
      "pitch": "Le monogramme gris se remarque sans crier. Deux boucles sur le devant et une petite pochette ronde assortie pour les écouteurs ou la monnaie.",
      "details": ["Motif monogramme gris", "Deux boucles sur le devant", "Petite pochette ronde assortie", "Produit Lacoste authentique"]},
     {"slug": "sacoche-ranger", "model": "Sacoche Ranger (antivol)", "name": "Ranger", "line": "Antivol, cadenas à code",
@@ -42,7 +43,16 @@ PRODUCTS = [
      "price": 12500, "img": "assets/img/milan.webp", "colors": [("Noir", "#141414")],
      "pitch": "Une banane aux lignes pures, à porter à la taille ou en travers du torse. Légère, discrète, toujours à portée de main.",
      "details": ["Forme banane épurée", "Se porte à la taille ou en travers", "Fermeture éclair", "Légère au quotidien"]},
+    # Accessoire : vendu seul (price) ou avec une sacoche (bundle). Le prix avec sacoche est aussi réglé dans l'application.
+    {"slug": "portefeuille-lacoste", "model": "Portefeuille Lacoste", "name": "Portefeuille Lacoste", "full": "Portefeuille Lacoste",
+     "kind": "accessoire", "bundle": 5000, "line": "Cuir noir embossé, zip doré",
+     "price": 8000, "img": "assets/img/portefeuille-lacoste.webp", "colors": [("Noir", "#141414")],
+     "photos": ["assets/img/portefeuille-coffret.webp", "assets/img/portefeuille-ouvert.webp", "assets/img/portefeuille-detail.webp"],
+     "pitch": "Le monogramme Lacoste embossé dans un cuir noir, une fermeture dorée tout autour. Il range cartes, billets et monnaie, et se glisse dans n'importe quelle sacoche.",
+     "details": ["Cuir noir embossé au monogramme Lacoste", "Fermeture éclair dorée sur trois côtés", "Fentes pour cartes, compartiment billets, poche zippée pour la monnaie", "Livré dans sa boîte Lacoste", "Produit Lacoste authentique"]},
 ]
+BAGS = [p for p in PRODUCTS if p.get("kind", "sacoche") == "sacoche"]
+ADDON = next(p for p in PRODUCTS if p["slug"] == "portefeuille-lacoste")
 
 ABIDJAN = ["Abobo", "Adjamé", "Anyama", "Attécoubé", "Bingerville", "Cocody", "Koumassi", "Marcory",
            "Plateau", "Port-Bouët", "Songon", "Treichville", "Yopougon"]
@@ -187,7 +197,9 @@ def faq_html():
 
 
 # ============================ Accueil ============================
-index_list = "".join(f"""<a href="{p['slug']}"><span class="index__n">{i + 1:02d}</span><img src="{p['img']}" alt="" loading="lazy" width="110" height="110"><span><b>{p['name']}</b><small>{p['line']}</small></span><span class="index__p">{fcfa(p['price'])}</span></a>""" for i, p in enumerate(PRODUCTS))
+index_list = "".join(f"""<a href="{p['slug']}"><span class="index__n">{i + 1:02d}</span><img src="{p['img']}" alt="" loading="lazy" width="110" height="110"><span><b>{p['name']}</b><small>{p['line']}</small></span><span class="index__p">{fcfa(p['price'])}</span></a>""" for i, p in enumerate(BAGS))
+addon_home = f"""<a class="addon-card rv" href="{ADDON['slug']}"><img src="{ADDON['img']}" alt="" loading="lazy" width="96" height="96">
+<span><small>Avec votre sacoche</small><b>{ADDON['name']}</b><span>{fcfa(ADDON['price'])}, ou {fcfa(ADDON['bundle'])} avec une sacoche</span></span></a>"""
 NAMES = {p["slug"]: p["name"] for p in PRODUCTS}
 
 
@@ -224,6 +236,7 @@ home = f"""
 <section class="section" id="selection"><div class="wrap">
   <div class="section__head"><div><p class="kicker rv">La sélection</p><h2 class="h2 rv">Choisissez <b>la vôtre</b></h2></div></div>
   <div class="index rv">{index_list}</div>
+  {addon_home}
 </div></section>
 {looks}
 {reviews_html(REVIEWS, "Ce qu'en disent <b>nos clients</b>", wa_msg="Bonjour TIMOTHÉE STORE, je veux donner mon avis sur ma sacoche")}
@@ -243,13 +256,15 @@ page("index.html", f"{BRAND} | Sacoches homme authentiques à Abidjan",
 
 # ============================ Fiches produit ============================
 for p in PRODUCTS:
-    others = [o for o in PRODUCTS if o["slug"] != p["slug"]]
+    others = [o for o in BAGS if o["slug"] != p["slug"]]
+    full = p.get("full", "Sacoche " + p["name"])
+    is_bag = p.get("kind", "sacoche") == "sacoche"
     shots = [p["img"]] + p.get("photos", [])
     def shot(k, s):
         if s.endswith(".mp4"):  # vidéo : lancée quand elle est visible, sans le son
             return f'<figure><video class="cover" muted loop playsinline preload="none" poster="{s[:-4]}-poster.webp" data-src="{s}"></video></figure>'
         cls = "" if k == 0 else ' class="cover" loading="lazy"'
-        return f'<figure><img src="{s}" alt="Sacoche {p["name"]}" width="600" height="600"{cls}></figure>'
+        return f'<figure><img src="{s}" alt="{full}" width="600" height="600"{cls}></figure>'
     gal = "".join(shot(k, s) for k, s in enumerate(shots))
     def thumb(k, s):
         src = s[:-4] + "-poster.webp" if s.endswith(".mp4") else s
@@ -265,17 +280,18 @@ for p in PRODUCTS:
 
     sw = "".join(f'<button type="button" class="swatch{" is-on" if k == 0 else ""}" data-color="{lab}" aria-pressed="{"true" if k == 0 else "false"}"><i style="background:{hx}"></i>{lab}</button>'
                  for k, (lab, hx) in enumerate(p["colors"]))
-    more = "".join(f"""<a href="{o['slug']}"><span class="index__n">{PRODUCTS.index(o) + 1:02d}</span><img src="{o['img']}" alt="" loading="lazy" width="110" height="110"><span><b>{o['name']}</b><small>{o['line']}</small></span><span class="index__p">{fcfa(o['price'])}</span></a>""" for o in others)
+    more = "".join(f"""<a href="{o['slug']}"><span class="index__n">{BAGS.index(o) + 1:02d}</span><img src="{o['img']}" alt="" loading="lazy" width="110" height="110"><span><b>{o['name']}</b><small>{o['line']}</small></span><span class="index__p">{fcfa(o['price'])}</span></a>""" for o in others)
     body = f"""
 <div class="wrap"><div class="pdp" data-product="{p['slug']}">
   <div class="gal"><div class="gal__track">{gal}</div>{thumbs}</div>
   <div>
     <p class="crumbs"><a href="./">Accueil</a> / <a href="./#selection">La sélection</a></p>
     <h1 class="pdp__name">{p['name']}</h1>
-    <div class="pdp__price">{fcfa(p['price'])}</div>{rating}
+    <div class="pdp__price">{fcfa(p['price'])}</div>{f'<p class="pdp__bundle">{fcfa(p["bundle"])} si vous le prenez avec une sacoche</p>' if p.get("bundle") else ''}{rating}
     <p class="pdp__tag">{p['pitch']}</p>
     <div class="opt"><div class="opt__lab"><span>Couleur</span><span data-color-label>{p['colors'][0][0]}</span></div><div class="swatches">{sw}</div></div>
     <div class="opt"><div class="opt__lab"><span>Quantité</span></div><div class="qty"><button type="button" data-step="-1" aria-label="Moins">−</button><output>1</output><button type="button" data-step="1" aria-label="Plus">+</button></div></div>
+    {f"""<label class="addon"><input type="checkbox" data-addon="{ADDON['slug']}"><img src="{ADDON['img']}" alt="" width="56" height="56"><span><b>Ajouter le {ADDON['name'].lower().replace('lacoste', 'Lacoste')}</b><small>+{fcfa(ADDON['bundle'])} au lieu de {fcfa(ADDON['price'])}, dans le même colis</small></span></label>""" if is_bag else ''}
     <div class="pdp__buy"><button class="btn btn--block" type="button" data-buy>Commander, payer à la réception</button><button class="btn btn--ghost btn--block" type="button" data-add>Ajouter au panier</button></div>
     <div class="reassure"><div>{ic("truck")}Livré en 24 h à Abidjan, offert</div><div>{ic("cash")}Vous payez à la réception, sans acompte</div><div>{ic("swap")}Échange sous 7 jours en cas de défaut</div></div>
     <div class="faq specs"><details open><summary>Détails</summary><p>{"<br>".join(p['details'])}</p></details>
@@ -284,12 +300,12 @@ for p in PRODUCTS:
   </div>
 </div></div>
 {reviews_html(mine, f"Avis sur la <b>{p['name']}</b>", photos=REVIEW_PHOTOS.get(p["slug"], ()), wa_msg=f"Bonjour TIMOTHÉE STORE, je veux donner mon avis sur la sacoche {p['name']}")}
-<section class="section section--tight"><div class="wrap"><h2 class="h2" style="margin-bottom:18px">Vous aimerez <b>aussi</b></h2>
+<section class="section section--tight"><div class="wrap"><h2 class="h2" style="margin-bottom:18px">{'Vous aimerez <b>aussi</b>' if is_bag else 'Il va avec <b>ces sacoches</b>'}</h2>
 <div class="index">{more}</div></div></section>
 <div class="buybar"><div><b>{p['name']}</b>{fcfa(p['price'])}</div><button class="btn" type="button" data-buy>Commander</button></div>
 """
-    page(p["slug"] + ".html", f"Sacoche {p['name']}, {p['line']} | {BRAND}",
-         f"Sacoche {p['name']} authentique, {fcfa(p['price'])}. Livraison 24 h à Abidjan, paiement à la réception.", body)
+    page(p["slug"] + ".html", f"{full}, {p['line']} | {BRAND}",
+         f"{full} authentique, {fcfa(p['price'])}. Livraison 24 h à Abidjan, paiement à la réception.", body)
 
 # ============================ Commande ============================
 city_options = ('<option value="">Choisir</option><optgroup label="Abidjan">'
@@ -301,6 +317,7 @@ checkout = f"""
 <div class="wrap">
 <div id="checkout" class="checkout">
   <aside class="summary"><p class="kicker summary__k">Votre commande</p><div id="sum-lines"></div>
+    <button type="button" class="addon-row" id="addon-co" data-slug="{ADDON['slug']}" hidden><img src="{ADDON['img']}" alt="" width="36" height="36"><span>Ajouter le portefeuille Lacoste</span><b>+{fcfa(ADDON['bundle'])}</b></button>
     <div class="rows"><div class="rows__sub"><span>Sacoches</span><span id="sum-sub"></span></div><div><span>Livraison</span><span id="sum-ship"></span></div><div class="total"><span>Total à payer à la réception</span><span id="sum-total"></span></div></div>
   </aside>
   <div>
@@ -350,6 +367,7 @@ page("404.html", f"Page introuvable | {BRAND}", "Cette page n'existe pas.", """
 
 # ============================ Catalogue pour le panier ============================
 cat = [{"slug": p["slug"], "model": p["model"], "name": p["name"], "price": p["price"], "img": p["img"],
+        "kind": p.get("kind", "sacoche"), "bundle": p.get("bundle"),
         "colors": [{"label": c[0], "hex": c[1]} for c in p["colors"]]} for p in PRODUCTS]
 (OUT / "assets/js/catalogue.js").write_text("/* Généré par tools/build_timothee.py, ne pas modifier à la main */\nwindow.TS_CATALOGUE = "
                                              + json.dumps(cat, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")

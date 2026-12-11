@@ -6,6 +6,8 @@ window.TS_CATALOGUE = [
   "name": "Tommy Hilfiger",
   "price": 15000,
   "img": "assets/img/tommy-hilfiger.webp",
+  "kind": "sacoche",
+  "bundle": null,
   "colors": [
    {
     "label": "Marine",
@@ -19,6 +21,8 @@ window.TS_CATALOGUE = [
   "name": "Zara",
   "price": 15000,
   "img": "assets/img/zara.webp",
+  "kind": "sacoche",
+  "bundle": null,
   "colors": [
    {
     "label": "Noir",
@@ -31,7 +35,9 @@ window.TS_CATALOGUE = [
   "model": "Sacoche Lacoste",
   "name": "Lacoste",
   "price": 15000,
-  "img": "assets/img/lacoste.webp",
+  "img": "assets/img/lacoste-trois-quarts.webp",
+  "kind": "sacoche",
+  "bundle": null,
   "colors": [
    {
     "label": "Gris",
@@ -45,6 +51,8 @@ window.TS_CATALOGUE = [
   "name": "Ranger",
   "price": 12500,
   "img": "assets/img/ranger.webp",
+  "kind": "sacoche",
+  "bundle": null,
   "colors": [
    {
     "label": "Noir",
@@ -58,6 +66,23 @@ window.TS_CATALOGUE = [
   "name": "Milan",
   "price": 12500,
   "img": "assets/img/milan.webp",
+  "kind": "sacoche",
+  "bundle": null,
+  "colors": [
+   {
+    "label": "Noir",
+    "hex": "#141414"
+   }
+  ]
+ },
+ {
+  "slug": "portefeuille-lacoste",
+  "model": "Portefeuille Lacoste",
+  "name": "Portefeuille Lacoste",
+  "price": 8000,
+  "img": "assets/img/portefeuille-lacoste.webp",
+  "kind": "accessoire",
+  "bundle": 5000,
   "colors": [
    {
     "label": "Noir",

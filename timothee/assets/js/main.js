@@ -103,7 +103,11 @@
   function getCart() { return (store(CART_KEY) || []).filter(function (l) { return product(l.slug); }); }
   function setCart(c) { store(CART_KEY, c); paintCart(); }
   function cartCount(c) { return c.reduce(function (s, l) { return s + l.qty; }, 0); }
-  function cartTotal(c) { return c.reduce(function (s, l) { return s + product(l.slug).price * l.qty; }, 0); }
+  /* Prix d'une ligne : un accessoire passe au prix « avec sacoche » si le panier contient une sacoche.
+     La même règle est appliquée par l'application (shop_order), qui garde le dernier mot. */
+  function hasBag(c) { return c.some(function (l) { var p = product(l.slug); return p && p.kind === "sacoche"; }); }
+  function unit(l, c) { var p = product(l.slug); return p.bundle && hasBag(c || getCart()) ? p.bundle : p.price; }
+  function cartTotal(c) { return c.reduce(function (s, l) { return s + unit(l, c) * l.qty; }, 0); }
   function addToCart(slug, color, qty) {
     var c = getCart(), same = c.find(function (l) { return l.slug === slug && l.color === color; });
     if (same) same.qty = Math.min(same.qty + qty, 5); else c.push({ slug: slug, color: color, qty: qty });
@@ -111,9 +115,9 @@
   }
   function lineHtml(l, i, compact) {
     var p = product(l.slug);
-    if (compact) return '<div class="line"><img src="' + p.img + '" alt=""><div><b>' + esc(p.name) + "</b><small>" + esc(l.color) + (l.qty > 1 ? ", " + l.qty + " pièces" : "") + "</small></div><span>" + fcfa(p.price * l.qty) + "</span></div>";
+    if (compact) return '<div class="line"><img src="' + p.img + '" alt=""><div><b>' + esc(p.name) + "</b><small>" + esc(l.color) + (l.qty > 1 ? ", " + l.qty + " pièces" : "") + "</small></div><span>" + fcfa(unit(l) * l.qty) + "</span></div>";
     return '<div class="line" data-i="' + i + '"><img src="' + p.img + '" alt=""><div><b>' + esc(p.name) + "</b><small>" + esc(l.color) + "</small>" +
-      '<div class="line__row"><div class="qty"><button type="button" data-q="-1" aria-label="Retirer une pièce">−</button><output>' + l.qty + '</output><button type="button" data-q="1" aria-label="Ajouter une pièce">+</button></div><span>' + fcfa(p.price * l.qty) + "</span></div>" +
+      '<div class="line__row"><div class="qty"><button type="button" data-q="-1" aria-label="Retirer une pièce">−</button><output>' + l.qty + '</output><button type="button" data-q="1" aria-label="Ajouter une pièce">+</button></div><span>' + fcfa(unit(l) * l.qty) + "</span></div>" +
       '<button type="button" class="line__rm" data-rm>Retirer</button></div></div>';
   }
   var cartEl = $(".cart"), veil = $(".veil");
@@ -157,8 +161,14 @@
     });
     var out = $(".pdp .qty output");
     $$(".pdp .qty button").forEach(function (b) { b.addEventListener("click", function () { qty = Math.min(Math.max(qty + +b.getAttribute("data-step"), 1), 5); out.textContent = qty; }); });
-    $$("[data-add]").forEach(function (b) { b.addEventListener("click", function () { addToCart(slug, color, qty); track("AddToCart", { content_ids: [slug], content_type: "product", currency: "XOF", value: p.price * qty }); openCart(true); }); });
-    $$("[data-buy]").forEach(function (b) { b.addEventListener("click", function () { addToCart(slug, color, qty); location.href = "commander"; }); });
+    var addon = $("[data-addon]", pdp);
+    function withAddon() {
+      if (!addon || !addon.checked) return;
+      var a = product(addon.getAttribute("data-addon"));
+      if (a && !getCart().some(function (l) { return l.slug === a.slug; })) addToCart(a.slug, (a.colors[0] || {}).label || "Unique", 1);
+    }
+    $$("[data-add]").forEach(function (b) { b.addEventListener("click", function () { addToCart(slug, color, qty); withAddon(); track("AddToCart", { content_ids: [slug], content_type: "product", currency: "XOF", value: p.price * qty }); openCart(true); }); });
+    $$("[data-buy]").forEach(function (b) { b.addEventListener("click", function () { addToCart(slug, color, qty); withAddon(); location.href = "commander"; }); });
     track("ViewContent", { content_ids: [slug], content_type: "product", content_name: p.name, currency: "XOF", value: p.price });
     var buybar = $(".buybar"), mainBuy = $(".pdp__buy");
     if (buybar && mainBuy && "IntersectionObserver" in window) {
@@ -184,6 +194,8 @@
       var c = getCart();
       if (!c.length) { co.hidden = true; $("#empty").hidden = false; return; }
       $("#sum-lines").innerHTML = c.map(function (l, i) { return lineHtml(l, i, true); }).join("");
+      var ab = $("#addon-co");
+      if (ab) ab.hidden = !hasBag(c) || c.some(function (l) { return l.slug === ab.getAttribute("data-slug"); });
       $("#sum-sub").textContent = fcfa(cartTotal(c));
       $("#sum-ship").textContent = ship() ? fcfa(ship()) : (city.value ? "Offerte" : "Selon la ville");
       $("#sum-total").textContent = fcfa(cartTotal(c) + ship());
@@ -191,20 +203,27 @@
     }
     function toggleOther() { $("#field-other").hidden = city.value !== "autre"; paintSummary(); }
     city.addEventListener("change", toggleOther); toggleOther();
+    var abtn = $("#addon-co");
+    if (abtn) abtn.addEventListener("click", function () {
+      var a = product(abtn.getAttribute("data-slug"));
+      addToCart(a.slug, (a.colors[0] || {}).label || "Unique", 1);
+      track("AddToCart", { content_ids: [a.slug], content_type: "product", currency: "XOF", value: a.bundle || a.price });
+      paintSummary();
+    });
     track("InitiateCheckout", { currency: "XOF", value: cartTotal(getCart()), num_items: cartCount(getCart()) });
 
     function digits(v) { var d = String(v || "").replace(/\D/g, ""); if (d.length === 13 && d.indexOf("225") === 0) d = d.slice(3); return d; }
     function bad(name, isBad) { var f = form.elements[name].closest(".field"); f.classList.toggle("is-bad", isBad); return isBad; }
     function makeRef() { var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; }; return "TMS-" + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase(); }
     function waText(o) {
-      return ["Bonjour TIMOTHÉE STORE, je souhaite commander :", ""].concat(o.cart.map(function (l) { var p = product(l.slug); return "- " + l.qty + " x " + p.name + ", " + l.color + " (" + fcfa(p.price * l.qty) + ")"; }))
+      return ["Bonjour TIMOTHÉE STORE, je souhaite commander :", ""].concat(o.cart.map(function (l) { var p = product(l.slug); return "- " + l.qty + " x " + p.name + ", " + l.color + " (" + fcfa(unit(l, o.cart) * l.qty) + ")"; }))
         .concat(["", "Total : " + fcfa(o.total) + (o.ship ? " (dont expédition " + fcfa(o.ship) + ")" : ""), "Nom : " + o.name, "Téléphone : +225 " + o.phone, "Ville : " + o.city, "Adresse : " + o.address, "Réf : " + o.ref]).join("\n");
     }
     function send(o) {
       if (!CFG.supabaseUrl || !CFG.supabaseAnonKey) return Promise.resolve(false);
       var payload = { ref: o.ref, name: o.name, phone: o.phone, city: o.city, address: o.address, source: document.referrer || "direct", utm: location.search.replace(/^\?/, ""),
         notes: [o.note, o.ship ? "Expédition intérieur : +" + fcfa(o.ship) + " (total " + fcfa(o.total) + ")" : ""].filter(Boolean).join("\n"),
-        items: o.cart.map(function (l) { var p = product(l.slug); return { model: p.model, color: l.color, qty: l.qty, price: p.price }; }) };
+        items: o.cart.map(function (l) { var p = product(l.slug); return { model: p.model, color: l.color, qty: l.qty, price: unit(l, o.cart) }; }) };
       var timeout = new Promise(function (r) { setTimeout(function () { r(false); }, 20000); });
       var req = fetch(CFG.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/rpc/shop_order", {
         method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.supabaseAnonKey, Authorization: "Bearer " + CFG.supabaseAnonKey },
