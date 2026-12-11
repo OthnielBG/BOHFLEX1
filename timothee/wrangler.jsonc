@@ -1,5 +1,6 @@
 // Cloudflare (Workers, fichiers statiques) : site TIMOTHÉE STORE, déployé à part avec son propre domaine.
 // Dans Cloudflare, ce Worker est relié au même dépôt GitHub avec « Root directory » = timothee
+// et « Production branch » = claude/nifty-allen-2yklxk (Settings > Builds)
 {
   "$schema": "../node_modules/wrangler/config-schema.json",
   "name": "timothee-store",
