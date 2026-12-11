@@ -1,29 +1,29 @@
 /* ==========================================================================
-   BOLOU and CO, gestion. Charte : bleu BOLOU sur fond neutre chaud, couleur réservée aux statuts et alertes
+   BOLOU and CO, gestion. Charte : bleu marine épuré, menu blanc, bleu BOLOU pour l'actif et les boutons
    Mise en page : mobile d'abord (barre d'onglets en bas), menu latéral sur ordinateur
    ========================================================================== */
 :root {
   --brand: #0D2B5E;          /* bleu BOLOU (logo) */
   --brand-2: #1F4FB5;        /* bleu royal : liens, éléments actifs */
-  --brand-soft: #ECEFF4;
+  --brand-soft: #EEF2F8;
   --brand-ink: #FFFFFF;
-  --bg: #F5F4F1;
+  --bg: #F7F8FA;
   --card: #FFFFFF;
   --ink: #0F1B33;
-  --muted: #6A6F7A;
-  --line: #E5E3DE;
+  --muted: #6A7385;
+  --line: #E4E8EF;
   --ok: #16A34A;   --ok-bg: #E8F7EE;   --ok-ink: #0F7A37;
   --bad: #DC2626;  --bad-bg: #FDECEC;  --bad-ink: #B42318;
   --warn: #D97706; --warn-bg: #FEF4E4; --warn-ink: #A75A04;
-  --info: #1F4FB5; --info-bg: #E9EFFB;
-  --violet: #0D2B5E; --violet-bg: #E6EAF1;   /* confirmée : bleu BOLOU */
-  --cyan: #3B4A63; --cyan-bg: #E8EAEE;       /* en livraison : ardoise */
+  --info: #0D2B5E; --info-bg: #EEF2F8;       /* à confirmer : bleu BOLOU */
+  --violet: #1F4FB5; --violet-bg: #E9EFFB;   /* confirmée : bleu royal */
+  --cyan: #3B4252; --cyan-bg: #F1F2F4;       /* en livraison : gris */
   --gold: #D4A23C;
   --passion: #6B4423;  --passion-bg: #F1EAE3;   /* sacoches : cuir */
   --bienetre: #D44A10; --bienetre-bg: #FDEEE6;  /* semelles : orange BOHFLEX */
   --wa: #25D366; --wa-ink: #0B7A3B;
   --radius: 14px;
-  --shadow: 0 1px 2px rgba(20, 20, 20, .05);
+  --shadow: 0 1px 2px rgba(13, 43, 94, .05);
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-title: "Montserrat", "Inter", system-ui, sans-serif;
   --nav-h: 64px;
@@ -55,14 +55,14 @@ h3 { font-size: .95rem; font-weight: 700; margin-bottom: 8px; }
 .app { min-height: 100vh; }
 .side { display: none; }
 .topbar {
-  position: sticky; top: 0; z-index: 20; background: var(--brand); color: #fff;
+  position: sticky; top: 0; z-index: 20; background: var(--card); color: var(--brand); border-bottom: 1px solid var(--line);
   display: flex; align-items: center; gap: 10px; padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top));
 }
 .topbar img { width: 30px; height: 30px; border-radius: 8px; }
 .topbar b { font-family: var(--font-title); font-weight: 800; font-size: 1rem; letter-spacing: .01em; }
 .topbar b span { font-weight: 500; }
 .topbar .sp { flex: 1; }
-.topbar .install-btn { min-height: 32px; padding: 4px 10px; font-size: .78rem; margin-right: 4px; background: rgba(255,255,255,.14); color: #fff; border-color: transparent; }
+.topbar .install-btn { min-height: 32px; padding: 4px 10px; font-size: .78rem; margin-right: 4px; background: var(--brand-soft); color: var(--brand); border-color: transparent; }
 @media (max-width: 380px) { .topbar .who { display: none; } }
 .topbar .who { font-size: .78rem; opacity: .8; text-align: right; line-height: 1.2; }
 
@@ -85,7 +85,7 @@ h3 { font-size: .95rem; font-weight: 700; margin-bottom: 8px; }
 .fab {
   position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(var(--nav-h) + 16px + env(safe-area-inset-bottom)); z-index: 25;
   width: 58px; height: 58px; border-radius: 18px; border: 0; background: var(--brand); color: #fff; cursor: pointer;
-  display: grid; place-items: center; box-shadow: 0 8px 22px rgba(13,43,94,.35);
+  display: grid; place-items: center; box-shadow: 0 4px 12px rgba(13,43,94,.22);
 }
 .fab .i { width: 28px; height: 28px; stroke-width: 2.4; }
 
@@ -94,21 +94,21 @@ h3 { font-size: .95rem; font-weight: 700; margin-bottom: 8px; }
   .topbar, .tabbar { display: none; }
   .side {
     display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; width: 240px; flex: none;
-    background: var(--brand); color: #DCE5F7; padding: 18px 12px;
+    background: var(--card); color: var(--brand); border-right: 1px solid var(--line); padding: 18px 12px;
   }
   .side__brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 22px; }
   .side__brand img { width: 38px; height: 38px; border-radius: 10px; }
-  .side__brand b { font-family: var(--font-title); font-weight: 800; color: #fff; font-size: 1.02rem; display: block; line-height: 1.1; }
+  .side__brand b { font-family: var(--font-title); font-weight: 800; color: var(--brand); font-size: 1.02rem; display: block; line-height: 1.1; }
   .side__brand b span { font-weight: 500; }
-  .side__brand small { color: #9DB0D8; font-size: .72rem; letter-spacing: .04em; }
+  .side__brand small { color: var(--muted); font-size: .72rem; letter-spacing: .04em; }
   .side nav { display: flex; flex-direction: column; gap: 2px; }
-  .side nav a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; color: #C9D5EE; text-decoration: none; font-weight: 500; position: relative; }
-  .side nav a:hover { background: rgba(255,255,255,.06); color: #fff; }
-  .side nav a.is-active { background: rgba(255,255,255,.12); color: #fff; font-weight: 600; }
+  .side nav a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; color: #4A5875; text-decoration: none; font-weight: 500; position: relative; }
+  .side nav a:hover { background: var(--bg); color: var(--brand); }
+  .side nav a.is-active { background: var(--brand-soft); color: var(--brand); font-weight: 600; }
   .side nav .badge { position: static; margin-left: auto; }
-  .side__foot { margin-top: auto; padding: 12px 10px 0; border-top: 1px solid rgba(255,255,255,.1); font-size: .85rem; }
-  .side__foot small { color: #9DB0D8; }
-  .side__foot button { margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; background: none; border: 1px solid rgba(255,255,255,.2); color: #DCE5F7; border-radius: 9px; padding: 7px 10px; cursor: pointer; font-size: .85rem; }
+  .side__foot { margin-top: auto; padding: 12px 10px 0; border-top: 1px solid var(--line); font-size: .85rem; color: var(--ink); }
+  .side__foot small { color: var(--muted); }
+  .side__foot button { margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; background: none; border: 1px solid var(--line); color: var(--brand); border-radius: 9px; padding: 7px 10px; cursor: pointer; font-size: .85rem; }
   .main { flex: 1; padding: 26px 30px 60px; min-width: 0; }
   .fab { bottom: 28px; right: 28px; }
 }
@@ -348,7 +348,8 @@ dialog::backdrop { background: rgba(13,27,51,.55); }
 @media (min-width: 900px) { .toast { bottom: 24px; } }
 
 /* ---------- Connexion ---------- */
-.auth { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: var(--brand); }
+.auth { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: var(--bg); }
+.auth .card { box-shadow: 0 1px 2px rgba(13,43,94,.06), 0 8px 24px rgba(13,43,94,.06); }
 .auth .card { width: min(400px, 100%); padding: 26px; border: 0; }
 .auth__logo { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
 .auth__logo img { width: 46px; height: 46px; border-radius: 12px; }
