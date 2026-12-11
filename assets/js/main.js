@@ -6,6 +6,7 @@
 
   var CFG = window.BOHFLEX_CONFIG || {};
   var STORAGE_KEY = "bohflex_client";
+  var PRODUCT_ID = "bohflex-semelles";
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
 
@@ -153,7 +154,7 @@
   function initProductPicker() {
     var picker = $("#product-picker");
     if (!picker) return;
-    track("ViewContent", { content_name: "Semelles Confort BOHFLEX", currency: "XOF", value: getOffer(CFG.defaultOffer).price });
+    track("ViewContent", { content_name: "Semelles Confort BOHFLEX", content_ids: [PRODUCT_ID], content_type: "product", currency: "XOF", value: getOffer(CFG.defaultOffer).price });
     var links = $$("[data-order-link]");
     function update() {
       var checked = $("input[name=offre]:checked", picker);
@@ -252,7 +253,7 @@
     }
 
     renderSizes();
-    track("InitiateCheckout", { currency: "XOF", value: offer.price });
+    track("InitiateCheckout", { content_ids: [PRODUCT_ID], content_type: "product", num_items: offer.pairs, currency: "XOF", value: offer.price });
 
     function normalizePhone(v) {
       var d = String(v || "").replace(/\D/g, "");
@@ -414,7 +415,7 @@
         sendToWebhook(current);
         store(STORAGE_KEY, { name: current.name, phone: current.phone, city: current.city, address: current.address });
         identify(current);
-        track("Purchase", { currency: "XOF", value: current.price, num_items: current.pairs }, { eventID: current.ref });
+        track("Purchase", { content_ids: [PRODUCT_ID], content_type: "product", contents: [{ id: PRODUCT_ID, quantity: current.pairs }], currency: "XOF", value: current.price, num_items: current.pairs }, { eventID: current.ref });
         closeModal();
         $("#order-view").hidden = true;
         var okView = $("#order-success");
