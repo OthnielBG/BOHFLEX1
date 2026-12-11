@@ -70,10 +70,9 @@ REVIEWS = [
 ]
 
 # Photos envoyées par les clients, par sacoche (originaux dans brand/timothee/avis/).
-REVIEW_PHOTOS = {
-    "sacoche-tommy-hilfiger": [f"assets/img/avis/tommy-{i}.webp" for i in range(1, 6)],
-    "sacoche-zara": [f"assets/img/avis/zara-{i}.webp" for i in range(1, 6)],
-}
+# Retirées du site à la demande (présentation pas jolie). Pour les remettre :
+# {"sacoche-tommy-hilfiger": [f"assets/img/avis/tommy-{i}.webp" for i in range(1, 6)], ...}
+REVIEW_PHOTOS = {}
 
 FAQ = [
     ("Les sacoches sont-elles authentiques ?", "Oui. Les modèles de marque sont des produits originaux, livrés avec leur étiquette. Vous les vérifiez à la livraison, avant de payer."),
@@ -227,7 +226,7 @@ home = f"""
   <div class="index rv">{index_list}</div>
 </div></section>
 {looks}
-{reviews_html(REVIEWS, "Ce qu'en disent <b>nos clients</b>", photos=[v[0] for v in REVIEW_PHOTOS.values()] + [v[1] for v in REVIEW_PHOTOS.values()], wa_msg="Bonjour TIMOTHÉE STORE, je veux donner mon avis sur ma sacoche")}
+{reviews_html(REVIEWS, "Ce qu'en disent <b>nos clients</b>", wa_msg="Bonjour TIMOTHÉE STORE, je veux donner mon avis sur ma sacoche")}
 <section class="section section--stone" id="engagements"><div class="wrap">
   <div class="section__head"><div><p class="kicker rv">Nos engagements</p><h2 class="h2 rv">Acheter <b>sans risque</b></h2></div></div>
   <div class="promises">{promises()}</div>
