@@ -14,12 +14,14 @@ SITE = "https://timotheestore.com"     # domaine définitif
 PREVIEW = True                          # True : Google n'indexe pas encore le site
 BRAND = "TIMOTHÉE STORE"
 HERO_VIDEO = ""                         # ex. "assets/video/ouverture.mp4" quand la vidéo sera prête
-LOOKS = []                              # photos portées, ex. ["assets/img/look-1.webp", ...]
+LOOKS = ["assets/img/look-tommy-terrasse.webp", "assets/img/look-tommy-pouce.webp", "assets/img/look-tommy-boutique.webp"]
+# Originaux (photos, vidéo) rangés dans brand/timothee/<modèle>/ pour plus tard
 
 # Chaque modèle. « model » doit être EXACTEMENT le nom du produit dans l'application (Stock).
 PRODUCTS = [
     {"slug": "sacoche-tommy-hilfiger", "model": "Sacoche Tommy Hilfiger", "name": "Tommy Hilfiger", "line": "Toile marine, bandes noires",
      "price": 15000, "img": "assets/img/tommy-hilfiger.webp", "colors": [("Marine", "#1F2A44")],
+     "photos": ["assets/video/tommy.mp4", "assets/img/tommy-face.webp", "assets/img/tommy-coffret.webp", "assets/img/tommy-sac-shopping.webp", "assets/img/tommy-etiquette.webp"],
      "pitch": "Le classique qui ne se démode pas. Une toile marine sobre, deux bandes noires et le logo brodé, pour aller du bureau au week-end sans changer de sac.",
      "details": ["Toile marine et bandes noires", "Bandoulière réglable", "Format compact : téléphone, portefeuille, clés, chargeur", "Produit Tommy Hilfiger authentique, livré avec son étiquette"]},
     {"slug": "sacoche-zara", "model": "Sacoche Zara", "name": "Zara", "line": "Rabat noir lisse",
@@ -203,7 +205,12 @@ page("index.html", f"{BRAND} | Sacoches homme authentiques à Abidjan",
 for p in PRODUCTS:
     others = [o for o in PRODUCTS if o["slug"] != p["slug"]]
     shots = [p["img"]] + p.get("photos", [])
-    gal = "".join(f'<figure><img src="{s}" alt="Sacoche {p["name"]}" width="600" height="600"{"" if k == 0 else " loading=\"lazy\""}></figure>' for k, s in enumerate(shots))
+    def shot(k, s):
+        if s.endswith(".mp4"):  # vidéo : lancée quand elle est visible, sans le son
+            return f'<figure><video class="cover" muted loop playsinline preload="none" poster="{s[:-4]}-poster.webp" data-src="{s}"></video></figure>'
+        cls = "" if k == 0 else ' class="cover" loading="lazy"'
+        return f'<figure><img src="{s}" alt="Sacoche {p["name"]}" width="600" height="600"{cls}></figure>'
+    gal = "".join(shot(k, s) for k, s in enumerate(shots))
     gdots = "".join("<i></i>" for _ in shots) if len(shots) > 1 else ""
     sw = "".join(f'<button type="button" class="swatch{" is-on" if k == 0 else ""}" data-color="{lab}" aria-pressed="{"true" if k == 0 else "false"}"><i style="background:{hx}"></i>{lab}</button>'
                  for k, (lab, hx) in enumerate(p["colors"]))

@@ -156,6 +156,7 @@ button { cursor: pointer; }
 .gal__track figure { flex: 0 0 100%; margin: 0; scroll-snap-align: start; aspect-ratio: 1; background: var(--stone); display: grid; place-items: center; overflow: hidden; }
 .gal__track img { width: 86%; mix-blend-mode: multiply; }
 .gal__track img.cover { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
+.gal__track video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .gal__dots { position: absolute; bottom: 14px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
 .gal__dots i { width: 22px; height: 2px; background: rgba(0, 0, 0, .18); }
 .gal__dots i.is-on { background: var(--ink); }
