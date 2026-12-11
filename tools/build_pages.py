@@ -1020,5 +1020,5 @@ _urls = [("", "1.0"), ("produit", "0.9"), ("faq", "0.6"), ("a-propos", "0.5"), (
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{SITE}/{u}</loc><lastmod>{_today}</lastmod><priority>{pr}</priority></url>\n" for u, pr in _urls) +
     "</urlset>\n", encoding="utf-8")
-(OUT / "robots.txt").write_text(f"User-agent: *\nDisallow: /gestion/\nDisallow: /commander\nDisallow: /suivi\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+(OUT / "robots.txt").write_text(f"User-agent: *\nDisallow: /gestion/\nDisallow: /commander\nDisallow: /suivi\nDisallow: /timothee/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 print("ok")

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Commander | TIMOTHÉE STORE</title>
+<meta name="description" content="Finalisez votre commande, paiement à la réception.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://bohflex.com/timothee/commander">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Commander | TIMOTHÉE STORE">
+<meta property="og:description" content="Finalisez votre commande, paiement à la réception.">
+<meta property="og:image" content="https://bohflex.com/timothee/assets/img/tommy-hilfiger.webp">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></symbol>
+<symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 9h14l-3-3M20 15H6l3 3"/></symbol>
+</svg>
+<a class="sr" href="#main">Aller au contenu</a>
+<header class="nav"><div class="wrap nav__in">
+  <a class="logo" href="./">TIMOTHÉE STORE</a>
+  <nav class="nav__links" aria-label="Menu principal"><a href="./#selection">La sélection</a><a href="./#engagements">Nos engagements</a><a href="./#questions">Questions</a></nav>
+  <div class="nav__act">
+    <button class="icon-btn" type="button" data-cart aria-label="Ouvrir le panier"><svg class="i" aria-hidden="true"><use href="#i-bag"/></svg><span class="count">0</span></button>
+    <button class="icon-btn menu-btn" type="button" data-menu aria-expanded="false" aria-label="Ouvrir le menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</div></header>
+<div class="menu" aria-label="Menu">
+  <div class="menu__top"><a class="logo" href="./">TIMOTHÉE STORE</a><button class="icon-btn" type="button" data-menu aria-label="Fermer le menu"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <nav><a href="./#selection">La sélection</a><a href="./#engagements">Nos engagements</a><a href="./#questions">Questions</a><a href="commander">Mon panier</a></nav>
+  <div class="menu__foot">Une question : <a href="#" data-wa="Bonjour TIMOTHÉE STORE, j'ai une question">WhatsApp</a></div>
+</div>
+<main id="main">
+
+<div class="wrap">
+<div id="checkout" class="checkout">
+  <aside class="summary"><p class="kicker" style="margin-bottom:12px">Votre commande</p><div id="sum-lines"></div>
+    <div class="rows"><div><span>Sacoches</span><span id="sum-sub"></span></div><div><span>Livraison</span><span id="sum-ship"></span></div><div class="total"><span>Total à payer à la réception</span><span id="sum-total"></span></div></div>
+  </aside>
+  <div>
+    <h1 class="h2" style="margin-bottom:8px">Vos <b>coordonnées</b></h1>
+    <p class="muted" style="margin:0 0 26px">Un conseiller vous appelle pour confirmer, puis le livreur vous apporte la sacoche.</p>
+    <form id="order-form" class="form" novalidate>
+      <div class="field"><label for="f-name">Nom et prénom</label><input id="f-name" name="name" autocomplete="name"><div class="err">Indiquez votre nom</div></div>
+      <div class="field"><label for="f-phone">Téléphone</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07 00 00 00 00"><div class="err">Numéro à 10 chiffres</div></div>
+      <div class="field"><label for="f-city">Commune ou ville</label><select id="f-city" name="city"><option value="">Choisir</option><optgroup label="Abidjan"><option value="Abidjan - Abobo">Abobo</option><option value="Abidjan - Adjamé">Adjamé</option><option value="Abidjan - Anyama">Anyama</option><option value="Abidjan - Attécoubé">Attécoubé</option><option value="Abidjan - Bingerville">Bingerville</option><option value="Abidjan - Cocody">Cocody</option><option value="Abidjan - Koumassi">Koumassi</option><option value="Abidjan - Marcory">Marcory</option><option value="Abidjan - Plateau">Plateau</option><option value="Abidjan - Port-Bouët">Port-Bouët</option><option value="Abidjan - Songon">Songon</option><option value="Abidjan - Treichville">Treichville</option><option value="Abidjan - Yopougon">Yopougon</option></optgroup><optgroup label="Intérieur du pays"><option value="Abengourou">Abengourou</option><option value="Aboisso">Aboisso</option><option value="Adzopé">Adzopé</option><option value="Agboville">Agboville</option><option value="Bondoukou">Bondoukou</option><option value="Bouaflé">Bouaflé</option><option value="Bouaké">Bouaké</option><option value="Dabou">Dabou</option><option value="Daloa">Daloa</option><option value="Divo">Divo</option><option value="Ferkessédougou">Ferkessédougou</option><option value="Gagnoa">Gagnoa</option><option value="Grand-Bassam">Grand-Bassam</option><option value="Issia">Issia</option><option value="Jacqueville">Jacqueville</option><option value="Korhogo">Korhogo</option><option value="Man">Man</option><option value="Odienné">Odienné</option><option value="San-Pédro">San-Pédro</option><option value="Sassandra">Sassandra</option><option value="Sinfra">Sinfra</option><option value="Soubré">Soubré</option><option value="Séguéla">Séguéla</option><option value="Tiassalé">Tiassalé</option><option value="Toumodi">Toumodi</option><option value="Yamoussoukro">Yamoussoukro</option></optgroup><option value="autre">Autre ville</option></select><div class="err">Choisissez votre ville</div></div>
+      <div class="field" id="field-other" hidden><label for="f-other">Votre ville</label><input id="f-other" name="city_other"></div>
+      <div class="field"><label for="f-address">Quartier et repère</label><input id="f-address" name="address" placeholder="Ex : Angré 8e tranche, près de la pharmacie"><div class="err">Indiquez où vous livrer</div></div>
+      <div class="field"><label for="f-note">Précision (facultatif)</label><input id="f-note" name="note" placeholder="Ex : appeler après 17 h"></div>
+      <div class="pay"><svg class="i" aria-hidden="true"><use href="#i-cash"/></svg><span>Vous payez à la réception, en espèces ou mobile money. Aucun acompte.</span></div>
+      <div class="alert" id="order-error" hidden>La commande n'a pas pu partir. Vérifiez votre connexion, puis réessayez, ou <a id="wa-fallback" href="#" target="_blank" rel="noopener">envoyez-la sur WhatsApp</a>.</div>
+      <button class="btn btn--block" id="submit" type="submit">Commander pour <span id="submit-total"></span></button>
+      <p class="muted" style="font-size:13px;margin:0">En commandant, vous acceptez nos <a href="mentions-legales">conditions de vente</a>.</p>
+    </form>
+  </div>
+</div>
+<div id="empty" class="done" hidden><h1 class="h2">Votre panier <b>est vide</b></h1><p class="muted">Choisissez une sacoche pour commencer.</p><a class="btn" href="./#selection">Voir la sélection</a></div>
+<div id="done" class="done" hidden>
+  <svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
+  <h1 class="h2">Merci, c'est <b>commandé</b></h1>
+  <div class="done__ref" id="done-ref"></div>
+  <p>Un conseiller vous appelle très vite au <b id="done-phone"></b> pour confirmer l'adresse et l'heure de livraison. Vous payez à la réception.</p>
+  <p style="margin-top:26px"><a class="btn btn--wa" id="done-wa" href="#" target="_blank" rel="noopener">Nous écrire sur WhatsApp</a></p>
+  <p><a class="link" href="./">Retour à l'accueil</a></p>
+</div>
+</div>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <a class="logo" href="./">TIMOTHÉE STORE</a>
+  <div class="foot__grid">
+    <p style="margin:0;max-width:26em;color:#B5B5B0">Sacoches pour homme, choisies une à une. Livraison à Abidjan et dans toute la Côte d'Ivoire, paiement à la réception.</p>
+    <div><h4>Boutique</h4><a href="sacoche-tommy-hilfiger">Tommy Hilfiger</a><a href="sacoche-zara">Zara</a><a href="sacoche-lacoste">Lacoste</a><a href="sacoche-ranger">Ranger</a><a href="sacoche-milan">Milan</a></div>
+    <div><h4>Aide</h4><a href="./#questions">Questions fréquentes</a><a href="mentions-legales">Mentions et conditions</a></div>
+    <div><h4>Contact</h4><a href="#" data-wa="Bonjour TIMOTHÉE STORE">WhatsApp</a><span style="display:block;padding:4px 0">Abidjan, Côte d'Ivoire</span></div>
+  </div>
+  <div class="foot__base">TIMOTHÉE STORE, une marque BOLOU and CO</div>
+</div></footer>
+<div class="veil"></div>
+<aside class="cart" aria-hidden="true" aria-label="Panier">
+  <div class="cart__head"><b>Panier</b><button class="icon-btn" type="button" data-close aria-label="Fermer le panier"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="cart__body"></div>
+  <div class="cart__foot" hidden>
+    <div class="total"><span>Total</span><span class="cart__total"></span></div>
+    <p class="cart__note">Livraison offerte à Abidjan. Vous payez à la réception.</p>
+    <a class="btn btn--block" href="commander">Commander</a>
+    <button class="btn btn--ghost btn--block" type="button" data-close>Continuer mes achats</button>
+  </div>
+</aside>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/catalogue.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

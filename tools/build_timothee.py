@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""Génère le site TIMOTHÉE STORE (dossier timothee/).
+
+Usage : python3 tools/build_timothee.py
+Les textes, prix et modèles se modifient ici, puis on relance le script.
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "timothee"
+
+SITE = "https://bohflex.com/timothee"   # à remplacer par le domaine définitif (ex. https://timotheestore.com)
+PREVIEW = True                          # True : Google n'indexe pas encore le site
+BRAND = "TIMOTHÉE STORE"
+HERO_VIDEO = ""                         # ex. "assets/video/ouverture.mp4" quand la vidéo sera prête
+LOOKS = []                              # photos portées, ex. ["assets/img/look-1.webp", ...]
+
+# Chaque modèle. « model » doit être EXACTEMENT le nom du produit dans l'application (Stock).
+PRODUCTS = [
+    {"slug": "sacoche-tommy-hilfiger", "model": "Sacoche Tommy Hilfiger", "name": "Tommy Hilfiger", "line": "Toile marine, bandes noires",
+     "price": 15000, "img": "assets/img/tommy-hilfiger.webp", "colors": [("Marine", "#1F2A44")],
+     "pitch": "Le classique qui ne se démode pas. Une toile marine sobre, deux bandes noires et le logo brodé, pour aller du bureau au week-end sans changer de sac.",
+     "details": ["Toile marine et bandes noires", "Bandoulière réglable", "Format compact : téléphone, portefeuille, clés, chargeur", "Produit Tommy Hilfiger authentique, livré avec son étiquette"]},
+    {"slug": "sacoche-zara", "model": "Sacoche Zara", "name": "Zara", "line": "Rabat noir lisse",
+     "price": 15000, "img": "assets/img/zara.webp", "colors": [("Noir", "#141414")],
+     "pitch": "Une ligne nette, un rabat lisse et rien de plus. Elle se porte avec un costume comme avec un t-shirt.",
+     "details": ["Rabat noir à l'aspect cuir lisse", "Large bandoulière réglable", "Se porte à l'épaule ou en travers", "Produit Zara authentique"]},
+    {"slug": "sacoche-lacoste", "model": "Sacoche Lacoste", "name": "Lacoste", "line": "Monogramme gris, pochette assortie",
+     "price": 15000, "img": "assets/img/lacoste.webp", "colors": [("Gris", "#6E6E6E")],
+     "pitch": "Le monogramme gris se remarque sans crier. Deux boucles sur le devant et une petite pochette ronde assortie pour les écouteurs ou la monnaie.",
+     "details": ["Motif monogramme gris", "Deux boucles sur le devant", "Petite pochette ronde assortie", "Produit Lacoste authentique"]},
+    {"slug": "sacoche-ranger", "model": "Sacoche Ranger (antivol)", "name": "Ranger", "line": "Antivol, cadenas à code",
+     "price": 12500, "img": "assets/img/ranger.webp", "colors": [("Noir", "#141414")],
+     "pitch": "Faite pour circuler en ville l'esprit tranquille. Elle se porte en travers du dos et se ferme avec un cadenas à code.",
+     "details": ["Fermeture par cadenas à code", "Se porte en travers du dos ou sur la poitrine", "Sangle réglable"]},
+    {"slug": "sacoche-milan", "model": "Sacoche Milan", "name": "Milan", "line": "Banane noire épurée",
+     "price": 12500, "img": "assets/img/milan.webp", "colors": [("Noir", "#141414")],
+     "pitch": "Une banane aux lignes pures, à porter à la taille ou en travers du torse. Légère, discrète, toujours à portée de main.",
+     "details": ["Forme banane épurée", "Se porte à la taille ou en travers", "Fermeture éclair", "Légère au quotidien"]},
+]
+
+ABIDJAN = ["Abobo", "Adjamé", "Anyama", "Attécoubé", "Bingerville", "Cocody", "Koumassi", "Marcory",
+           "Plateau", "Port-Bouët", "Songon", "Treichville", "Yopougon"]
+TOWNS = sorted(["Aboisso", "Abengourou", "Adzopé", "Agboville", "Bondoukou", "Bouaflé", "Bouaké", "Dabou", "Daloa",
+                "Divo", "Ferkessédougou", "Gagnoa", "Grand-Bassam", "Issia", "Jacqueville", "Korhogo", "Man",
+                "Odienné", "San-Pédro", "Sassandra", "Séguéla", "Sinfra", "Soubré", "Tiassalé", "Toumodi",
+                "Yamoussoukro"])
+
+FAQ = [
+    ("Les sacoches sont-elles authentiques ?", "Oui. Les modèles de marque sont des produits originaux, livrés avec leur étiquette. Vous les vérifiez à la livraison, avant de payer."),
+    ("Comment je paie ?", "À la livraison, en espèces ou par mobile money (Wave, Orange Money, MTN, Moov). Aucun acompte n'est demandé."),
+    ("En combien de temps suis-je livré ?", "En 24 h à Abidjan, livraison offerte. Pour l'intérieur du pays, l'expédition coûte 1 000 FCFA et notre conseiller vous donne le délai au moment de confirmer."),
+    ("Et si la sacoche ne me convient pas ?", "Vous la regardez avant de payer. Si elle a un défaut ou si ce n'est pas le bon modèle, nous l'échangeons sans frais dans les 7 jours."),
+]
+
+
+def fcfa(n):
+    return f"{n:,}".replace(",", " ") + " FCFA"
+
+
+ICONS = """<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></symbol>
+<symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 9h14l-3-3M20 15H6l3 3"/></symbol>
+</svg>"""
+
+
+def ic(name, cls="i"):
+    return f'<svg class="{cls}" aria-hidden="true"><use href="#i-{name}"/></svg>'
+
+
+def page(fname, title, desc, body, active=""):
+    url = SITE + "/" + ("" if fname == "index.html" else fname.replace(".html", ""))
+    robots = '<meta name="robots" content="noindex">\n' if PREVIEW or fname == "404.html" else ""
+    links = [("./#selection", "La sélection"), ("./#engagements", "Nos engagements"), ("./#questions", "Questions")]
+    html = f"""<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+{robots}<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="{SITE}/{PRODUCTS[0]['img']}">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+{ICONS}
+<a class="sr" href="#main">Aller au contenu</a>
+<header class="nav"><div class="wrap nav__in">
+  <a class="logo" href="./">{BRAND}</a>
+  <nav class="nav__links" aria-label="Menu principal">{"".join(f'<a href="{h}">{t}</a>' for h, t in links)}</nav>
+  <div class="nav__act">
+    <button class="icon-btn" type="button" data-cart aria-label="Ouvrir le panier">{ic("bag")}<span class="count">0</span></button>
+    <button class="icon-btn menu-btn" type="button" data-menu aria-expanded="false" aria-label="Ouvrir le menu">{ic("menu")}</button>
+  </div>
+</div></header>
+<div class="menu" aria-label="Menu">
+  <div class="menu__top"><a class="logo" href="./">{BRAND}</a><button class="icon-btn" type="button" data-menu aria-label="Fermer le menu">{ic("x")}</button></div>
+  <nav>{"".join(f'<a href="{h}">{t}</a>' for h, t in links)}<a href="commander">Mon panier</a></nav>
+  <div class="menu__foot">Une question : <a href="#" data-wa="Bonjour TIMOTHÉE STORE, j'ai une question">WhatsApp</a></div>
+</div>
+<main id="main">
+{body}
+</main>
+<footer class="foot"><div class="wrap">
+  <a class="logo" href="./">{BRAND}</a>
+  <div class="foot__grid">
+    <p style="margin:0;max-width:26em;color:#B5B5B0">Sacoches pour homme, choisies une à une. Livraison à Abidjan et dans toute la Côte d'Ivoire, paiement à la réception.</p>
+    <div><h4>Boutique</h4>{"".join(f'<a href="{p["slug"]}">{p["name"]}</a>' for p in PRODUCTS)}</div>
+    <div><h4>Aide</h4><a href="./#questions">Questions fréquentes</a><a href="mentions-legales">Mentions et conditions</a></div>
+    <div><h4>Contact</h4><a href="#" data-wa="Bonjour TIMOTHÉE STORE">WhatsApp</a><span style="display:block;padding:4px 0">Abidjan, Côte d'Ivoire</span></div>
+  </div>
+  <div class="foot__base">{BRAND}, une marque BOLOU and CO</div>
+</div></footer>
+<div class="veil"></div>
+<aside class="cart" aria-hidden="true" aria-label="Panier">
+  <div class="cart__head"><b>Panier</b><button class="icon-btn" type="button" data-close aria-label="Fermer le panier">{ic("x")}</button></div>
+  <div class="cart__body"></div>
+  <div class="cart__foot" hidden>
+    <div class="total"><span>Total</span><span class="cart__total"></span></div>
+    <p class="cart__note">Livraison offerte à Abidjan. Vous payez à la réception.</p>
+    <a class="btn btn--block" href="commander">Commander</a>
+    <button class="btn btn--ghost btn--block" type="button" data-close>Continuer mes achats</button>
+  </div>
+</aside>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/catalogue.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
+"""
+    (OUT / fname).write_text(html, encoding="utf-8")
+
+
+def promises():
+    items = [("Authentique", "Des sacoches de marque originales, livrées avec leur étiquette. Vous vérifiez avant de payer."),
+             ("Payé à la réception", "Espèces ou mobile money, au moment où vous avez la sacoche en main. Aucun acompte."),
+             ("Livré en 24 h", "Livraison offerte à Abidjan. Expédition dans tout le pays pour 1 000 FCFA.")]
+    return "".join(f'<div class="promise rv{" rv--d" + str(i) if i else ""}"><span>0{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></div>'
+                   for i, (t, d) in enumerate(items))
+
+
+def faq_html():
+    return "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQ)
+
+
+# ============================ Accueil ============================
+slides = "".join(f"""<a class="slide" href="{p['slug']}"><div class="slide__img"><img src="{p['img']}" alt="Sacoche {p['name']}" {"" if i == 0 else 'loading="lazy"'} width="600" height="600"></div>
+<span class="slide__n">{i + 1:02d}</span><div class="slide__cap"><b>{p['name']}</b><span>{fcfa(p['price'])}</span></div></a>""" for i, p in enumerate(PRODUCTS))
+dots = "".join("<i></i>" for _ in PRODUCTS)
+index_list = "".join(f"""<a href="{p['slug']}"><span class="index__n">{i + 1:02d}</span><img src="{p['img']}" alt="" loading="lazy" width="110" height="110"><span><b>{p['name']}</b><small>{p['line']}</small></span><span class="index__p">{fcfa(p['price'])}</span></a>""" for i, p in enumerate(PRODUCTS))
+film = f"""<section class="film rv"><video muted loop playsinline preload="none" data-src="{HERO_VIDEO}"></video><div class="film__cap wrap"><p>Portée en ville,<br>tous les jours</p></div></section>""" if HERO_VIDEO else ""
+looks = f"""<section class="section"><div class="wrap"><div class="section__head"><h2 class="h2 rv">Comment <b>elle se porte</b></h2></div>
+<div class="looks">{"".join(f'<figure class="rv"><img src="{src}" alt="Sacoche portée" loading="lazy"></figure>' for src in LOOKS)}</div></div></section>""" if LOOKS else ""
+
+home = f"""
+<section class="hero"><div class="wrap hero__grid">
+  <h1 class="display rv">{len(PRODUCTS)} sacoches,<br><b>aucune de trop</b></h1>
+  <div class="rv rv--d1"><p class="lead">Une sélection courte de sacoches pour homme, de marque et authentiques. Livrées à Abidjan en 24 h, payées à la réception.</p>
+  <a class="btn" href="#selection">Voir la sélection</a></div>
+</div></section>
+<section class="reel" aria-label="Les sacoches">
+  <div class="reel__track">{slides}</div>
+  <div class="reel__bar"><div class="reel__dots">{dots}</div><span class="reel__count"></span>
+  <div class="reel__arrows"><button type="button" data-prev aria-label="Sacoche précédente">{ic("prev")}</button><button type="button" data-next aria-label="Sacoche suivante">{ic("next")}</button></div></div>
+</section>
+{film}
+<section class="section" id="selection"><div class="wrap">
+  <div class="section__head"><div><p class="kicker rv">La sélection</p><h2 class="h2 rv">Choisissez <b>la vôtre</b></h2></div></div>
+  <div class="index rv">{index_list}</div>
+</div></section>
+{looks}
+<section class="section section--stone" id="engagements"><div class="wrap">
+  <div class="section__head"><div><p class="kicker rv">Nos engagements</p><h2 class="h2 rv">Acheter <b>sans risque</b></h2></div></div>
+  <div class="promises">{promises()}</div>
+</div></section>
+<section class="section" id="questions"><div class="wrap" style="max-width:860px">
+  <p class="kicker rv">Questions</p><h2 class="h2 rv" style="margin-bottom:22px">Avant de <b>commander</b></h2>
+  <div class="faq rv">{faq_html()}</div>
+  <p style="margin-top:30px"><a class="link" href="#" data-wa="Bonjour TIMOTHÉE STORE, j'ai une question">Poser une autre question sur WhatsApp</a></p>
+</div></section>
+"""
+OUT.mkdir(exist_ok=True)
+page("index.html", f"{BRAND} | Sacoches homme authentiques à Abidjan",
+     "Sacoches homme de marque, authentiques. Livraison en 24 h à Abidjan, paiement à la réception.", home)
+
+# ============================ Fiches produit ============================
+for p in PRODUCTS:
+    others = [o for o in PRODUCTS if o["slug"] != p["slug"]]
+    shots = [p["img"]] + p.get("photos", [])
+    gal = "".join(f'<figure><img src="{s}" alt="Sacoche {p["name"]}" width="600" height="600"{"" if k == 0 else " loading=\"lazy\""}></figure>' for k, s in enumerate(shots))
+    gdots = "".join("<i></i>" for _ in shots) if len(shots) > 1 else ""
+    sw = "".join(f'<button type="button" class="swatch{" is-on" if k == 0 else ""}" data-color="{lab}" aria-pressed="{"true" if k == 0 else "false"}"><i style="background:{hx}"></i>{lab}</button>'
+                 for k, (lab, hx) in enumerate(p["colors"]))
+    more = "".join(f"""<a class="slide" href="{o['slug']}"><div class="slide__img"><img src="{o['img']}" alt="Sacoche {o['name']}" loading="lazy" width="600" height="600"></div><div class="slide__cap"><b>{o['name']}</b><span>{fcfa(o['price'])}</span></div></a>""" for o in others)
+    body = f"""
+<div class="wrap"><div class="pdp" data-product="{p['slug']}">
+  <div class="gal"><div class="gal__track">{gal}</div><div class="gal__dots">{gdots}</div></div>
+  <div>
+    <p class="crumbs"><a href="./">Accueil</a> / <a href="./#selection">La sélection</a></p>
+    <h1 class="pdp__name">{p['name']}</h1>
+    <div class="pdp__price">{fcfa(p['price'])}</div>
+    <p class="pdp__tag">{p['pitch']}</p>
+    <div class="opt"><div class="opt__lab"><span>Couleur</span><span data-color-label>{p['colors'][0][0]}</span></div><div class="swatches">{sw}</div></div>
+    <div class="opt"><div class="opt__lab"><span>Quantité</span></div><div class="qty"><button type="button" data-step="-1" aria-label="Moins">−</button><output>1</output><button type="button" data-step="1" aria-label="Plus">+</button></div></div>
+    <div class="pdp__buy"><button class="btn btn--block" type="button" data-buy>Commander, payer à la réception</button><button class="btn btn--ghost btn--block" type="button" data-add>Ajouter au panier</button></div>
+    <div class="reassure"><div>{ic("truck")}Livré en 24 h à Abidjan, offert</div><div>{ic("cash")}Vous payez à la réception, sans acompte</div><div>{ic("swap")}Échange sous 7 jours en cas de défaut</div></div>
+    <div class="faq specs"><details open><summary>Détails</summary><p>{"<br>".join(p['details'])}</p></details>
+    <details><summary>Livraison et paiement</summary><p>Livraison en 24 h à Abidjan, offerte. Expédition dans toute la Côte d'Ivoire pour 1 000 FCFA. Paiement en espèces ou mobile money au moment de la livraison.</p></details>
+    <details><summary>Échange</summary><p>Vous regardez la sacoche avant de payer. Si elle présente un défaut ou si ce n'est pas le bon modèle, nous l'échangeons sans frais dans les 7 jours.</p></details></div>
+  </div>
+</div></div>
+<section class="section section--tight"><div class="wrap"><h2 class="h2" style="margin-bottom:6px">Vous aimerez <b>aussi</b></h2></div>
+<div class="reel"><div class="reel__track">{more}</div></div></section>
+<div class="buybar"><div><b>{p['name']}</b>{fcfa(p['price'])}</div><button class="btn" type="button" data-buy>Commander</button></div>
+"""
+    page(p["slug"] + ".html", f"Sacoche {p['name']}, {p['line']} | {BRAND}",
+         f"Sacoche {p['name']} authentique, {fcfa(p['price'])}. Livraison 24 h à Abidjan, paiement à la réception.", body)
+
+# ============================ Commande ============================
+city_options = ('<option value="">Choisir</option><optgroup label="Abidjan">'
+                + "".join(f'<option value="Abidjan - {c}">{c}</option>' for c in ABIDJAN)
+                + '</optgroup><optgroup label="Intérieur du pays">'
+                + "".join(f'<option value="{c}">{c}</option>' for c in TOWNS)
+                + '</optgroup><option value="autre">Autre ville</option>')
+checkout = f"""
+<div class="wrap">
+<div id="checkout" class="checkout">
+  <aside class="summary"><p class="kicker" style="margin-bottom:12px">Votre commande</p><div id="sum-lines"></div>
+    <div class="rows"><div><span>Sacoches</span><span id="sum-sub"></span></div><div><span>Livraison</span><span id="sum-ship"></span></div><div class="total"><span>Total à payer à la réception</span><span id="sum-total"></span></div></div>
+  </aside>
+  <div>
+    <h1 class="h2" style="margin-bottom:8px">Vos <b>coordonnées</b></h1>
+    <p class="muted" style="margin:0 0 26px">Un conseiller vous appelle pour confirmer, puis le livreur vous apporte la sacoche.</p>
+    <form id="order-form" class="form" novalidate>
+      <div class="field"><label for="f-name">Nom et prénom</label><input id="f-name" name="name" autocomplete="name"><div class="err">Indiquez votre nom</div></div>
+      <div class="field"><label for="f-phone">Téléphone</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07 00 00 00 00"><div class="err">Numéro à 10 chiffres</div></div>
+      <div class="field"><label for="f-city">Commune ou ville</label><select id="f-city" name="city">{city_options}</select><div class="err">Choisissez votre ville</div></div>
+      <div class="field" id="field-other" hidden><label for="f-other">Votre ville</label><input id="f-other" name="city_other"></div>
+      <div class="field"><label for="f-address">Quartier et repère</label><input id="f-address" name="address" placeholder="Ex : Angré 8e tranche, près de la pharmacie"><div class="err">Indiquez où vous livrer</div></div>
+      <div class="field"><label for="f-note">Précision (facultatif)</label><input id="f-note" name="note" placeholder="Ex : appeler après 17 h"></div>
+      <div class="pay">{ic("cash")}<span>Vous payez à la réception, en espèces ou mobile money. Aucun acompte.</span></div>
+      <div class="alert" id="order-error" hidden>La commande n'a pas pu partir. Vérifiez votre connexion, puis réessayez, ou <a id="wa-fallback" href="#" target="_blank" rel="noopener">envoyez-la sur WhatsApp</a>.</div>
+      <button class="btn btn--block" id="submit" type="submit">Commander pour <span id="submit-total"></span></button>
+      <p class="muted" style="font-size:13px;margin:0">En commandant, vous acceptez nos <a href="mentions-legales">conditions de vente</a>.</p>
+    </form>
+  </div>
+</div>
+<div id="empty" class="done" hidden><h1 class="h2">Votre panier <b>est vide</b></h1><p class="muted">Choisissez une sacoche pour commencer.</p><a class="btn" href="./#selection">Voir la sélection</a></div>
+<div id="done" class="done" hidden>
+  {ic("check", "i")}
+  <h1 class="h2">Merci, c'est <b>commandé</b></h1>
+  <div class="done__ref" id="done-ref"></div>
+  <p>Un conseiller vous appelle très vite au <b id="done-phone"></b> pour confirmer l'adresse et l'heure de livraison. Vous payez à la réception.</p>
+  <p style="margin-top:26px"><a class="btn btn--wa" id="done-wa" href="#" target="_blank" rel="noopener">Nous écrire sur WhatsApp</a></p>
+  <p><a class="link" href="./">Retour à l'accueil</a></p>
+</div>
+</div>
+"""
+page("commander.html", f"Commander | {BRAND}", "Finalisez votre commande, paiement à la réception.", checkout)
+
+# ============================ Mentions ============================
+legal = f"""
+<div class="wrap prose">
+  <h1 class="h2">Mentions et <b>conditions</b></h1>
+  <h2>Éditeur</h2><p>{BRAND} est une marque de BOLOU and CO, Abidjan, Côte d'Ivoire. Contact : WhatsApp {{phone}}. Site hébergé par Cloudflare, Inc., 101 Townsend Street, San Francisco, États-Unis.</p>
+  <h2>Commande et prix</h2><p>Les prix sont indiqués en FCFA, toutes taxes comprises. La commande est confirmée par téléphone par un conseiller. La livraison est offerte à Abidjan. L'expédition vers l'intérieur du pays coûte 1 000 FCFA.</p>
+  <h2>Paiement</h2><p>Le paiement se fait à la réception, en espèces ou par mobile money. Aucun acompte n'est demandé.</p>
+  <h2>Échange</h2><p>Le client vérifie la sacoche à la livraison, avant de payer. En cas de défaut ou d'erreur de modèle, nous l'échangeons sans frais si vous nous le signalez dans les 7 jours, avec une photo.</p>
+  <h2>Données personnelles</h2><p>Vos nom, téléphone et adresse servent uniquement à traiter et livrer votre commande. Ils ne sont ni vendus ni loués. Vous pouvez demander leur suppression sur WhatsApp. Votre navigateur garde vos coordonnées pour ne pas les retaper à la prochaine commande.</p>
+</div>
+"""
+page("mentions-legales.html", f"Mentions et conditions | {BRAND}", "Mentions légales et conditions de vente de TIMOTHÉE STORE.",
+     legal.replace("{phone}", '<a href="#" data-wa="Bonjour TIMOTHÉE STORE">nous écrire</a>'))
+
+page("404.html", f"Page introuvable | {BRAND}", "Cette page n'existe pas.", """
+<div class="wrap done"><h1 class="h2">Page <b>introuvable</b></h1><p class="muted">Le lien est peut-être incomplet.</p><a class="btn" href="./">Voir les sacoches</a></div>""")
+
+# ============================ Catalogue pour le panier ============================
+cat = [{"slug": p["slug"], "model": p["model"], "name": p["name"], "price": p["price"], "img": p["img"],
+        "colors": [{"label": c[0], "hex": c[1]} for c in p["colors"]]} for p in PRODUCTS]
+(OUT / "assets/js/catalogue.js").write_text("/* Généré par tools/build_timothee.py, ne pas modifier à la main */\nwindow.TS_CATALOGUE = "
+                                             + json.dumps(cat, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+if not PREVIEW:
+    (OUT / "robots.txt").write_text(f"User-agent: *\nDisallow: /commander\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                     + "".join(f"  <url><loc>{SITE}/{u}</loc></url>\n" for u in [""] + [p["slug"] for p in PRODUCTS])
+                                     + "</urlset>\n", encoding="utf-8")
+print("ok")
