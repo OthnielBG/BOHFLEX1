@@ -28,8 +28,27 @@
       localStorage.setItem(key, JSON.stringify(val));
     } catch (e) { return null; }
   }
-  function track(event, params) {
-    if (typeof window.fbq === "function") window.fbq("track", event, params || {});
+  function track(event, params, opts) {
+    if (typeof window.fbq === "function") window.fbq("track", event, params || {}, opts || {});
+  }
+  // Correspondance avancée Meta : le pixel chiffre (SHA-256) ces données avant l'envoi
+  function plain(v) {
+    return String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
+  }
+  function matchData(c) {
+    if (!c || !c.phone) return null;
+    var digits = String(c.phone).replace(/\D/g, "");
+    var city = String(c.city || "");
+    var d = { ph: "225" + digits.slice(-10), external_id: digits.slice(-10), country: "ci" };
+    var fn = plain(String(c.name || "").trim().split(/\s+/)[0]);
+    if (fn) d.fn = fn;
+    var ct = plain(city.indexOf("Abidjan") === 0 ? "Abidjan" : city);
+    if (ct) d.ct = ct;
+    return d;
+  }
+  function identify(c) {
+    var d = matchData(c);
+    if (d && CFG.metaPixelId && typeof window.fbq === "function") window.fbq("init", CFG.metaPixelId, d);
   }
 
   /* ---------- Pixel Meta (chargé seulement si un ID est configuré) ---------- */
@@ -42,7 +61,7 @@
     t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
     document,'script','https://connect.facebook.net/en_US/fbevents.js');
     /* eslint-enable */
-    window.fbq("init", CFG.metaPixelId);
+    window.fbq("init", CFG.metaPixelId, matchData(store(STORAGE_KEY)) || {});
     window.fbq("track", "PageView");
   }
 
@@ -394,7 +413,8 @@
         if (!ok) { $("#order-error").hidden = false; return; }
         sendToWebhook(current);
         store(STORAGE_KEY, { name: current.name, phone: current.phone, city: current.city, address: current.address });
-        track("Purchase", { currency: "XOF", value: current.price, num_items: current.pairs });
+        identify(current);
+        track("Purchase", { currency: "XOF", value: current.price, num_items: current.pairs }, { eventID: current.ref });
         closeModal();
         $("#order-view").hidden = true;
         var okView = $("#order-success");
