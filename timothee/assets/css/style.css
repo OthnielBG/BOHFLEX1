@@ -304,3 +304,7 @@ button { cursor: pointer; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
   .rv { opacity: 1; transform: none; }
 }
+.reviews__ph-t { margin: 28px 0 10px; font-size: 13px; color: var(--muted); }
+.reviews__ph { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.reviews__ph img { flex: 0 0 auto; width: 120px; height: 120px; object-fit: cover; }
+@media (min-width: 860px) { .reviews__ph img { width: 150px; height: 150px; } }

@@ -55,7 +55,25 @@ TOWNS = sorted(["Aboisso", "Abengourou", "Adzopé", "Agboville", "Bondoukou", "B
 # "model" = slug de la sacoche. Exemple :
 # {"model": "sacoche-zara", "name": "Didier K.", "city": "Cocody", "date": "janvier 2026", "stars": 5,
 #  "text": "Bon rapport qualité-prix.", "photo": "assets/img/avis/didier.webp"},
-REVIEWS = []
+REVIEWS = [
+    # Avis recueillis auprès d'anciens clients (export Judge.me de février 2026).
+    # SKU 240897 = Tommy Hilfiger, SKU 280325 = Zara.
+    {"model": "sacoche-tommy-hilfiger", "name": "Eric", "date": "février 2026", "stars": 5, "text": "Le sac est de bonne qualité, c'est propre."},
+    {"model": "sacoche-zara", "name": "Jean-Marc", "date": "décembre 2025", "stars": 5, "text": "Très solide. Je l'utilise pour aller faire mes achats à Adjamé et pour mes balades. Je peux y garder mon téléphone et mes papiers sans souci."},
+    {"model": "sacoche-tommy-hilfiger", "name": "Moussa", "date": "janvier 2026", "stars": 5, "text": "La sacoche est pratique et légère. Franchement ça va, pour sortir au quartier ou aller au boulot c'est bon."},
+    {"model": "sacoche-tommy-hilfiger", "name": "Didier", "date": "janvier 2026", "stars": 5, "text": "Bon rapport qualité-prix. Le design est simple et passe bien. Sacoche propre hein."},
+    {"model": "sacoche-tommy-hilfiger", "name": "Serge", "date": "janvier 2026", "stars": 5, "text": "Je l'utilise tous les jours pour le travail. La qualité est là, ça bouge pas."},
+    {"model": "sacoche-tommy-hilfiger", "name": "Alain", "date": "janvier 2026", "stars": 4, "text": "Sacoche chic. Même pour aller à un rendez-vous, ça passe bien. La bandoulière est confortable."},
+    {"model": "sacoche-tommy-hilfiger", "name": "Ibrahim", "date": "janvier 2026", "stars": 4, "text": "Le produit est correct, rien à dire là-dessus. Par contre la livraison a pris un peu de temps. On peut gérer."},
+    {"model": "sacoche-zara", "name": "Adama", "date": "janvier 2026", "stars": 5, "text": "J'aime bien. C'est pas trop grand, pas trop petit. Pour le prix, c'est doux."},
+    {"model": "sacoche-zara", "name": "Sarah", "date": "janvier 2026", "stars": 5, "text": "Il est trop bien. Je l'ai acheté récemment pour mon chéri. Il l'a adoré."},
+]
+
+# Photos envoyées par les clients, par sacoche (originaux dans brand/timothee/avis/).
+REVIEW_PHOTOS = {
+    "sacoche-tommy-hilfiger": [f"assets/img/avis/tommy-{i}.webp" for i in range(1, 6)],
+    "sacoche-zara": [f"assets/img/avis/zara-{i}.webp" for i in range(1, 6)],
+}
 
 FAQ = [
     ("Les sacoches sont-elles authentiques ?", "Oui. Les modèles de marque sont des produits originaux, livrés avec leur étiquette. Vous les vérifiez à la livraison, avant de payer."),
@@ -171,22 +189,26 @@ def faq_html():
 
 # ============================ Accueil ============================
 index_list = "".join(f"""<a href="{p['slug']}"><span class="index__n">{i + 1:02d}</span><img src="{p['img']}" alt="" loading="lazy" width="110" height="110"><span><b>{p['name']}</b><small>{p['line']}</small></span><span class="index__p">{fcfa(p['price'])}</span></a>""" for i, p in enumerate(PRODUCTS))
+NAMES = {p["slug"]: p["name"] for p in PRODUCTS}
+
+
 def stars(n):
     return f'<span class="stars" aria-label="{n} sur 5">' + "".join(f'<i class="{"on" if k < n else ""}"></i>' for k in range(5)) + "</span>"
 
 
-def reviews_html(items, title, wa_msg):
+def reviews_html(items, title, wa_msg, photos=()):
     """Bloc avis : la liste des avis, ou une invitation à donner le sien s'il n'y en a pas encore."""
     if items:
         avg = sum(r["stars"] for r in items) / len(items)
         cards = "".join(f"""<figure class="review rv">{stars(r['stars'])}<blockquote>{r['text']}</blockquote>
-<figcaption><b>{r['name']}</b>{', ' + r['city'] if r.get('city') else ''}<span>{r.get('date', '')}</span></figcaption>{f'<img src="{r["photo"]}" alt="Photo envoyée par {r["name"]}" loading="lazy">' if r.get('photo') else ''}</figure>""" for r in items)
+<figcaption><b>{r['name']}</b>{', ' + r['city'] if r.get('city') else ''}<span>Sacoche {NAMES[r['model']]}, {r.get('date', '')}</span></figcaption>{f'<img src="{r["photo"]}" alt="Photo envoyée par {r["name"]}" loading="lazy">' if r.get('photo') else ''}</figure>""" for r in items)
         head = f'<p class="reviews__avg">{stars(round(avg))}<b>{avg:.1f}</b> sur 5, {len(items)} avis</p>'
     else:
         cards, head = "", '<p class="reviews__empty">Pas encore d\'avis publié ici. Vous avez acheté chez nous ? Dites-nous ce que vous en pensez.</p>'
     return f"""<section class="section" id="avis"><div class="wrap">
 <div class="section__head"><div><p class="kicker rv">Avis clients</p><h2 class="h2 rv">{title}</h2></div></div>
 {head}<div class="reviews">{cards}</div>
+{f'<p class="reviews__ph-t">Photos envoyées par nos clients</p><div class="reviews__ph">' + "".join(f'<img src="{u}" alt="Photo client" loading="lazy" width="120" height="120">' for u in photos) + '</div>' if photos else ''}
 <p style="margin-top:24px"><a class="link" href="#" data-wa="{wa_msg}">Donner mon avis sur WhatsApp</a></p></div></section>"""
 looks = f"""<section class="section"><div class="wrap"><div class="section__head"><h2 class="h2 rv">Comment <b>elle se porte</b></h2></div>
 <div class="looks">{"".join(f'<figure class="rv"><img src="{src}" alt="Sacoche portée" loading="lazy"></figure>' for src in LOOKS)}</div></div></section>""" if LOOKS else ""
@@ -205,7 +227,7 @@ home = f"""
   <div class="index rv">{index_list}</div>
 </div></section>
 {looks}
-{reviews_html(REVIEWS, "Ce qu'en disent <b>nos clients</b>", "Bonjour TIMOTHÉE STORE, je veux donner mon avis sur ma sacoche")}
+{reviews_html(REVIEWS, "Ce qu'en disent <b>nos clients</b>", photos=[v[0] for v in REVIEW_PHOTOS.values()] + [v[1] for v in REVIEW_PHOTOS.values()], wa_msg="Bonjour TIMOTHÉE STORE, je veux donner mon avis sur ma sacoche")}
 <section class="section section--stone" id="engagements"><div class="wrap">
   <div class="section__head"><div><p class="kicker rv">Nos engagements</p><h2 class="h2 rv">Acheter <b>sans risque</b></h2></div></div>
   <div class="promises">{promises()}</div>
@@ -262,7 +284,7 @@ for p in PRODUCTS:
     <details><summary>Échange</summary><p>Vous regardez la sacoche avant de payer. Si elle présente un défaut ou si ce n'est pas le bon modèle, nous l'échangeons sans frais dans les 7 jours.</p></details></div>
   </div>
 </div></div>
-{reviews_html(mine, f"Avis sur la <b>{p['name']}</b>", f"Bonjour TIMOTHÉE STORE, je veux donner mon avis sur la sacoche {p['name']}")}
+{reviews_html(mine, f"Avis sur la <b>{p['name']}</b>", photos=REVIEW_PHOTOS.get(p["slug"], ()), wa_msg=f"Bonjour TIMOTHÉE STORE, je veux donner mon avis sur la sacoche {p['name']}")}
 <section class="section section--tight"><div class="wrap"><h2 class="h2" style="margin-bottom:18px">Vous aimerez <b>aussi</b></h2>
 <div class="index">{more}</div></div></section>
 <div class="buybar"><div><b>{p['name']}</b>{fcfa(p['price'])}</div><button class="btn" type="button" data-buy>Commander</button></div>
