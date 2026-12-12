@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "timothee"
 
 SITE = "https://timotheestore.com"     # domaine définitif
+EMAIL = "contact@timotheestore.com"
 PREVIEW = False                         # True : Google n'indexe pas encore le site
 BRAND = "TIMOTHÉE STORE"
 HERO_VIDEO = "assets/video/ouverture.mp4"  # vidéo d'ouverture de la page d'accueil (image fixe : même nom + -poster.webp)
@@ -160,7 +161,7 @@ def page(fname, title, desc, body, active="", sheet=False):
     <p style="margin:0;max-width:26em;color:#B5B5B0">Sacoches pour homme, choisies une à une. Livraison à Abidjan et dans toute la Côte d'Ivoire, paiement à la réception.</p>
     <div><h4>Boutique</h4>{"".join(f'<a href="{p["slug"]}">{p["name"]}</a>' for p in PRODUCTS)}</div>
     <div><h4>Aide</h4><a href="./#questions">Questions fréquentes</a><a href="mentions-legales">Mentions et conditions</a></div>
-    <div><h4>Contact</h4><a href="#" data-wa="Bonjour TIMOTHÉE STORE">WhatsApp</a><span style="display:block;padding:4px 0">Abidjan, Côte d'Ivoire</span></div>
+    <div><h4>Contact</h4><a href="#" data-wa="Bonjour TIMOTHÉE STORE">WhatsApp</a><a href="mailto:{EMAIL}">{EMAIL}</a><span style="display:block;padding:4px 0">Abidjan, Côte d'Ivoire</span></div>
   </div>
   <div class="foot__base">{BRAND}, une marque BOLOU and CO</div>
 </div></footer>
@@ -352,11 +353,11 @@ page("commander.html", f"Commander | {BRAND}", "Finalisez votre commande, paieme
 legal = f"""
 <div class="wrap prose">
   <h1 class="h2">Mentions et <b>conditions</b></h1>
-  <h2>Éditeur</h2><p>{BRAND} est une marque de BOLOU and CO, Abidjan, Côte d'Ivoire. Contact : WhatsApp {{phone}}. Site hébergé par Cloudflare, Inc., 101 Townsend Street, San Francisco, États-Unis.</p>
+  <h2>Éditeur</h2><p>{BRAND} est une marque de BOLOU and CO, Abidjan, Côte d'Ivoire. Contact : WhatsApp {{phone}}, ou {EMAIL}. Site hébergé par Cloudflare, Inc., 101 Townsend Street, San Francisco, États-Unis.</p>
   <h2>Commande et prix</h2><p>Les prix sont indiqués en FCFA, toutes taxes comprises. La commande est confirmée par téléphone par un conseiller. La livraison est offerte à Abidjan. L'expédition vers l'intérieur du pays coûte 1 000 FCFA.</p>
   <h2>Paiement</h2><p>Le paiement se fait à la réception, en espèces ou par mobile money. Aucun acompte n'est demandé.</p>
   <h2>Échange</h2><p>Le client vérifie la sacoche à la livraison, avant de payer. En cas de défaut ou d'erreur de modèle, nous l'échangeons sans frais si vous nous le signalez dans les 7 jours, avec une photo.</p>
-  <h2>Données personnelles</h2><p>Vos nom, téléphone et adresse servent uniquement à traiter et livrer votre commande. Ils ne sont ni vendus ni loués. Vous pouvez demander leur suppression sur WhatsApp. Votre navigateur garde vos coordonnées pour ne pas les retaper à la prochaine commande.</p>
+  <h2>Données personnelles</h2><p>Vos nom, téléphone et adresse servent uniquement à traiter et livrer votre commande. Ils ne sont ni vendus ni loués. Vous pouvez demander leur suppression sur WhatsApp ou à {EMAIL}. Votre navigateur garde vos coordonnées pour ne pas les retaper à la prochaine commande.</p>
 </div>
 """
 page("mentions-legales.html", f"Mentions et conditions | {BRAND}", "Mentions légales et conditions de vente de TIMOTHÉE STORE.",
