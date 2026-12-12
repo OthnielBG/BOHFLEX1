@@ -13,7 +13,7 @@ window.TS_CONFIG = {
 
   // Pixel Meta de TIMOTHÉE STORE (ensemble de données « Données TIMOTHEE »)
   metaPixelId: "1558124682080903",
-  // Le pixel ne s'active que sur ces adresses (pas sur l'aperçu bohflex.com/timothee/)
+  // Le pixel ne s'active que sur le vrai domaine
   pixelHosts: ["timotheestore.com", "www.timotheestore.com"],
 
   // Expédition hors Abidjan (FCFA), livraison gratuite à Abidjan

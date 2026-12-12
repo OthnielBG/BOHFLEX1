@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /commander
+
+Sitemap: https://timotheestore.com/sitemap.xml

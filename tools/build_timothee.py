@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "timothee"
 
 SITE = "https://timotheestore.com"     # domaine définitif
-PREVIEW = True                          # True : Google n'indexe pas encore le site
+PREVIEW = False                         # True : Google n'indexe pas encore le site
 BRAND = "TIMOTHÉE STORE"
 HERO_VIDEO = "assets/video/ouverture.mp4"  # vidéo d'ouverture de la page d'accueil (image fixe : même nom + -poster.webp)
 LOOKS = ["assets/img/look-zara-costume.webp", "assets/img/look-tommy-terrasse.webp", "assets/img/look-zara-chemise.webp",

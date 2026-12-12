@@ -1,0 +1,4 @@
+# L'ancien aperçu de TIMOTHÉE STORE renvoie vers le vrai domaine
+/timothee https://timotheestore.com/ 301
+/timothee/ https://timotheestore.com/ 301
+/timothee/* https://timotheestore.com/:splat 301
