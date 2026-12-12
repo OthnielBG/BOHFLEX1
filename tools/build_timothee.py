@@ -117,7 +117,7 @@ def ic(name, cls="i"):
 def page(fname, title, desc, body, active="", sheet=False):
     url = SITE + "/" + ("" if fname == "index.html" else fname.replace(".html", ""))
     robots = '<meta name="robots" content="noindex">\n' if PREVIEW or fname == "404.html" else ""
-    links = [("./#selection", "La sélection"), ("./#engagements", "Nos engagements"), ("./#questions", "Questions")]
+    links = [("./#selection", "La sélection"), ("./#avis", "Avis"), ("./#questions", "Questions")]
     html = f"""<!doctype html>
 <html lang="fr">
 <head>
@@ -133,7 +133,7 @@ def page(fname, title, desc, body, active="", sheet=False):
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body{' class="is-sheet"' if sheet else ''}>
@@ -158,7 +158,7 @@ def page(fname, title, desc, body, active="", sheet=False):
 <footer class="foot"><div class="wrap">
   <a class="logo" href="./">{BRAND}</a>
   <div class="foot__grid">
-    <p style="margin:0;max-width:26em;color:#B5B5B0">Sacoches pour homme, choisies une à une. Livraison à Abidjan et dans toute la Côte d'Ivoire, paiement à la réception.</p>
+    <p style="margin:0;max-width:26em">Sacoches pour homme, choisies une à une à Abidjan.</p>
     <div><h4>Boutique</h4>{"".join(f'<a href="{p["slug"]}">{p["name"]}</a>' for p in PRODUCTS)}</div>
     <div><h4>Aide</h4><a href="./#questions">Questions fréquentes</a><a href="mentions-legales">Mentions et conditions</a></div>
     <div><h4>Contact</h4><a href="#" data-wa="Bonjour TIMOTHÉE STORE">WhatsApp</a><a href="mailto:{EMAIL}">{EMAIL}</a><span style="display:block;padding:4px 0">Abidjan, Côte d'Ivoire</span></div>
@@ -185,12 +185,6 @@ def page(fname, title, desc, body, active="", sheet=False):
     (OUT / fname).write_text(html, encoding="utf-8")
 
 
-def promises():
-    items = [("Authentique", "Des sacoches de marque originales, livrées avec leur étiquette. Vous vérifiez avant de payer."),
-             ("Payé à la réception", "Espèces ou mobile money, au moment où vous avez la sacoche en main. Aucun acompte."),
-             ("Livré en 24 h", "Livraison offerte à Abidjan. Expédition dans tout le pays pour 1 000 FCFA.")]
-    return "".join(f'<div class="promise rv{" rv--d" + str(i) if i else ""}"><span>0{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></div>'
-                   for i, (t, d) in enumerate(items))
 
 
 def faq_html():
@@ -198,7 +192,7 @@ def faq_html():
 
 
 # ============================ Accueil ============================
-index_list = "".join(f"""<a href="{p['slug']}"><span class="index__n">{i + 1:02d}</span><img src="{p['img']}" alt="" loading="lazy" width="110" height="110"><span><b>{p['name']}</b><small>{p['line']}</small></span><span class="index__p">{fcfa(p['price'])}</span></a>""" for i, p in enumerate(BAGS))
+index_list = "".join(f"""<a href="{p['slug']}"><img src="{p['img']}" alt="" loading="lazy" width="110" height="110"><span><b>{p['name']}</b><small>{p['line']}</small></span><span class="index__p">{fcfa(p['price'])}</span></a>""" for i, p in enumerate(BAGS))
 addon_home = f"""<a class="addon-card rv" href="{ADDON['slug']}"><img src="{ADDON['img']}" alt="" loading="lazy" width="96" height="96">
 <span><small>Avec votre sacoche</small><b>{ADDON['name']}</b><span>{fcfa(ADDON['price'])}, ou {fcfa(ADDON['bundle'])} avec une sacoche</span></span></a>"""
 NAMES = {p["slug"]: p["name"] for p in PRODUCTS}
@@ -218,35 +212,31 @@ def reviews_html(items, title, wa_msg, photos=()):
     else:
         cards, head = "", '<p class="reviews__empty">Pas encore d\'avis publié ici. Vous avez acheté chez nous ? Dites-nous ce que vous en pensez.</p>'
     return f"""<section class="section" id="avis"><div class="wrap">
-<div class="section__head"><div><p class="kicker rv">Avis clients</p><h2 class="h2 rv">{title}</h2></div></div>
+<div class="section__head"><h2 class="h2 rv">{title}</h2></div>
 {head}<div class="reviews">{cards}</div>
 {f'<p class="reviews__ph-t">Photos envoyées par nos clients</p><div class="reviews__ph">' + "".join(f'<img src="{u}" alt="Photo client" loading="lazy" width="120" height="120">' for u in photos) + '</div>' if photos else ''}
 <p style="margin-top:24px"><a class="link" href="#" data-wa="{wa_msg}">Donner mon avis sur WhatsApp</a></p></div></section>"""
-looks = f"""<section class="section"><div class="wrap"><div class="section__head"><h2 class="h2 rv">Comment <b>elle se porte</b></h2></div>
+looks = f"""<section class="section"><div class="wrap"><div class="section__head"><h2 class="h2 rv">Comment elle se porte</h2></div>
 <div class="looks">{"".join(f'<figure class="rv"><img src="{src}" alt="Sacoche portée" loading="lazy"></figure>' for src in LOOKS)}</div></div></section>""" if LOOKS else ""
 
 home = f"""
 <section class="opening">
   <video autoplay muted loop playsinline poster="{HERO_VIDEO[:-4]}-poster.webp" src="{HERO_VIDEO}"></video>
   <div class="opening__cap"><div class="wrap">
-    <h1 class="opening__title">Sacoches homme<br><b>de marque</b></h1>
+    <h1 class="opening__title">Sacoches homme<br>de marque</h1>
     <p>Livrées à Abidjan en 24 h, payées à la réception</p>
     <a class="btn btn--light" href="#selection">Voir la sélection</a>
   </div></div>
 </section>
 <section class="section" id="selection"><div class="wrap">
-  <div class="section__head"><div><p class="kicker rv">La sélection</p><h2 class="h2 rv">Choisissez <b>la vôtre</b></h2></div></div>
+  <div class="section__head"><h2 class="h2 rv">Choisissez la vôtre</h2></div>
   <div class="index rv">{index_list}</div>
   {addon_home}
 </div></section>
 {looks}
-{reviews_html(REVIEWS, "Ce qu'en disent <b>nos clients</b>", wa_msg="Bonjour TIMOTHÉE STORE, je veux donner mon avis sur ma sacoche")}
-<section class="section section--stone" id="engagements"><div class="wrap">
-  <div class="section__head"><div><p class="kicker rv">Nos engagements</p><h2 class="h2 rv">Acheter <b>sans risque</b></h2></div></div>
-  <div class="promises">{promises()}</div>
-</div></section>
+{reviews_html(REVIEWS, "Ce qu'en disent nos clients", wa_msg="Bonjour TIMOTHÉE STORE, je veux donner mon avis sur ma sacoche")}
 <section class="section" id="questions"><div class="wrap" style="max-width:860px">
-  <p class="kicker rv">Questions</p><h2 class="h2 rv" style="margin-bottom:22px">Avant de <b>commander</b></h2>
+  <h2 class="h2 rv" style="margin-bottom:22px">Avant de commander</h2>
   <div class="faq rv">{faq_html()}</div>
   <p style="margin-top:30px"><a class="link" href="#" data-wa="Bonjour TIMOTHÉE STORE, j'ai une question">Poser une autre question sur WhatsApp</a></p>
 </div></section>
@@ -281,27 +271,25 @@ for p in PRODUCTS:
 
     sw = "".join(f'<button type="button" class="swatch{" is-on" if k == 0 else ""}" data-color="{lab}" aria-pressed="{"true" if k == 0 else "false"}"><i style="background:{hx}"></i>{lab}</button>'
                  for k, (lab, hx) in enumerate(p["colors"]))
-    more = "".join(f"""<a href="{o['slug']}"><span class="index__n">{BAGS.index(o) + 1:02d}</span><img src="{o['img']}" alt="" loading="lazy" width="110" height="110"><span><b>{o['name']}</b><small>{o['line']}</small></span><span class="index__p">{fcfa(o['price'])}</span></a>""" for o in others)
+    more = "".join(f"""<a href="{o['slug']}"><img src="{o['img']}" alt="" loading="lazy" width="110" height="110"><span><b>{o['name']}</b><small>{o['line']}</small></span><span class="index__p">{fcfa(o['price'])}</span></a>""" for o in others)
     body = f"""
 <div class="wrap"><div class="pdp" data-product="{p['slug']}">
   <div class="gal"><div class="gal__track">{gal}</div>{thumbs}</div>
   <div>
-    <p class="crumbs"><a href="./">Accueil</a> / <a href="./#selection">La sélection</a></p>
+    <p class="crumbs"><a href="./#selection">Toutes les sacoches</a></p>
     <h1 class="pdp__name">{p['name']}</h1>
     <div class="pdp__price">{fcfa(p['price'])}</div>{f'<p class="pdp__bundle">{fcfa(p["bundle"])} si vous le prenez avec une sacoche</p>' if p.get("bundle") else ''}{rating}
     <p class="pdp__tag">{p['pitch']}</p>
     <div class="opt"><div class="opt__lab"><span>Couleur</span><span data-color-label>{p['colors'][0][0]}</span></div><div class="swatches">{sw}</div></div>
     <div class="opt"><div class="opt__lab"><span>Quantité</span></div><div class="qty"><button type="button" data-step="-1" aria-label="Moins">−</button><output>1</output><button type="button" data-step="1" aria-label="Plus">+</button></div></div>
     {f"""<label class="addon"><input type="checkbox" data-addon="{ADDON['slug']}"><img src="{ADDON['img']}" alt="" width="56" height="56"><span><b>Ajouter le {ADDON['name'].lower().replace('lacoste', 'Lacoste')}</b><small>+{fcfa(ADDON['bundle'])} au lieu de {fcfa(ADDON['price'])}, dans le même colis</small></span></label>""" if is_bag else ''}
-    <div class="pdp__buy"><button class="btn btn--block" type="button" data-buy>Commander, payer à la réception</button><button class="btn btn--ghost btn--block" type="button" data-add>Ajouter au panier</button></div>
-    <div class="reassure"><div>{ic("truck")}Livré en 24 h à Abidjan, offert</div><div>{ic("cash")}Vous payez à la réception, sans acompte</div><div>{ic("swap")}Échange sous 7 jours en cas de défaut</div></div>
-    <div class="faq specs"><details open><summary>Détails</summary><p>{"<br>".join(p['details'])}</p></details>
-    <details><summary>Livraison et paiement</summary><p>Livraison en 24 h à Abidjan, offerte. Expédition dans toute la Côte d'Ivoire pour 1 000 FCFA. Paiement en espèces ou mobile money au moment de la livraison.</p></details>
-    <details><summary>Échange</summary><p>Vous regardez la sacoche avant de payer. Si elle présente un défaut ou si ce n'est pas le bon modèle, nous l'échangeons sans frais dans les 7 jours.</p></details></div>
+    <div class="pdp__buy"><button class="btn btn--block" type="button" data-buy>Commander</button><button class="btn btn--ghost btn--block" type="button" data-add>Ajouter au panier</button></div>
+    <div class="reassure"><div>{ic("truck")}Livraison offerte à Abidjan, en 24 h</div><div>{ic("cash")}Vous payez à la réception</div><div>{ic("swap")}Échange sous 7 jours en cas de défaut</div></div>
+    <div class="specs"><h2>Détails</h2><ul>{"".join(f"<li>{d}</li>" for d in p['details'])}</ul></div>
   </div>
 </div></div>
-{reviews_html(mine, f"Avis sur la <b>{p['name']}</b>", photos=REVIEW_PHOTOS.get(p["slug"], ()), wa_msg=f"Bonjour TIMOTHÉE STORE, je veux donner mon avis sur la sacoche {p['name']}")}
-<section class="section section--tight"><div class="wrap"><h2 class="h2" style="margin-bottom:18px">{'Vous aimerez <b>aussi</b>' if is_bag else 'Il va avec <b>ces sacoches</b>'}</h2>
+{reviews_html(mine, f"Avis sur la {p['name']}", photos=REVIEW_PHOTOS.get(p["slug"], ()), wa_msg=f"Bonjour TIMOTHÉE STORE, je veux donner mon avis sur la sacoche {p['name']}")}
+<section class="section section--tight"><div class="wrap"><h2 class="h2" style="margin-bottom:18px">{'Vous aimerez aussi' if is_bag else 'Il va avec ces sacoches'}</h2>
 <div class="index">{more}</div></div></section>
 <div class="buybar"><div><b>{p['name']}</b>{fcfa(p['price'])}</div><button class="btn" type="button" data-buy>Commander</button></div>
 """
@@ -317,12 +305,12 @@ city_options = ('<option value="">Choisir</option><optgroup label="Abidjan">'
 checkout = f"""
 <div class="wrap">
 <div id="checkout" class="checkout">
-  <aside class="summary"><p class="kicker summary__k">Votre commande</p><div id="sum-lines"></div>
+  <aside class="summary"><div id="sum-lines"></div>
     <button type="button" class="addon-row" id="addon-co" data-slug="{ADDON['slug']}" hidden><img src="{ADDON['img']}" alt="" width="36" height="36"><span>Ajouter le portefeuille Lacoste</span><b>+{fcfa(ADDON['bundle'])}</b></button>
     <div class="rows"><div class="rows__sub"><span>Sacoches</span><span id="sum-sub"></span></div><div><span>Livraison</span><span id="sum-ship"></span></div><div class="total"><span>Total à payer à la réception</span><span id="sum-total"></span></div></div>
   </aside>
   <div>
-    <h1 class="h2 checkout__t">Vos <b>coordonnées</b></h1>
+    <h1 class="h2 checkout__t">Vos coordonnées</h1>
     <form id="order-form" class="form" novalidate>
       <div class="field"><label for="f-name">Nom et prénom</label><input id="f-name" name="name" autocomplete="name" placeholder="Ex : Kouassi Jean-Marc"><div class="err">Indiquez votre nom</div></div>
       <div class="field"><label for="f-phone">Téléphone</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07 00 00 00 00"><div class="err">Numéro à 10 chiffres</div></div>
@@ -336,10 +324,10 @@ checkout = f"""
     </form>
   </div>
 </div>
-<div id="empty" class="done" hidden><h1 class="h2">Votre panier <b>est vide</b></h1><p class="muted">Choisissez une sacoche pour commencer.</p><a class="btn" href="./#selection">Voir la sélection</a></div>
+<div id="empty" class="done" hidden><h1 class="h2">Votre panier est vide</h1><p class="muted">Choisissez une sacoche pour commencer.</p><a class="btn" href="./#selection">Voir la sélection</a></div>
 <div id="done" class="done" hidden>
   {ic("check", "i")}
-  <h1 class="h2">Merci, c'est <b>commandé</b></h1>
+  <h1 class="h2">Merci, c'est commandé</h1>
   <div class="done__ref" id="done-ref"></div>
   <p>Un conseiller vous appelle très vite au <b id="done-phone"></b> pour confirmer l'adresse et l'heure de livraison. Vous payez à la réception.</p>
   <p style="margin-top:26px"><a class="btn btn--wa" id="done-wa" href="#" target="_blank" rel="noopener">Nous écrire sur WhatsApp</a></p>
@@ -352,7 +340,7 @@ page("commander.html", f"Commander | {BRAND}", "Finalisez votre commande, paieme
 # ============================ Mentions ============================
 legal = f"""
 <div class="wrap prose">
-  <h1 class="h2">Mentions et <b>conditions</b></h1>
+  <h1 class="h2">Mentions et conditions</h1>
   <h2>Éditeur</h2><p>{BRAND} est une marque de BOLOU and CO, Abidjan, Côte d'Ivoire. Contact : WhatsApp {{phone}}, ou {EMAIL}. Site hébergé par Cloudflare, Inc., 101 Townsend Street, San Francisco, États-Unis.</p>
   <h2>Commande et prix</h2><p>Les prix sont indiqués en FCFA, toutes taxes comprises. La commande est confirmée par téléphone par un conseiller. La livraison est offerte à Abidjan. L'expédition vers l'intérieur du pays coûte 1 000 FCFA.</p>
   <h2>Paiement</h2><p>Le paiement se fait à la réception, en espèces ou par mobile money. Aucun acompte n'est demandé.</p>
@@ -364,7 +352,7 @@ page("mentions-legales.html", f"Mentions et conditions | {BRAND}", "Mentions lé
      legal.replace("{phone}", '<a href="#" data-wa="Bonjour TIMOTHÉE STORE">nous écrire</a>'))
 
 page("404.html", f"Page introuvable | {BRAND}", "Cette page n'existe pas.", """
-<div class="wrap done"><h1 class="h2">Page <b>introuvable</b></h1><p class="muted">Le lien est peut-être incomplet.</p><a class="btn" href="./">Voir les sacoches</a></div>""")
+<div class="wrap done"><h1 class="h2">Page introuvable</h1><p class="muted">Le lien est peut-être incomplet.</p><a class="btn" href="./">Voir les sacoches</a></div>""")
 
 # ============================ Catalogue pour le panier ============================
 cat = [{"slug": p["slug"], "model": p["model"], "name": p["name"], "price": p["price"], "img": p["img"],
