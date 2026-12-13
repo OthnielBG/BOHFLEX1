@@ -15,8 +15,8 @@ EMAIL = "contact@timotheestore.com"
 PREVIEW = False                         # True : Google n'indexe pas encore le site
 BRAND = "TIMOTHÉE STORE"
 HERO_VIDEO = "assets/video/ouverture.mp4"  # vidéo d'ouverture de la page d'accueil (image fixe : même nom + -poster.webp)
-LOOKS = ["assets/img/look-zara-costume.webp", "assets/img/lacoste-porte-epaule.webp", "assets/img/look-zara-chemise.webp",
-         "assets/img/lacoste-porte-main.webp"]
+LOOKS = ["assets/img/look-zara-costume.webp", "assets/img/lacoste-porte-epaule.webp", "assets/img/ranger-porte.webp",
+         "assets/img/look-zara-chemise.webp", "assets/img/lacoste-porte-main.webp"]
 # Originaux (photos, vidéo) rangés dans brand/timothee/<modèle>/ pour plus tard
 
 # Chaque modèle. « model » doit être EXACTEMENT le nom du produit dans l'application (Stock).
@@ -38,6 +38,7 @@ PRODUCTS = [
      "details": ["Motif monogramme gris", "Deux boucles sur le devant", "Petite pochette ronde assortie", "Produit Lacoste authentique"]},
     {"slug": "sacoche-ranger", "model": "Sacoche Ranger (antivol)", "name": "Ranger", "line": "Antivol, cadenas à code",
      "price": 12500, "img": "assets/img/ranger.webp", "colors": [("Noir", "#141414")],
+     "photos": ["assets/img/ranger-porte.webp"],
      "pitch": "Faite pour circuler en ville l'esprit tranquille. Elle se porte en travers du dos et se ferme avec un cadenas à code.",
      "details": ["Fermeture par cadenas à code", "Se porte en travers du dos ou sur la poitrine", "Sangle réglable"]},
     {"slug": "sacoche-milan", "model": "Sacoche Milan", "name": "Milan", "line": "Banane noire épurée",

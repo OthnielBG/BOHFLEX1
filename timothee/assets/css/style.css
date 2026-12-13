@@ -154,10 +154,11 @@ button { cursor: pointer; }
 
 
 /* Photos portées */
-.looks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.looks figure { margin: 0; background: var(--stone); aspect-ratio: 3 / 4; overflow: hidden; }
-.looks img { width: 100%; height: 100%; object-fit: cover; }
-@media (min-width: 860px) { .looks { grid-template-columns: repeat(4, 1fr); } }
+.looks { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(var(--gut) * -1); padding: 0 var(--gut); scroll-padding: 0 var(--gut); }
+.looks::-webkit-scrollbar { display: none; }
+.looks figure { flex: 0 0 72%; margin: 0; background: var(--stone); aspect-ratio: 3 / 4; overflow: hidden; scroll-snap-align: start; }
+.looks img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+@media (min-width: 860px) { .looks { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; padding: 0; overflow: visible; } }
 
 /* FAQ */
 .faq details { border-bottom: 1px solid var(--line); }
