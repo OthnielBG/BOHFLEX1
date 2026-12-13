@@ -15,8 +15,8 @@ EMAIL = "contact@timotheestore.com"
 PREVIEW = False                         # True : Google n'indexe pas encore le site
 BRAND = "TIMOTHÉE STORE"
 HERO_VIDEO = "assets/video/ouverture.mp4"  # vidéo d'ouverture de la page d'accueil (image fixe : même nom + -poster.webp)
-LOOKS = ["assets/img/look-zara-costume.webp", "assets/img/look-tommy-terrasse.webp", "assets/img/look-zara-chemise.webp",
-         "assets/img/look-tommy-pouce.webp"]
+LOOKS = ["assets/img/look-zara-costume.webp", "assets/img/lacoste-porte-epaule.webp", "assets/img/look-zara-chemise.webp",
+         "assets/img/lacoste-porte-main.webp"]
 # Originaux (photos, vidéo) rangés dans brand/timothee/<modèle>/ pour plus tard
 
 # Chaque modèle. « model » doit être EXACTEMENT le nom du produit dans l'application (Stock).
