@@ -16,6 +16,21 @@ window.TS_CATALOGUE = [
   ]
  },
  {
+  "slug": "sacoche-tommy-hilfiger-cuir",
+  "model": "Sacoche Tommy Hilfiger Cuir",
+  "name": "Tommy Hilfiger Cuir",
+  "price": 15000,
+  "img": "assets/img/tommy-cuir.webp",
+  "kind": "sacoche",
+  "bundle": null,
+  "colors": [
+   {
+    "label": "Noir",
+    "hex": "#141414"
+   }
+  ]
+ },
+ {
   "slug": "sacoche-zara",
   "model": "Sacoche Zara",
   "name": "Zara",

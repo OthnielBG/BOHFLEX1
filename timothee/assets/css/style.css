@@ -158,7 +158,7 @@ button { cursor: pointer; }
 .looks::-webkit-scrollbar { display: none; }
 .looks figure { flex: 0 0 72%; margin: 0; background: var(--stone); aspect-ratio: 3 / 4; overflow: hidden; scroll-snap-align: start; }
 .looks img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-@media (min-width: 860px) { .looks { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; padding: 0; overflow: visible; } }
+@media (min-width: 860px) { .looks { display: grid; grid-template-columns: repeat(6, 1fr); margin: 0; padding: 0; overflow: visible; } }
 
 /* FAQ */
 .faq details { border-bottom: 1px solid var(--line); }

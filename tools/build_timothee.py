@@ -15,8 +15,8 @@ EMAIL = "contact@timotheestore.com"
 PREVIEW = False                         # True : Google n'indexe pas encore le site
 BRAND = "TIMOTHÉE STORE"
 HERO_VIDEO = "assets/video/ouverture.mp4"  # vidéo d'ouverture de la page d'accueil (image fixe : même nom + -poster.webp)
-LOOKS = ["assets/img/look-zara-costume.webp", "assets/img/lacoste-porte-epaule.webp", "assets/img/ranger-porte.webp",
-         "assets/img/look-zara-chemise.webp", "assets/img/lacoste-porte-main.webp"]
+LOOKS = ["assets/img/look-zara-costume.webp", "assets/img/lacoste-porte-epaule.webp", "assets/img/tommy-cuir-porte.webp",
+         "assets/img/ranger-porte.webp", "assets/img/look-zara-chemise.webp", "assets/img/lacoste-porte-main.webp"]
 # Originaux (photos, vidéo) rangés dans brand/timothee/<modèle>/ pour plus tard
 
 # Chaque modèle. « model » doit être EXACTEMENT le nom du produit dans l'application (Stock).
@@ -26,6 +26,11 @@ PRODUCTS = [
      "photos": ["assets/video/tommy.mp4", "assets/img/tommy-face.webp", "assets/img/tommy-coffret.webp", "assets/img/tommy-sac-shopping.webp", "assets/img/tommy-etiquette.webp"],
      "pitch": "Le classique qui ne se démode pas. Une toile marine sobre, deux bandes noires et le logo brodé, pour aller du bureau au week-end sans changer de sac.",
      "details": ["Toile marine et bandes noires", "Bandoulière réglable", "Format compact : téléphone, portefeuille, clés, chargeur", "Produit Tommy Hilfiger authentique, livré avec son étiquette"]},
+    {"slug": "sacoche-tommy-hilfiger-cuir", "model": "Sacoche Tommy Hilfiger Cuir", "name": "Tommy Hilfiger Cuir", "line": "Cuir noir grainé, format vertical",
+     "price": 15000, "img": "assets/img/tommy-cuir.webp", "colors": [("Noir", "#141414")],
+     "photos": ["assets/img/tommy-cuir-porte.webp"],
+     "pitch": "Un format vertical et compact en cuir noir grainé, le monogramme embossé en haut et les bandes Tommy en bas. Elle tient près du corps et va aussi bien avec une chemise qu'avec une veste.",
+     "details": ["Cuir noir grainé", "Monogramme Tommy Hilfiger embossé sur le haut", "Bandes marine, blanc et rouge en bas", "Bandoulière réglable", "Format vertical : téléphone, portefeuille, clés, papiers", "Produit Tommy Hilfiger authentique, livré avec son étiquette"]},
     {"slug": "sacoche-zara", "model": "Sacoche Zara", "name": "Zara", "line": "Rabat noir lisse",
      "price": 15000, "img": "assets/img/zara.webp", "colors": [("Noir", "#141414")],
      "photos": ["assets/video/zara.mp4", "assets/img/zara-face.webp", "assets/img/zara-porte-chemise.webp", "assets/img/zara-sac-shopping.webp", "assets/img/zara-interieur.webp"],

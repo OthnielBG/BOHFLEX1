@@ -1,4 +1,4 @@
-# Sacoche Tommy Hilfiger
+# Sacoche Tommy Hilfiger Cuir
 
-tommy-cuir-noir-capcut.jpg : image reçue en décembre 2026, NON publiée.
-Elle montre un autre modèle (cuir noir, format vertical) que la Tommy vendue (toile marine), et porte le filigrane CapCut AI.
+tommy-cuir-noir-capcut.jpg : image reçue (filigrane CapCut AI).
+tommy-cuir-noir.png : même image, filigrane effacé. Sur le site : tommy-cuir.webp (gros plan carré) et tommy-cuir-porte.webp (en pied).
