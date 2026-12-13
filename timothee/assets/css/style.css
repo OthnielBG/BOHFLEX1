@@ -358,3 +358,19 @@ button { cursor: pointer; }
 .addon-row[hidden] { display: none; }
 .addon-row img { width: 36px; height: 36px; object-fit: cover; }
 .addon-row b { font-weight: 600; white-space: nowrap; }
+
+/* Atouts (bandeau de réassurance) */
+.atouts { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 18px; }
+.atout { text-align: center; }
+.atout .i { width: 28px; height: 28px; margin: 0 auto 12px; }
+.atout h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; }
+.atout p { margin: 0; font-size: 14px; line-height: 1.45; }
+.atout a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+@media (min-width: 860px) { .atouts { grid-template-columns: repeat(4, 1fr); gap: 34px; } .atout p { max-width: 24em; margin: 0 auto; } }
+
+/* Emballage d'origine */
+.pack { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pack figure { margin: 0; background: var(--stone); overflow: hidden; aspect-ratio: 4 / 5; }
+.pack figure:first-child { grid-column: span 2; aspect-ratio: 16 / 9; }
+.pack img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 860px) { .pack { grid-template-columns: 2fr 1fr 1fr; } .pack figure { aspect-ratio: auto; height: 420px; } .pack figure:first-child { grid-column: auto; aspect-ratio: auto; } }

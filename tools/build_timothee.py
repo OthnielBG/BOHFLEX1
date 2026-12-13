@@ -106,6 +106,8 @@ ICONS = """<svg width="0" height="0" style="position:absolute" aria-hidden="true
 <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></symbol>
 <symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1"/><circle cx="12" cy="12" r="2.5"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M5 9h14v11H5zM4 6h16v3H4zM12 6v14"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 5h14v10H10l-4 4v-4H5z"/></symbol>
 <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 9h14l-3-3M20 15H6l3 3"/></symbol>
 </svg>"""
 
@@ -187,6 +189,17 @@ def page(fname, title, desc, body, active="", sheet=False):
 
 
 
+# Atouts affichés en bandeau (accueil) : icône, titre, texte
+ATOUTS = [("truck", "Livraison offerte", "En 24 h à Abidjan. 1 000 FCFA pour le reste du pays."),
+          ("box", "Emballage d'origine", "Les sacoches de marque arrivent avec leur étiquette, dans le sac de la marque."),
+          ("chat", "Service client", 'Sur <a href="#" data-wa="Bonjour TIMOTHÉE STORE, j\'ai une question">WhatsApp</a> ou <a href="mailto:{EMAIL}">par e-mail</a>, on vous répond vite.'),
+          ("cash", "Payé à la réception", "En espèces ou mobile money, une fois la sacoche en main.")]
+
+
+def atouts_html():
+    return '<div class="atouts">' + "".join(f'<div class="atout rv">{ic(i)}<h3>{t}</h3><p>{d.replace("{EMAIL}", EMAIL)}</p></div>' for i, t, d in ATOUTS) + "</div>"
+
+
 def faq_html():
     return "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQ)
 
@@ -233,7 +246,13 @@ home = f"""
   <div class="index rv">{index_list}</div>
   {addon_home}
 </div></section>
+<section class="section section--stone section--tight"><div class="wrap">{atouts_html()}</div></section>
 {looks}
+<section class="section"><div class="wrap"><div class="section__head"><h2 class="h2 rv">Comme en boutique</h2></div>
+<p class="lead rv" style="margin:-18px 0 26px">Votre sacoche arrive dans le sac de la marque, avec son étiquette. Vous l'ouvrez devant le livreur et vous payez seulement si elle vous plaît.</p>
+<div class="pack"><figure class="rv"><img src="assets/img/emballage-livraison.webp" alt="Un livreur remet une commande dans un sac Zara" loading="lazy" width="1200" height="687"></figure>
+<figure class="rv"><img src="assets/img/emballage-tommy.webp" alt="Sac Tommy Hilfiger d'origine" loading="lazy" width="800" height="978"></figure>
+<figure class="rv"><img src="assets/img/emballage-zara.webp" alt="Sac Zara d'origine" loading="lazy" width="330" height="400"></figure></div></div></section>
 {reviews_html(REVIEWS, "Ce qu'en disent nos clients", wa_msg="Bonjour TIMOTHÉE STORE, je veux donner mon avis sur ma sacoche")}
 <section class="section" id="questions"><div class="wrap" style="max-width:860px">
   <h2 class="h2 rv" style="margin-bottom:22px">Avant de commander</h2>
@@ -284,7 +303,7 @@ for p in PRODUCTS:
     <div class="opt"><div class="opt__lab"><span>Quantité</span></div><div class="qty"><button type="button" data-step="-1" aria-label="Moins">−</button><output>1</output><button type="button" data-step="1" aria-label="Plus">+</button></div></div>
     {f"""<label class="addon"><input type="checkbox" data-addon="{ADDON['slug']}"><img src="{ADDON['img']}" alt="" width="56" height="56"><span><b>Ajouter le {ADDON['name'].lower().replace('lacoste', 'Lacoste')}</b><small>+{fcfa(ADDON['bundle'])} au lieu de {fcfa(ADDON['price'])}, dans le même colis</small></span></label>""" if is_bag else ''}
     <div class="pdp__buy"><button class="btn btn--block" type="button" data-buy>Commander</button><button class="btn btn--ghost btn--block" type="button" data-add>Ajouter au panier</button></div>
-    <div class="reassure"><div>{ic("truck")}Livraison offerte à Abidjan, en 24 h</div><div>{ic("cash")}Vous payez à la réception</div><div>{ic("swap")}Échange sous 7 jours en cas de défaut</div></div>
+    <div class="reassure"><div>{ic("truck")}Livraison offerte à Abidjan, en 24 h</div><div>{ic("box")}Dans son emballage d'origine</div><div>{ic("cash")}Vous payez à la réception</div><div>{ic("swap")}Échange sous 7 jours en cas de défaut</div></div>
     <div class="specs"><h2>Détails</h2><ul>{"".join(f"<li>{d}</li>" for d in p['details'])}</ul></div>
   </div>
 </div></div>
