@@ -156,9 +156,8 @@ button { cursor: pointer; }
 /* Photos portées */
 .looks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .looks figure { margin: 0; background: var(--stone); aspect-ratio: 3 / 4; overflow: hidden; }
-.looks figure:first-child { grid-column: span 2; aspect-ratio: 4 / 3; }
 .looks img { width: 100%; height: 100%; object-fit: cover; }
-@media (min-width: 860px) { .looks { grid-template-columns: 2fr 1fr 1fr; } .looks figure:first-child { grid-column: auto; grid-row: span 2; aspect-ratio: auto; } }
+@media (min-width: 860px) { .looks { grid-template-columns: repeat(4, 1fr); } }
 
 /* FAQ */
 .faq details { border-bottom: 1px solid var(--line); }
@@ -369,8 +368,8 @@ button { cursor: pointer; }
 @media (min-width: 860px) { .atouts { grid-template-columns: repeat(4, 1fr); gap: 34px; } .atout p { max-width: 24em; margin: 0 auto; } }
 
 /* Emballage d'origine */
-.pack { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.pack figure { margin: 0; background: var(--stone); overflow: hidden; aspect-ratio: 4 / 5; }
-.pack figure:first-child { grid-column: span 2; aspect-ratio: 16 / 9; }
+.pack { display: grid; gap: 10px; }
+.pack figure { margin: 0; background: var(--stone); overflow: hidden; aspect-ratio: 16 / 9; }
+.pack figure + figure { aspect-ratio: 4 / 5; }
 .pack img { width: 100%; height: 100%; object-fit: cover; }
-@media (min-width: 860px) { .pack { grid-template-columns: 2fr 1fr 1fr; } .pack figure { aspect-ratio: auto; height: 420px; } .pack figure:first-child { grid-column: auto; aspect-ratio: auto; } }
+@media (min-width: 860px) { .pack { grid-template-columns: 2fr 1fr; } .pack figure, .pack figure + figure { aspect-ratio: auto; height: 460px; } }

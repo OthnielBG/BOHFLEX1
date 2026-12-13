@@ -16,7 +16,7 @@ PREVIEW = False                         # True : Google n'indexe pas encore le s
 BRAND = "TIMOTHÉE STORE"
 HERO_VIDEO = "assets/video/ouverture.mp4"  # vidéo d'ouverture de la page d'accueil (image fixe : même nom + -poster.webp)
 LOOKS = ["assets/img/look-zara-costume.webp", "assets/img/look-tommy-terrasse.webp", "assets/img/look-zara-chemise.webp",
-         "assets/img/look-tommy-pouce.webp", "assets/img/look-tommy-boutique.webp"]
+         "assets/img/look-tommy-pouce.webp"]
 # Originaux (photos, vidéo) rangés dans brand/timothee/<modèle>/ pour plus tard
 
 # Chaque modèle. « model » doit être EXACTEMENT le nom du produit dans l'application (Stock).
@@ -251,8 +251,7 @@ home = f"""
 <section class="section"><div class="wrap"><div class="section__head"><h2 class="h2 rv">Comme en boutique</h2></div>
 <p class="lead rv" style="margin:-18px 0 26px">Votre sacoche arrive dans le sac de la marque, avec son étiquette. Vous l'ouvrez devant le livreur et vous payez seulement si elle vous plaît.</p>
 <div class="pack"><figure class="rv"><img src="assets/img/emballage-livraison.webp" alt="Un livreur remet une commande dans un sac Zara" loading="lazy" width="1200" height="687"></figure>
-<figure class="rv"><img src="assets/img/emballage-tommy.webp" alt="Sac Tommy Hilfiger d'origine" loading="lazy" width="800" height="978"></figure>
-<figure class="rv"><img src="assets/img/emballage-zara.webp" alt="Sac Zara d'origine" loading="lazy" width="330" height="400"></figure></div></div></section>
+<figure class="rv"><img src="assets/img/look-tommy-boutique.webp" alt="Sacoche Tommy Hilfiger avec son sac et son papier de soie d'origine" loading="lazy"></figure></div></div></section>
 {reviews_html(REVIEWS, "Ce qu'en disent nos clients", wa_msg="Bonjour TIMOTHÉE STORE, je veux donner mon avis sur ma sacoche")}
 <section class="section" id="questions"><div class="wrap" style="max-width:860px">
   <h2 class="h2 rv" style="margin-bottom:22px">Avant de commander</h2>
