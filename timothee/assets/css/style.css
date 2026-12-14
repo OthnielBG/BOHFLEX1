@@ -154,11 +154,12 @@ button { cursor: pointer; }
 
 
 /* Photos portées */
-.looks { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(var(--gut) * -1); padding: 0 var(--gut); scroll-padding: 0 var(--gut); }
-.looks::-webkit-scrollbar { display: none; }
-.looks figure { flex: 0 0 72%; margin: 0; background: var(--stone); aspect-ratio: 3 / 4; overflow: hidden; scroll-snap-align: start; }
-.looks img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-@media (min-width: 860px) { .looks { display: grid; grid-template-columns: repeat(6, 1fr); margin: 0; padding: 0; overflow: visible; } }
+.looks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.looks > * { margin: 0; display: block; position: relative; background: var(--stone); aspect-ratio: 3 / 4; overflow: hidden; text-decoration: none; }
+.looks img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform .6s var(--ease); }
+.looks a span { position: absolute; left: 10px; bottom: 10px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 600; padding: 4px 8px; }
+@media (hover: hover) { .looks a:hover img { transform: scale(1.03); } }
+@media (min-width: 860px) { .looks { grid-template-columns: repeat(4, 1fr); } }
 
 /* FAQ */
 .faq details { border-bottom: 1px solid var(--line); }

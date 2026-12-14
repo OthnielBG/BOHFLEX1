@@ -15,8 +15,10 @@ EMAIL = "contact@timotheestore.com"
 PREVIEW = False                         # True : Google n'indexe pas encore le site
 BRAND = "TIMOTHÉE STORE"
 HERO_VIDEO = "assets/video/ouverture.mp4"  # vidéo d'ouverture de la page d'accueil (image fixe : même nom + -poster.webp)
-LOOKS = ["assets/img/look-zara-costume.webp", "assets/img/lacoste-porte-epaule.webp", "assets/img/tommy-cuir-porte.webp",
-         "assets/img/ranger-porte.webp", "assets/img/look-zara-chemise.webp", "assets/img/lacoste-porte-main.webp"]
+# Accueil, « Comment elle se porte » : 4 photos principales (2 au-dessus, 2 en dessous sur mobile), chacune mène à sa fiche.
+# Les autres photos portées vont dans « looks » de chaque produit (section sur sa fiche).
+LOOKS = [("assets/img/look-zara-costume.webp", "sacoche-zara"), ("assets/img/lacoste-porte-epaule.webp", "sacoche-lacoste"),
+         ("assets/img/tommy-cuir-porte.webp", "sacoche-tommy-hilfiger-cuir"), ("assets/img/ranger-porte.webp", "sacoche-ranger")]
 # Originaux (photos, vidéo) rangés dans brand/timothee/<modèle>/ pour plus tard
 
 # Chaque modèle. « model » doit être EXACTEMENT le nom du produit dans l'application (Stock).
@@ -28,22 +30,24 @@ PRODUCTS = [
      "details": ["Toile marine et bandes noires", "Bandoulière réglable", "Format compact : téléphone, portefeuille, clés, chargeur", "Produit Tommy Hilfiger authentique, livré avec son étiquette"]},
     {"slug": "sacoche-tommy-hilfiger-cuir", "model": "Sacoche Tommy Hilfiger Cuir", "name": "Tommy Hilfiger Cuir", "line": "Cuir noir grainé, format vertical",
      "price": 15000, "img": "assets/img/tommy-cuir.webp", "colors": [("Noir", "#141414")],
-     "photos": ["assets/img/tommy-cuir-porte.webp"],
+     "looks": ["assets/img/tommy-cuir-porte.webp"],
      "pitch": "Un format vertical et compact en cuir noir grainé, le monogramme embossé en haut et les bandes Tommy en bas. Elle tient près du corps et va aussi bien avec une chemise qu'avec une veste.",
      "details": ["Cuir noir grainé", "Monogramme Tommy Hilfiger embossé sur le haut", "Bandes marine, blanc et rouge en bas", "Bandoulière réglable", "Format vertical : téléphone, portefeuille, clés, papiers", "Produit Tommy Hilfiger authentique, livré avec son étiquette"]},
     {"slug": "sacoche-zara", "model": "Sacoche Zara", "name": "Zara", "line": "Rabat noir lisse",
      "price": 15000, "img": "assets/img/zara.webp", "colors": [("Noir", "#141414")],
-     "photos": ["assets/video/zara.mp4", "assets/img/zara-face.webp", "assets/img/zara-porte-chemise.webp", "assets/img/zara-sac-shopping.webp", "assets/img/zara-interieur.webp"],
+     "photos": ["assets/video/zara.mp4", "assets/img/zara-face.webp", "assets/img/zara-sac-shopping.webp", "assets/img/zara-interieur.webp"],
+     "looks": ["assets/img/look-zara-costume.webp", "assets/img/look-zara-chemise.webp"],
      "pitch": "Une ligne nette, un rabat lisse et rien de plus. Elle se porte avec un costume comme avec un t-shirt.",
      "details": ["Rabat noir à l'aspect cuir lisse", "Large bandoulière réglable", "Se porte à l'épaule ou en travers", "Produit Zara authentique"]},
     {"slug": "sacoche-lacoste", "model": "Sacoche Lacoste", "name": "Lacoste", "line": "Monogramme gris, pochette assortie",
      "price": 15000, "img": "assets/img/lacoste-trois-quarts.webp", "colors": [("Gris", "#6E6E6E")],
-     "photos": ["assets/img/lacoste-porte-epaule.webp", "assets/img/lacoste-dos.webp", "assets/img/lacoste.webp", "assets/img/lacoste-porte-main.webp", "assets/img/lacoste-interieur.webp"],
+     "photos": ["assets/img/lacoste-dos.webp", "assets/img/lacoste.webp", "assets/img/lacoste-interieur.webp"],
+     "looks": ["assets/img/lacoste-porte-epaule.webp", "assets/img/lacoste-porte-main.webp"],
      "pitch": "Le monogramme gris se remarque sans crier. Deux boucles sur le devant et une petite pochette ronde assortie pour les écouteurs ou la monnaie.",
      "details": ["Motif monogramme gris", "Deux boucles sur le devant", "Petite pochette ronde assortie", "Produit Lacoste authentique"]},
     {"slug": "sacoche-ranger", "model": "Sacoche Ranger (antivol)", "name": "Ranger", "line": "Antivol, cadenas à code",
      "price": 12500, "img": "assets/img/ranger.webp", "colors": [("Noir", "#141414")],
-     "photos": ["assets/img/ranger-porte.webp"],
+     "looks": ["assets/img/ranger-porte.webp"],
      "pitch": "Faite pour circuler en ville l'esprit tranquille. Elle se porte en travers du dos et se ferme avec un cadenas à code.",
      "details": ["Fermeture par cadenas à code", "Se porte en travers du dos ou sur la poitrine", "Sangle réglable"]},
     {"slug": "sacoche-milan", "model": "Sacoche Milan", "name": "Milan", "line": "Banane noire épurée",
@@ -239,7 +243,7 @@ def reviews_html(items, title, wa_msg, photos=()):
 {f'<p class="reviews__ph-t">Photos envoyées par nos clients</p><div class="reviews__ph">' + "".join(f'<img src="{u}" alt="Photo client" loading="lazy" width="120" height="120">' for u in photos) + '</div>' if photos else ''}
 <p style="margin-top:24px"><a class="link" href="#" data-wa="{wa_msg}">Donner mon avis sur WhatsApp</a></p></div></section>"""
 looks = f"""<section class="section"><div class="wrap"><div class="section__head"><h2 class="h2 rv">Comment elle se porte</h2></div>
-<div class="looks">{"".join(f'<figure class="rv"><img src="{src}" alt="Sacoche portée" loading="lazy"></figure>' for src in LOOKS)}</div></div></section>""" if LOOKS else ""
+<div class="looks">{"".join(f'<a class="rv" href="{slug}"><img src="{src}" alt="Sacoche {NAMES[slug]} portée" loading="lazy"><span>{NAMES[slug]}</span></a>' for src, slug in LOOKS)}</div></div></section>""" if LOOKS else ""
 
 home = f"""
 <section class="opening">
@@ -315,6 +319,8 @@ for p in PRODUCTS:
     <div class="specs"><h2>Détails</h2><ul>{"".join(f"<li>{d}</li>" for d in p['details'])}</ul></div>
   </div>
 </div></div>
+{f"""<section class="section section--tight"><div class="wrap"><h2 class="h2" style="margin-bottom:22px">Comment elle se porte</h2>
+<div class="looks looks--pdp">{"".join(f'<figure><img src="{u}" alt="{full} portée" loading="lazy"></figure>' for u in p["looks"])}</div></div></section>""" if p.get("looks") else ""}
 {reviews_html(mine, f"Avis sur la {p['name']}", photos=REVIEW_PHOTOS.get(p["slug"], ()), wa_msg=f"Bonjour TIMOTHÉE STORE, je veux donner mon avis sur la sacoche {p['name']}")}
 <section class="section section--tight"><div class="wrap"><h2 class="h2" style="margin-bottom:18px">{'Vous aimerez aussi' if is_bag else 'Il va avec ces sacoches'}</h2>
 <div class="index">{more}</div></div></section>
