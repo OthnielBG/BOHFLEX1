@@ -150,6 +150,41 @@
     }, { rootMargin: "200px 0px", threshold: 0.1 }).observe(v);
   }
 
+  /* ---------- Stock : la gestion indique ce qui est épuisé (jamais les quantités) ---------- */
+  function apiBase() { return String(CFG.supabaseUrl || "").trim().replace(/\/(rest|auth)\/v1\/?$/, "").replace(/\/+$/, ""); }
+  function apiHeaders() { return { "Content-Type": "application/json", apikey: CFG.supabaseAnonKey, Authorization: "Bearer " + CFG.supabaseAnonKey }; }
+  // Renvoie { "41/42 noir": true, ... } ou null si la gestion ne répond pas (on vend alors comme avant)
+  function loadStock() {
+    if (!CFG.supabaseUrl || !CFG.supabaseAnonKey || !window.fetch) return Promise.resolve(null);
+    return fetch(apiBase() + "/rest/v1/rpc/site_stock", { method: "POST", headers: apiHeaders(), body: JSON.stringify({ p_univers: CFG.univers || "bienetre" }) })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (list) {
+        if (!Array.isArray(list)) return null;
+        var out = {};
+        list.forEach(function (x) { if (x && x.label) out[String(x.label).toLowerCase()] = true; });
+        return out;
+      }).catch(function () { return null; });
+  }
+  function isOut(out, size, color) { return !!out && !!out[(size + " " + color).toLowerCase()]; }
+  function sizeOut(out, size) { return (CFG.colors || []).every(function (c) { return isOut(out, size, c); }); }
+  function allOut(out) { return !!out && (CFG.sizes || []).length > 0 && (CFG.sizes || []).every(function (s) { return sizeOut(out, s); }); }
+  var NOTIFY_MSG = "Bonjour BOHFLEX, prévenez-moi quand les semelles seront de nouveau disponibles";
+  // Tout est épuisé : les boutons « Commander » deviennent « Me prévenir sur WhatsApp »
+  function initStockButtons() {
+    if (document.getElementById("order-form")) return;
+    var links = $$('a[href^="commander.html"]');
+    if (!links.length) return;
+    loadStock().then(function (out) {
+      if (!allOut(out)) return;
+      links.forEach(function (a) {
+        a.dataset.soldout = "1";
+        a.href = waLink(NOTIFY_MSG); a.target = "_blank"; a.rel = "noopener";
+        if (a.classList.contains("header__cta")) a.textContent = "Me prévenir";
+        else if (a.classList.contains("btn")) a.textContent = "Rupture de stock, me prévenir sur WhatsApp";
+      });
+    });
+  }
+
   /* ---------- Sélecteur d'offre (page produit) ---------- */
   function initProductPicker() {
     var picker = $("#product-picker");
@@ -161,7 +196,7 @@
       var id = checked ? checked.value : CFG.defaultOffer;
       var qs = new URLSearchParams(window.location.search);
       qs.set("offre", id);
-      links.forEach(function (a) { a.href = "commander.html?" + qs.toString(); });
+      links.forEach(function (a) { if (!a.dataset.soldout) a.href = "commander.html?" + qs.toString(); });
     }
     picker.addEventListener("change", update);
     update();
@@ -203,13 +238,52 @@
           opts(colors) + "</select></div>";
         sizesBox.appendChild(row);
       }
-      // La paire suivante reprend la même pointure (modifiable)
+      // La paire suivante reprend la même pointure (modifiable), si elle n'est pas épuisée
       $$("select[name=pointure]", sizesBox).forEach(function (sel, idx, all) {
         sel.addEventListener("change", function () {
-          all.forEach(function (o, k) { if (k > idx && !o.value) o.value = sel.value; });
+          all.forEach(function (o, k) {
+            if (k > idx && !o.value) {
+              var opt = $$("option", o).filter(function (x) { return x.value === sel.value && !x.disabled; })[0];
+              if (opt) o.value = sel.value;
+            }
+          });
+          applyStock();
         });
       });
+      applyStock();
     }
+
+    // Grise les pointures et coloris épuisés ; choisit un coloris disponible si besoin
+    var OUT = null;
+    function applyStock() {
+      if (!OUT) return;
+      $$(".pair", sizesBox).forEach(function (row) {
+        var size = $("select[name=pointure]", row), color = $("select[name=coloris]", row);
+        $$("option", size).forEach(function (o) {
+          if (!o.value) return;
+          var off = sizeOut(OUT, o.value);
+          o.disabled = off;
+          o.textContent = o.value + (off ? " (épuisé)" : "");
+        });
+        if (size.value && size.options[size.selectedIndex].disabled) size.value = "";
+        $$("option", color).forEach(function (o) {
+          var off = !!size.value && isOut(OUT, size.value, o.value);
+          o.disabled = off;
+          o.textContent = o.value + (off ? " (épuisé)" : "");
+        });
+        var cur = color.options[color.selectedIndex];
+        if (cur && cur.disabled) {
+          var first = $$("option", color).filter(function (o) { return !o.disabled; })[0];
+          if (first) color.value = first.value;
+        }
+      });
+      var soldOut = allOut(OUT), box = $("#stock-out");
+      if (box) box.hidden = !soldOut;
+      $$("button[type=submit]", form).forEach(function (b) { b.disabled = soldOut; b.hidden = soldOut; });
+    }
+    function refreshStock() { return loadStock().then(function (out) { OUT = out; applyStock(); }); }
+    var notify = $("#stock-out-wa");
+    if (notify) notify.href = waLink(NOTIFY_MSG);
 
     // Commune : liste déroulante ; « Autre ville… » affiche un champ libre
     var commune = form.elements.commune, other = $("#field-other");
@@ -253,6 +327,7 @@
     }
 
     renderSizes();
+    refreshStock();
     track("InitiateCheckout", { content_ids: [PRODUCT_ID], content_type: "product", num_items: offer.pairs, currency: "XOF", value: offer.price });
 
     function normalizePhone(v) {
@@ -355,6 +430,7 @@
       });
       $("#order-wa").href = waLink(waMessage(o));
       $("#order-error").hidden = true;
+      $("#order-stockout").hidden = true;
       modal.classList.add("is-open");
       document.body.style.overflow = "hidden";
       $("#order-confirm").focus();
@@ -372,11 +448,12 @@
       var p = Object.assign({}, o, { sizes: o.sizes.join(", "), color: pairsText(o), univers: CFG.univers || "bienetre" });
       delete p.colors;
       var timeout = new Promise(function (resolve) { setTimeout(function () { resolve(false); }, 20000); });
-      var send = fetch(CFG.supabaseUrl.trim().replace(/\/(rest|auth)\/v1\/?$/, "").replace(/\/+$/, "") + "/rest/v1/rpc/site_order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", apikey: CFG.supabaseAnonKey, Authorization: "Bearer " + CFG.supabaseAnonKey },
-        body: JSON.stringify({ p: p })
-      }).then(function (r) { return r.ok; }).catch(function () { return false; });
+      var send = fetch(apiBase() + "/rest/v1/rpc/site_order", {
+        method: "POST", headers: apiHeaders(), body: JSON.stringify({ p: p })
+      }).then(function (r) {
+        if (r.ok) return true;
+        return r.text().then(function (t) { return /Rupture/i.test(t) ? "rupture" : false; }, function () { return false; });
+      }).catch(function () { return false; });
       return Promise.race([send, timeout]);
     }
 
@@ -408,9 +485,15 @@
       confirmBtn.disabled = true;
       confirmBtn.textContent = "Envoi de votre commande…";
       $("#order-error").hidden = true;
+      $("#order-stockout").hidden = true;
       sendToApp(current).then(function (ok) {
         confirmBtn.disabled = false;
         confirmBtn.innerHTML = confirmLabel;
+        if (ok === "rupture") {
+          $("#order-stockout").hidden = false;
+          refreshStock();
+          return;
+        }
         if (!ok) { $("#order-error").hidden = false; return; }
         sendToWebhook(current);
         store(STORAGE_KEY, { name: current.name, phone: current.phone, city: current.city, address: current.address });
@@ -486,6 +569,7 @@
   initHeroVideo();
   initSectionVideo();
   initProductPicker();
+  initStockButtons();
   initOrderForm();
   initTracking();
   initPWA();

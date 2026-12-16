@@ -76,6 +76,7 @@
       <input class="input" id="address" name="address" type="text" autocomplete="street-address" placeholder="Ex : Angré 8e tranche, près de la pharmacie" required>
       <div class="field__error">Un quartier et un repère pour le livreur</div>
     </div>
+    <p class="notice notice--error" id="stock-out" hidden>Les semelles sont en rupture de stock pour le moment. <a id="stock-out-wa" href="#" target="_blank" rel="noopener">Prévenez-moi sur WhatsApp</a> dès leur retour.</p>
     <div class="field">
       <label>Pointure et coloris de chaque paire</label>
       <div class="pairs" id="sizes"></div>
@@ -108,6 +109,7 @@
       <li><svg class="icon" aria-hidden="true"><use href="#i-cash"/></svg> Vous payez à la réception du colis, en espèces ou par mobile money (Wave, Orange Money…).</li>
     </ul>
     <p class="small muted" style="margin:0 0 12px">En confirmant, vous acceptez nos <a href="mentions-legales.html#cgv" target="_blank">conditions de vente</a> et notre <a href="mentions-legales.html#confidentialite" target="_blank">politique de confidentialité</a>.</p>
+    <p class="notice notice--error" id="order-stockout" hidden>Une des paires choisies vient d'être épuisée. Touchez « Modifier » et choisissez une autre pointure ou un autre coloris.</p>
     <p class="notice notice--error" id="order-error" hidden>L'envoi n'a pas abouti (connexion internet ?). Réessayez, ou envoyez votre commande sur WhatsApp : <a id="order-wa" href="#" target="_blank" rel="noopener">envoyer sur WhatsApp</a>.</p>
     <div class="modal__actions">
       <button class="btn btn--primary btn--block btn--xl" type="button" id="order-confirm"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Je confirme</button>
