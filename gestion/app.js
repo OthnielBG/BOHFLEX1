@@ -180,7 +180,7 @@
     });
     if (!dlg.open) dlg.showModal();
     S.modalOpen = true;
-    $("#modal-body").scrollTop = 0;
+    $("#modal-body").scrollTop = 0; $("#modal-body").scrollLeft = 0; window.scrollTo(0, window.scrollY);
     if (o.mount) o.mount($("#modal-body"));
   }
   function closeModal() { if (dlg.open) dlg.close(); S.modalOpen = false; }
