@@ -215,6 +215,8 @@
     var offer = getOffer(params.get("offre") || CFG.defaultOffer);
     function selectedOffer() { return offer; }
     function setText(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
+    // Affiche ou masque un bloc sans planter s'il manque (page en cache plus ancienne que le script)
+    function show(sel, on) { var el = $(sel); if (el) el.hidden = !on; return !!el; }
 
     var back = new URLSearchParams(window.location.search); back.delete("offre");
     var change = $("#change-offer");
@@ -428,9 +430,9 @@
         var dd = document.createElement("dd"); dd.textContent = r[1];
         dl.appendChild(dt); dl.appendChild(dd);
       });
-      $("#order-wa").href = waLink(waMessage(o));
-      $("#order-error").hidden = true;
-      $("#order-stockout").hidden = true;
+      var wa = $("#order-wa"); if (wa) wa.href = waLink(waMessage(o));
+      show("#order-error", false);
+      show("#order-stockout", false);
       modal.classList.add("is-open");
       document.body.style.overflow = "hidden";
       $("#order-confirm").focus();
@@ -484,27 +486,26 @@
       if (!current || confirmBtn.disabled) return;
       confirmBtn.disabled = true;
       confirmBtn.textContent = "Envoi de votre commande…";
-      $("#order-error").hidden = true;
-      $("#order-stockout").hidden = true;
+      show("#order-error", false);
+      show("#order-stockout", false);
       sendToApp(current).then(function (ok) {
         confirmBtn.disabled = false;
         confirmBtn.innerHTML = confirmLabel;
         if (ok === "rupture") {
-          $("#order-stockout").hidden = false;
+          if (!show("#order-stockout", true)) show("#order-error", true);
           refreshStock();
           return;
         }
-        if (!ok) { $("#order-error").hidden = false; return; }
+        if (!ok) { show("#order-error", true); return; }
         sendToWebhook(current);
         store(STORAGE_KEY, { name: current.name, phone: current.phone, city: current.city, address: current.address });
         identify(current);
         track("Purchase", { content_ids: [PRODUCT_ID], content_type: "product", contents: [{ id: PRODUCT_ID, quantity: current.pairs }], currency: "XOF", value: current.price, num_items: current.pairs }, { eventID: current.ref });
         closeModal();
-        $("#order-view").hidden = true;
-        var okView = $("#order-success");
-        okView.hidden = false;
-        $("#success-ref").textContent = current.ref;
-        $("#success-phone").textContent = "+225 " + current.phone;
+        show("#order-view", false);
+        show("#order-success", true);
+        setText("success-ref", current.ref);
+        setText("success-phone", "+225 " + current.phone);
         window.scrollTo(0, 0);
       });
     });
