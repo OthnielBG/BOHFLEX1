@@ -150,7 +150,7 @@
     var icon = kind === "err" ? "alert" : kind === "ok" ? "check" : null;
     t.innerHTML = (icon ? ico(icon) : "") + "<span>" + esc(msg) + "</span>";
     t.className = "toast is-on" + (kind === "err" ? " is-err" : kind === "ok" ? " is-ok" : "");
-    clearTimeout(toastT); toastT = setTimeout(function () { t.className = "toast"; }, kind === "err" ? 5000 : 2600);
+    clearTimeout(toastT); toastT = setTimeout(function () { t.className = "toast"; }, kind === "err" ? 12000 : 2600);
   }
   function fail(e) { console.error(e); toast((e && e.message) || "Erreur", "err"); }
 
@@ -2040,6 +2040,10 @@
   /* ------------------------------------------------------------------------
      Démarrage
      ------------------------------------------------------------------------ */
+  // Toute erreur imprévue s'affiche à l'écran (au lieu d'une page blanche) pour pouvoir la signaler
+  function showCrash(msg) { try { toast("Erreur : " + msg, "err"); } catch (e) { alert("Erreur : " + msg); } }
+  window.addEventListener("error", function (e) { showCrash((e.message || "inconnue") + (e.lineno ? " (ligne " + e.lineno + ")" : "")); });
+  window.addEventListener("unhandledrejection", function (e) { var r = e.reason; showCrash((r && r.message) || String(r)); });
   window.addEventListener("hashchange", function () { if (S.me && S.me.active && $("#view")) { closeModal(); route(); } });
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
 
