@@ -77,8 +77,8 @@ Pour une app native plus tard (React Native ou Flutter), le même parcours pourr
 
 Les fichiers HTML sont générés par `tools/build_pages.py`, qui contient l'en-tête, le pied de page et le contenu. Deux façons de faire :
 
-- **Petite retouche** : modifiez directement le fichier `.html`.
-- **Changement sur toutes les pages** (menu, pied de page…) : modifiez `tools/build_pages.py`, puis lancez `python3 tools/build_pages.py .`. Attention, cela écrase les retouches faites à la main dans les `.html`.
+- **Toute modification** se fait dans `tools/build_pages.py`, puis `python3 tools/build_pages.py .` pour régénérer les `.html`, `robots.txt` et `sitemap.xml`.
+- **Ne retouchez jamais un `.html` à la main** : Cloudflare relance le générateur à chaque déploiement, donc une retouche faite directement dans le fichier n'apparaît jamais en ligne.
 
 ## Hors périmètre v1 (prévu)
 

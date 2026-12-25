@@ -753,6 +753,7 @@ order_body = f"""
       <input class="input" id="address" name="address" type="text" autocomplete="street-address" placeholder="Ex : Angré 8e tranche, près de la pharmacie" required>
       <div class="field__error">Un quartier et un repère pour le livreur</div>
     </div>
+    <p class="notice notice--error" id="stock-out" hidden>Les semelles sont en rupture de stock pour le moment. <a id="stock-out-wa" href="#" target="_blank" rel="noopener">Prévenez-moi sur WhatsApp</a> dès leur retour.</p>
     <div class="field">
       <label>Pointure et coloris de chaque paire</label>
       <div class="pairs" id="sizes"></div>
@@ -785,6 +786,7 @@ order_body = f"""
       <li>{ic("cash")} Vous payez à la réception du colis, en espèces ou par mobile money (Wave, Orange Money…).</li>
     </ul>
     <p class="small muted" style="margin:0 0 12px">En confirmant, vous acceptez nos <a href="mentions-legales.html#cgv" target="_blank">conditions de vente</a> et notre <a href="mentions-legales.html#confidentialite" target="_blank">politique de confidentialité</a>.</p>
+    <p class="notice notice--error" id="order-stockout" hidden>Une des paires choisies vient d'être épuisée. Touchez « Modifier » et choisissez une autre pointure ou un autre coloris.</p>
     <p class="notice notice--error" id="order-error" hidden>L'envoi n'a pas abouti (connexion internet ?). Réessayez, ou envoyez votre commande sur WhatsApp : <a id="order-wa" href="#" target="_blank" rel="noopener">envoyer sur WhatsApp</a>.</p>
     <div class="modal__actions">
       <button class="btn btn--primary btn--block btn--xl" type="button" id="order-confirm">{ic("check")} Je confirme</button>
@@ -1020,5 +1022,5 @@ _urls = [("", "1.0"), ("produit", "0.9"), ("faq", "0.6"), ("a-propos", "0.5"), (
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{SITE}/{u}</loc><lastmod>{_today}</lastmod><priority>{pr}</priority></url>\n" for u, pr in _urls) +
     "</urlset>\n", encoding="utf-8")
-(OUT / "robots.txt").write_text(f"User-agent: *\nDisallow: /gestion/\nDisallow: /commander\nDisallow: /suivi\nDisallow: /timothee/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+(OUT / "robots.txt").write_text(f"User-agent: *\nDisallow: /gestion/\nDisallow: /commander\nDisallow: /suivi\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 print("ok")
