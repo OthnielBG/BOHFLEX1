@@ -76,13 +76,21 @@ async function capi(request, env, ctx) {
   if (env.META_TEST_CODE) payload.test_event_code = env.META_TEST_CODE;
 
   const version = env.META_API_VERSION || "v23.0";
-  const send = fetch(`https://graph.facebook.com/${version}/${env.META_PIXEL_ID}/events?access_token=${encodeURIComponent(env.META_CAPI_TOKEN)}`, {
+  const debug = env.META_TEST_CODE && request.headers.get("X-Capi-Debug") === "1";
+  const send = debug ? null : fetch(`https://graph.facebook.com/${version}/${env.META_PIXEL_ID}/events?access_token=${encodeURIComponent(env.META_CAPI_TOKEN)}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload)
   }).then(async (r) => {
     if (!r.ok) console.log("CAPI erreur", r.status, (await r.text()).slice(0, 300));
   }).catch((e) => console.log("CAPI réseau", String(e)));
+  // Diagnostic : seulement pendant un test (META_TEST_CODE présent), renvoie la réponse de Meta
+  if (env.META_TEST_CODE && request.headers.get("X-Capi-Debug") === "1") {
+    const r = await fetch(`https://graph.facebook.com/${version}/${env.META_PIXEL_ID}/events?access_token=${encodeURIComponent(env.META_CAPI_TOKEN)}`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+    });
+    return new Response(JSON.stringify({ status: r.status, meta: (await r.text()).slice(0, 600), test: env.META_TEST_CODE }), { headers: { "Content-Type": "application/json" } });
+  }
   ctx.waitUntil(send);
   return new Response(null, { status: 202 });
 }
