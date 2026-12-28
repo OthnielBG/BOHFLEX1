@@ -208,7 +208,6 @@
     if (!form) return;
 
     var sizesBox = $("#sizes");
-    var modal = $("#recap-modal");
     var colors = CFG.colors || [];
     var current = null;
     var params = new URLSearchParams(window.location.search);
@@ -414,8 +413,10 @@
       return lines.join("\n");
     }
 
-    function openModal(o) {
+    // Résumé affiché sur l'écran de remerciement
+    function fillRecap(o) {
       var dl = $("#recap-list");
+      if (!dl) return;
       var rows = [
         ["Produit", "Semelles BOHFLEX, " + o.offer],
         ["Paires", pairsText(o)],
@@ -430,19 +431,7 @@
         var dd = document.createElement("dd"); dd.textContent = r[1];
         dl.appendChild(dt); dl.appendChild(dd);
       });
-      var wa = $("#order-wa"); if (wa) wa.href = waLink(waMessage(o));
-      show("#order-error", false);
-      show("#order-stockout", false);
-      modal.classList.add("is-open");
-      document.body.style.overflow = "hidden";
-      $("#order-confirm").focus();
     }
-    function closeModal() {
-      modal.classList.remove("is-open");
-      document.body.style.overflow = "";
-    }
-    $$("[data-close]", modal).forEach(function (b) { b.addEventListener("click", closeModal); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
 
     // Envoie la commande à l'application de gestion (Supabase). Renvoie une promesse : true si enregistrée.
     function sendToApp(o) {
@@ -483,26 +472,26 @@
       } catch (e) { /* on ne bloque jamais la commande */ }
     }
 
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (!validate()) return;
-      current = collect();
-      openModal(current);
-    });
-
     // La commande part directement dans l'application de gestion : la closeuse est alertée et rappelle le client.
     // WhatsApp ne sert plus qu'en secours, si l'envoi échoue.
-    var confirmBtn = $("#order-confirm");
-    var confirmLabel = confirmBtn.innerHTML;
-    confirmBtn.addEventListener("click", function () {
-      if (!current || confirmBtn.disabled) return;
-      confirmBtn.disabled = true;
-      confirmBtn.textContent = "Envoi de votre commande…";
+    var submitBtn = $("#order-submit");
+    var submitLabel = submitBtn.innerHTML;
+    var sending = false;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (sending || !validate()) return;
+      current = collect();
+      var wa = $("#order-wa"); if (wa) wa.href = waLink(waMessage(current));
+      sending = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Envoi de votre commande…";
       show("#order-error", false);
       show("#order-stockout", false);
       sendToApp(current).then(function (ok) {
-        confirmBtn.disabled = false;
-        confirmBtn.innerHTML = confirmLabel;
+        sending = false;
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = submitLabel;
+        syncTotal();
         if (ok === "rupture") {
           if (!show("#order-stockout", true)) show("#order-error", true);
           refreshStock();
@@ -514,7 +503,7 @@
         identify(current);
         track("Purchase", { content_ids: [PRODUCT_ID], content_type: "product", contents: [{ id: PRODUCT_ID, quantity: current.pairs }], currency: "XOF", value: current.price, num_items: current.pairs }, { eventID: current.ref });
         sendCapi(current);
-        closeModal();
+        fillRecap(current);
         show("#order-view", false);
         show("#order-success", true);
         setText("success-ref", current.ref);

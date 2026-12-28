@@ -81,7 +81,10 @@
       <label>Pointure et coloris de chaque paire</label>
       <div class="pairs" id="sizes"></div>
     </div>
-    <button class="btn btn--primary btn--block btn--xl" type="submit">Commander pour <span id="submit-total"></span></button>
+    <p class="notice notice--error" id="order-stockout" hidden>Une des paires choisies vient d'être épuisée. Choisissez une autre pointure ou un autre coloris, puis touchez Commander.</p>
+    <p class="notice notice--error" id="order-error" hidden>L'envoi n'a pas abouti (connexion internet ?). Réessayez, ou envoyez votre commande sur WhatsApp : <a id="order-wa" href="#" target="_blank" rel="noopener">envoyer sur WhatsApp</a>.</p>
+    <button class="btn btn--primary btn--block btn--xl" type="submit" id="order-submit">Commander pour <span id="submit-total"></span></button>
+    <p class="small muted" style="margin:10px 0 0;text-align:center">Vous payez à la livraison. En commandant, vous acceptez nos <a href="mentions-legales.html#cgv" target="_blank">conditions de vente</a> et notre <a href="mentions-legales.html#confidentialite" target="_blank">politique de confidentialité</a>.</p>
   </form>
 </div>
 
@@ -90,31 +93,11 @@
     <div class="success__icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div>
     <h1>Merci, votre commande est enregistrée</h1>
     <p>Référence : <strong id="success-ref"></strong></p>
-    <p>Votre commande est bien enregistrée.</p>
+    <div class="recap" style="text-align:left"><dl id="recap-list"></dl></div>
+    <div class="recap-total"><span>À payer à la livraison</span><b id="recap-total"></b></div>
     <p class="muted">Notre équipe vous appelle <strong>très bientôt</strong> au <strong id="success-phone"></strong> pour confirmer l'adresse et le moment de la livraison. Vous payez <strong>seulement à la livraison</strong>.</p>
     <p class="small muted">Une question ? <a href="https://wa.me/2250788670849?text=Bonjour%20BOHFLEX%2C%20j%27aimerais%20avoir%20des%20informations%20sur%20les%20semelles." target="_blank" rel="noopener" data-wa>Écrivez-nous sur WhatsApp</a></p>
     <p><a href="index.html">← Retour à l'accueil</a></p>
-  </div>
-</div>
-
-<div class="modal" id="recap-modal" role="dialog" aria-modal="true" aria-labelledby="recap-title">
-  <div class="modal__backdrop" data-close></div>
-  <div class="modal__panel">
-    <button class="modal__close" type="button" data-close aria-label="Fermer">×</button>
-    <h2 id="recap-title">Confirmez votre commande</h2>
-    <div class="recap"><dl id="recap-list"></dl></div>
-    <div class="recap-total"><span>À payer à la livraison</span><b id="recap-total"></b></div>
-    <ul class="recap-info">
-      <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Un conseiller vous appelle pour confirmer la livraison.</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#i-cash"/></svg> Vous payez à la réception du colis, en espèces ou par mobile money (Wave, Orange Money…).</li>
-    </ul>
-    <p class="small muted" style="margin:0 0 12px">En confirmant, vous acceptez nos <a href="mentions-legales.html#cgv" target="_blank">conditions de vente</a> et notre <a href="mentions-legales.html#confidentialite" target="_blank">politique de confidentialité</a>.</p>
-    <p class="notice notice--error" id="order-stockout" hidden>Une des paires choisies vient d'être épuisée. Touchez « Modifier » et choisissez une autre pointure ou un autre coloris.</p>
-    <p class="notice notice--error" id="order-error" hidden>L'envoi n'a pas abouti (connexion internet ?). Réessayez, ou envoyez votre commande sur WhatsApp : <a id="order-wa" href="#" target="_blank" rel="noopener">envoyer sur WhatsApp</a>.</p>
-    <div class="modal__actions">
-      <button class="btn btn--primary btn--block btn--xl" type="button" id="order-confirm"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Je confirme</button>
-      <button class="btn btn--outline btn--block" type="button" data-close>Modifier</button>
-    </div>
   </div>
 </div>
 
