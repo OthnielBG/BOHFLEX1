@@ -14,3 +14,4 @@ gestion/README.md
 node_modules
 .wrangler
 timothee
+worker.js

@@ -459,6 +459,18 @@
       return Promise.race([send, timeout]);
     }
 
+    // API Conversions : le serveur renvoie le même Achat à Meta (dédupliqué grâce à la référence)
+    function sendCapi(o) {
+      if (!CFG.metaPixelId) return;
+      try {
+        fetch("/api/capi", {
+          method: "POST", keepalive: true, credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ event_id: o.ref, value: o.price, num_items: o.pairs, phone: o.phone, name: o.name, city: o.city, url: location.href })
+        }).catch(function () {});
+      } catch (e) { /* on ne bloque jamais la commande */ }
+    }
+
     function sendToWebhook(o) {
       if (!CFG.orderWebhookUrl) return;
       var payload = JSON.stringify(Object.assign({}, o, { sizes: o.sizes.join(", "), colors: o.colors.join(", ") }));
@@ -501,6 +513,7 @@
         store(STORAGE_KEY, { name: current.name, phone: current.phone, city: current.city, address: current.address });
         identify(current);
         track("Purchase", { content_ids: [PRODUCT_ID], content_type: "product", contents: [{ id: PRODUCT_ID, quantity: current.pairs }], currency: "XOF", value: current.price, num_items: current.pairs }, { eventID: current.ref });
+        sendCapi(current);
         closeModal();
         show("#order-view", false);
         show("#order-success", true);

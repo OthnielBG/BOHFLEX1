@@ -3,10 +3,17 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "bohflex",
   "compatibility_date": "2026-11-27",
+  // API Conversions Meta : seul /api/* passe par worker.js, le reste est servi tel quel
+  "main": "worker.js",
   "assets": {
     "directory": ".",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
   },
+  "vars": { "META_PIXEL_ID": "1779196666667619" },
+  // Garde les variables ajoutées dans le tableau de bord Cloudflare (ex. META_TEST_CODE)
+  "keep_vars": true,
   "observability": { "enabled": true }
 }
