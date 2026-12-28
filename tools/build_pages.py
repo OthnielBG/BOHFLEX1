@@ -695,14 +695,14 @@ product_body = f"""
 """
 
 PRODUCT_LD = """<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Product","name":"Semelles Confort BOHFLEX","brand":{"@type":"Brand","name":"BOHFLEX"},
+{"@context":"https://schema.org","@type":"Product","name":"Semelles Confort BOHFLEX","sku":"bohflex-semelles","productID":"bohflex-semelles","url":"https://bohflex.com/produit","brand":{"@type":"Brand","name":"BOHFLEX"},
 "image":"https://bohflex.com/assets/img/bohflex-hero-1000.webp","description":"Semelles massantes de confort, du 35 au 46.",
 "offers":[{"@type":"Offer","name":"2 paires","price":"6500","priceCurrency":"XOF","availability":"https://schema.org/InStock","areaServed":"CI"},
 {"@type":"Offer","name":"3 paires","price":"7500","priceCurrency":"XOF","availability":"https://schema.org/InStock","areaServed":"CI"}]}
 </script>
 """
 
-page("produit.html", "Semelles Orthopédiques BOHFLEX - 2 paires 6 500 FCFA | Livraison gratuite Abidjan",
+page("produit.html", "Semelles massantes BOHFLEX - 2 paires 6 500 FCFA | Livraison gratuite Abidjan",
      "Semelles massantes BOHFLEX : nodules de massage, soutien de la voûte, amorti moelleux. Du 35 au 46. Livraison gratuite à Abidjan, paiement à la livraison.",
      product_body, extra_head=PRODUCT_LD)
 
